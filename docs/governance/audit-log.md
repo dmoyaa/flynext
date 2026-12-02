@@ -145,13 +145,20 @@
 - W2: `research.md` R10 (datos semilla, fechas relativas al seed, aeronaves S/M, usuarios, seed idempotente, zona horaria).
 - W3: D-35 APROBADA; D-45, D-46.
 
-## APR-025 — PL-5a: plan.md y data-model.md · EXECUTED
+## APR-025 — PL-5a: plan.md y data-model.md · VERIFIED
 - A1: lectura de `.specify/templates/plan-template.md` (sin `/speckit-plan`).
 - A2–A3: borradores presentados; propietario "APRUEBO A3". A4: escritos `plan.md` (Constitution Check 15/15 PASS) y `data-model.md` (7 entidades, transiciones, invariantes I1–I9) con el contenido presentado.
 - Propuestas de detalle aprobadas con A3: D-47 (validación del pago simulado), D-48 (precedencia del estado visible), D-49 (selección activa única ampliable).
 - Desviación: lectura adicional de solo lectura de `spec.md` (FR, NFR, BR, estados, entidades; líneas 139–270) para redactar con precisión.
 
-## APR-026 — PL-5b: contracts/ y quickstart.md · EXECUTED
+## APR-026 — PL-5b: contracts/ y quickstart.md · VERIFIED
 - Escritos con el contenido presentado: `contracts/rest-api.md` (E1–E14, catálogo de errores de dominio, modelos), `contracts/realtime-events.md` (rooms, 4 eventos, protocolo de sincronización) y `quickstart.md` (arranque, guion de demo, pruebas).
 - Propuestas aprobadas con B4: D-50.
 - APR-025 sigue en EXECUTED (validación del propietario pendiente).
+
+## APR-027 — PL-6: dirección UX/UI · EXECUTED
+- C1 (solo lectura): `grep` en `docs/`, `AGENTS.md` y `.specify/memory` (sin sección `<ux_ui>` en el repo); extracción únicamente de la sección `<ux_ui>` del transcript local de la sesión; lectura de historias y AC-001..AC-032 de `spec.md`.
+- C2: ratios de contraste calculados con la fórmula de luminancia relativa WCAG (script local, sin red).
+- C4: escrito `docs/design/ux-ui.md` con el contenido presentado ("APRUEBO C3"); decisión D-51.
+- Conflicto señalado: `<ux_ui>` proponía indicar el tiempo restante; prevalece D-33 (sin cuenta regresiva).
+- APR-025 y APR-026 → VERIFIED (validadas por el propietario).
