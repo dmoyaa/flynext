@@ -21,4 +21,5 @@
 | APR-017 | 2026-12-02 | Claude Code | Entre fases | Remoto GitHub público y push de la línea base | T1–T7: lectura de formato de URL, repo creado por el propietario, registros, commit, remote add, push, verificación | APRUEBO; REPO CREADO | VERIFIED |
 | APR-018 | 2026-12-02 | Claude Code | Specify → Plan | Inicio de PHASE 2 — PLAN | U1–U3: registros, current-state en PLAN, commit y push; hoja de ruta PL-1..PL-9 aprobada como marco (redacción directa en PL-5) | APRUEBO | VERIFIED |
 | APR-019 | 2026-12-02 | Claude Code | Plan | PL-1: inspección del entorno (solo lectura) | E1–E7: herramientas WSL/Windows, gestores de Node, estado de Codex, recursos, apt, systemd | APRUEBO; D-02/D-03/D-07 decididas | VERIFIED |
-| APR-020 | 2026-12-02 | Claude Code | Plan | PL-1: registro de decisiones e instalación de Node 22 (nvm) y docker-ce | V1–V8 | APRUEBO | EXECUTED |
+| APR-020 | 2026-12-02 | Claude Code | Plan | PL-1: registro de decisiones e instalación de Node 22 (nvm) y docker-ce | V1–V8 | APRUEBO | VERIFIED |
+| APR-021 | 2026-12-02 | Claude Code | Plan | PL-2: verificación de skills candidatas | K1–K4 lecturas web (agente web-fetch), K5 docs/skills.md, K6 registros + commit/push | APRUEBO; APRUEBO K5 | EXECUTED |

@@ -108,10 +108,17 @@
 - Codex: "Not logged in"; `~/.codex/auth.json` ausente.
 - Decisiones del propietario: D-02 nvm + Node 22 en WSL; D-03 docker-ce + Compose en WSL; D-07 login antes de Implement.
 
-## APR-020 — PL-1: decisiones e instalación del entorno · EXECUTED
+## APR-020 — PL-1: decisiones e instalación del entorno · VERIFIED
 - V1: D-02, D-03 y D-07 registradas como APROBADA; APR-018/019 → VERIFIED.
 - V2–V4: nvm v0.41.0 (README oficial). `install.sh` descargado al scratchpad e inspeccionado antes de ejecutar (SHA-256 `045932fe…227f48b`; sin sudo; solo `~/.nvm` y `~/.bashrc`). Node **v22.23.5**, npm **10.9.9**, alias `default -> 22`; checksum del binario verificado por nvm. `node`/`npm`/`npx` resuelven a `~/.nvm` (prioridad sobre `/mnt/c`).
 - V5: guía oficial de Docker: Ubuntu 26.04 "Resolute" soportado; codename `resolute`, arch `amd64`.
 - V6 (propietario, en su terminal): clave GPG OK. El `!` de Claude Code no admite el prompt de sudo. El archivo `.sources` no llegó a crearse (probablemente se cortó al pegarlo); se sustituyó por el formato de una línea `docker.list` (misma URL, clave y suite). Instalados docker-ce/cli **29.10.1**, containerd.io 2.4.2, buildx 0.39.1 y compose-plugin **5.8.1** (`~ubuntu.26.04~resolute`); usuario en el grupo `docker`; `wsl --shutdown`.
 - V7: servicio `active`; client/server 29.10.1; Docker Compose v5.8.1; `docker run --rm hello-world` OK, sin sudo.
 - Desviaciones: formato `docker.list` en lugar de `docker.sources`; diagnósticos adicionales de solo lectura (dpkg, sources.list.d, accesibilidad del repositorio de Docker con curl, `getent group`); el reinicio de WSL implicó reiniciar la sesión de Claude Code (contexto conservado en la conversación).
+- D-07 ejecutada: el propietario hizo `codex login`; verificación autorizada: "Logged in using ChatGPT", `~/.codex/auth.json` presente (no leído).
+
+## APR-021 — PL-2: verificación de skills · EXECUTED
+- K1–K4 con 4 agentes `web-fetch` en paralelo (WebFetch directo no disponible en la sesión). Fuentes: impeccable.style + github.com/pbakaus/impeccable; angular/skills; neogenz/skills; kadajett/agent-nestjs-skills; wshobson/agents; prisma/skills; supabase/agent-skills; sickn33/agentic-awesome-skills.
+- K5: `docs/skills.md` (contenido aprobado con "APRUEBO K5"). Ninguna skill instalada.
+- Hallazgos clave: Impeccable Apache-2.0 con hooks que se ejecutan aunque se denieguen los comandos, binario descargable y telemetría por defecto; angular/skills y kadajett sin licencia declarada; neogenz con instalación hacia otro propietario.
+- Desviaciones: K3 leyó además `docs/plugins.md` y `docs/agent-skills.md` de wshobson/agents; K4 no leyó el final del README de sickn33 (~23 000 caracteres).

@@ -8,7 +8,7 @@
 | D-04 | Estado de los repos `Flynext-backend`/`Flynext-frontend`: vacíos, con remoto GitHub | RESUELTA (informativa) | 2026-12-02 | APR-003 |
 | D-05 | Cómo se distingue al actor "administrador o usuario espectador" de HU-4 | RESUELTA por D-18/D-20 | 2026-12-02 | Propietario |
 | D-06 | Fijar Spec Kit en la v1.4.7 estable | APROBADA | 2026-12-02 | Propietario |
-| D-07 | Autenticación de Codex sin verificar; necesaria antes de Implement → `codex login` del propietario antes de Implement | APROBADA (ejecución pendiente) | 2026-12-02 | Propietario |
+| D-07 | Autenticación de Codex sin verificar; necesaria antes de Implement → `codex login` del propietario antes de Implement | APROBADA y ejecutada (login verificado 2026-12-02) | 2026-12-02 | Propietario |
 | D-08 | Verificar `specify init` en un sandbox antes del repo real | APROBADA y ejecutada | 2026-12-02 | Propietario |
 | D-09 | Verificar en la documentación oficial cómo Codex lee AGENTS.md | APROBADA y verificada | 2026-12-02 | Propietario |
 | D-10 | Repo en `/home/david/flynext/flynext/`; remoto GitHub más adelante | APROBADA | 2026-12-02 | Propietario |
