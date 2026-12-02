@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-023)
+- **Actualizado:** 2026-12-02 (APR-024)
 - **Fase SDD activa:** PHASE 2 — PLAN (iniciada en APR-018). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code
-- **Último APR:** APR-023 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-024 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -21,13 +21,13 @@
 - PL-1 entorno (APR-019/020): Node v22.23.5 + npm 10.9.9 (nvm 0.41.0) en WSL; Docker 29.10.1 + Compose v5.8.1 en WSL. Codex con login (D-07).
 - PL-2 skills verificadas (APR-021) e instaladas (APR-022): Impeccable 4.13.0 (hooks desactivados, telemetría off) + prisma-orm-setup y prisma-client-api (commit 8bc720f). D-41, D-42.
 - PL-3 research aceptado (APR-023, D-44): `specs/001-flight-reservation-realtime/research.md`.
+- PL-4 (APR-024): datos semilla D-35 (research R10), zona horaria D-45, moneda D-46; spec sin PROPOSED_ASSUMPTION.
 
 ## Siguiente actividad (no autorizada todavía)
-- PL-4: datos semilla (D-35) y 2 PROPOSED_ASSUMPTION (zona horaria, moneda).
+- PL-5: plan.md, data-model.md, contracts/ (REST + eventos) y quickstart.md.
 - Hoja de ruta de Plan aprobada como marco: PL-1..PL-9 (ver APR-018 en audit-log).
 
 ## Pendientes
-- D-35 (datos semilla) y 2 PROPOSED_ASSUMPTION (zona horaria, moneda).
 
 ## Acciones prohibidas en esta fase
 - Iniciar Tasks o Implement; generar código productivo; instalar dependencias de aplicación; escribir en Jira sin APR; ejecutar actividades PL-x sin su APR.

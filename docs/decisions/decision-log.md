@@ -36,7 +36,7 @@
 | D-32 | Tarifa por vuelo; total = tarifa × número de asientos | APROBADA | 2026-12-02 | Propietario |
 | D-33 | FR-022a: distinguir los asientos bloqueados por mí de los bloqueados por otros, sin cuenta regresiva | APROBADA | 2026-12-02 | Propietario |
 | D-34 | AMB-14: "tiempo real" = el cambio se ve sin recargar una vez confirmado por el servidor; sin métricas numéricas | APROBADA | 2026-12-02 | Propietario |
-| D-35 | AMB-13: datos semilla de vuelos y aeronaves | PENDIENTE (Plan) | — | — |
+| D-35 | AMB-13: datos semilla → 6 vuelos (BOG↔MDE, BOG↔CTG, MDE↔CLO; fechas relativas al seed), aeronaves S 10×4 y M 20×6, 1 retrasado y 1 casi lleno, usuarios cliente1/cliente2/admin (ver `research.md` R10) | APROBADA | 2026-12-02 | Propietario |
 | D-36 | Jira: reutilizar el proyecto team-managed existente `FLYN` "Flynext" (la clave FRS no existe) | APROBADA | 2026-12-02 | Propietario |
 | D-37 | Workflow Jira sin modificar (To Do / In Progress / Done); la fase SDD se indica con etiquetas `sdd-*` | APROBADA | 2026-12-02 | Propietario |
 | D-38 | Prioridad indicada con etiquetas `prioridad-p1` / `prioridad-p2` y el orden del backlog | APROBADA | 2026-12-02 | Propietario |
@@ -46,3 +46,5 @@
 | D-42 | Hooks de Impeccable desactivados (Claude y Codex); subagentes `.claude/agents/impeccable-*` conservados; reactivación de hooks solo con APR | APROBADA | 2026-12-02 | Propietario |
 | D-43 | `.specify/feature.json` se mantiene sin versionar (exclusión por defecto de Spec Kit) | APROBADA | 2026-12-02 | Propietario |
 | D-44 | Research PL-3 R1–R9 aceptado: Angular 22.3 + NestJS 12.6 + TypeScript 6.0 + Prisma 7.10.1 (estable) + PostgreSQL 18 + Socket.IO 4.8; REST para mutaciones y Socket.IO para push; UPDATE condicional atómico + UNIQUE; expiración en BD con barrido y comprobación perezosa; JWT + roles + argon2; Compose solo para PostgreSQL (ver `research.md`) | APROBADA | 2026-12-02 | Propietario |
+| D-45 | Zona horaria única `America/Bogota` para búsqueda y presentación; instantes en UTC en BD (antes PROPOSED_ASSUMPTION) | APROBADA | 2026-12-02 | Propietario |
+| D-46 | Moneda única COP, importes enteros sin decimales (antes PROPOSED_ASSUMPTION) | APROBADA | 2026-12-02 | Propietario |

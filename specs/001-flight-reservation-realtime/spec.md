@@ -270,9 +270,9 @@ Son criterios binarios y verificables, sin métricas de rendimiento inventadas [
 
 ## Assumptions
 
-- Los vuelos, aeronaves, tarifas y usuarios provienen de datos semilla. No existe gestión CRUD de vuelos. Su contenido concreto se define en Plan [D-35].
-- La búsqueda por fecha usa la fecha local del vuelo y una sola zona horaria para el prototipo. *(PROPOSED_ASSUMPTION)*
-- Una sola moneda para todas las tarifas. *(PROPOSED_ASSUMPTION)*
+- Los vuelos, aeronaves, tarifas y usuarios provienen de datos semilla. No existe gestión CRUD de vuelos. Su contenido está definido en `research.md` R10 [D-35].
+- La búsqueda por fecha y la presentación de horarios usan una sola zona horaria, `America/Bogota`; los instantes se almacenan en UTC. *(DEC [D-45])*
+- Una sola moneda para todas las tarifas: COP, importes enteros sin decimales. *(DEC [D-46])*
 - El reloj del servidor es la única referencia para la expiración. *(DER, Constitución IV)*
 - Los valores configurables (duración del bloqueo, máximo de asientos) pueden reducirse en pruebas y demostraciones.
 

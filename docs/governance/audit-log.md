@@ -134,8 +134,13 @@
 - Hallazgo independiente: `.specify/feature.json` no está versionado (excluido por `.specify/.gitignore:6`, desde APR-010). Pendiente de decisión.
 - Propietario: `.specify/feature.json` se deja sin versionar (D-43).
 
-## APR-023 — PL-3: research técnico · EXECUTED
+## APR-023 — PL-3: research técnico · VERIFIED
 - Q1: versiones con `npm view` (16 paquetes). Hallazgos: Angular 22.3 exige TypeScript `>=6.0 <6.1` (TS `latest` = 7.0.2, incompatible); `prisma` CLI `latest` = 8.0.0-rc.36 (estable = 7.10.1 = `@prisma/client` latest).
 - Q2: `docker manifest inspect postgres:18-alpine`: imagen existente (amd64 y otras); no se descargó.
 - Q4: propietario "R1–R9: ACEPTO" (D-44). Q5: `specs/001-flight-reservation-realtime/research.md` escrito con el contenido presentado, más una línea de estado (aceptación D-44) y un anexo de versiones con los datos de Q1–Q2.
 - Desviación: consulta adicional de solo lectura de dist-tags (prisma, @prisma/client, typescript) y peer TS de `@angular/compiler-cli`.
+
+## APR-024 — PL-4: datos semilla y supuestos · EXECUTED
+- W1: `spec.md` Assumptions: referencia de D-35 a `research.md` R10; los 2 PROPOSED_ASSUMPTION pasan a DEC [D-45] (zona horaria) y DEC [D-46] (moneda). `PROPOSED_ASSUMPTION` restantes: 0.
+- W2: `research.md` R10 (datos semilla, fechas relativas al seed, aeronaves S/M, usuarios, seed idempotente, zona horaria).
+- W3: D-35 APROBADA; D-45, D-46.

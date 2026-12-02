@@ -94,6 +94,23 @@
 - **Recomendación:** **(a)** para el desarrollo, que es más simple y rápido de iterar, **más un perfil opcional de Compose para todo el stack si sobra tiempo**. El README documentará (a) como camino principal (PDF §5, NFR-005).
 - **Riesgos:** el evaluador necesita Node 22 → `.nvmrc` y requisitos claros en el README.
 
+## R10. Datos semilla (D-35) y convenciones (D-45, D-46)
+- **Vuelos:** 6, de una aerolínea ficticia, en rutas de demostración BOG↔MDE, BOG↔CTG y MDE↔CLO.
+  - *Propuesta de detalle:* las fechas son **relativas al momento de ejecutar el seed** (de hoy+1 a hoy+3), para que la demo tenga siempre vuelos futuros.
+- **Aeronaves:** 2 tipos.
+  - **S:** 10 filas × 4 asientos (A–D) = 40 asientos.
+  - **M:** 20 filas × 6 asientos (A–F) = 120 asientos.
+- **Estado inicial:**
+  - la mayoría, Programado;
+  - 1 Retrasado;
+  - 1 vuelo de tipo S **casi lleno**, con reservas semilla, para demostrar el paso a "Agotado" (D-17).
+- **Tarifa:** una por vuelo, en COP y en enteros (D-32, D-46).
+- **Usuarios:** `cliente1` y `cliente2` (rol CLIENT) y `admin` (rol ADMIN).
+  - Las contraseñas son de demo y se documentan en el README (NFR-008).
+  - Se guardan con hash argon2 (R7).
+- **Seed idempotente** (se puede volver a ejecutar), con el mecanismo de seed de Prisma.
+- **Zona horaria:** `America/Bogota` para mostrar horarios y filtrar por fecha; UTC en la BD (D-45).
+
 ## Anexo — versiones verificadas (2026-12-02)
 
 | Paquete | Versión | engines.node |
