@@ -51,3 +51,4 @@
 | D-47 | Pago simulado: Luhn (13–19 dígitos), vencimiento MM/AA vigente, CVV 3–4, titular no vacío; tarjeta de rechazo `4000 0000 0000 0002`; solo se guardan los últimos 4 dígitos (plan.md) | APROBADA | 2026-12-02 | Propietario |
 | D-48 | Estado visible del vuelo derivado con precedencia Cancelado > Agotado > Retrasado > Programado; la API expone además `status` y `soldOut` (data-model.md) | APROBADA | 2026-12-02 | Propietario |
 | D-49 | Una sola selección activa por cliente y vuelo; añadir asientos la amplía sin reiniciar el temporizador (índice único parcial; data-model.md) | APROBADA | 2026-12-02 | Propietario |
+| D-50 | Contratos (PL-5b): mapa de asientos público con marca de propios solo con token; conteos del dashboard en room protegida `dashboard:{id}`; `PAYMENT_REJECTED` con HTTP 402; `lockedByUserId` opaco en eventos; evento `selection.ended` al dueño (ver `contracts/`) | APROBADA | 2026-12-02 | Propietario |

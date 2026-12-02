@@ -27,3 +27,4 @@
 | APR-023 | 2026-12-02 | Claude Code | Plan | PL-3: research técnico | Q1–Q2 versiones (npm view, docker manifest), Q3–Q4 borrador, Q5 research.md + registros + commit/push | APRUEBO; R1–R9: ACEPTO | VERIFIED |
 | APR-024 | 2026-12-02 | Claude Code | Plan | PL-4: datos semilla y supuestos | W1 spec.md Assumptions (3 líneas), W2 research.md R10, W3 registros, W4 integration status + commit/push | APRUEBO | VERIFIED |
 | APR-025 | 2026-12-02 | Claude Code | Plan | PL-5a: plan.md y data-model.md | A1 lectura de plan-template, A2–A3 borradores, A4 escritura + registros + commit/push | APRUEBO; APRUEBO A3 | EXECUTED |
+| APR-026 | 2026-12-02 | Claude Code | Plan | PL-5b: contracts/ y quickstart.md | B1–B3 borradores, B4 presentación, B5 escritura + registros + commit/push | APRUEBO; APRUEBO B4 | EXECUTED |

@@ -150,3 +150,8 @@
 - A2–A3: borradores presentados; propietario "APRUEBO A3". A4: escritos `plan.md` (Constitution Check 15/15 PASS) y `data-model.md` (7 entidades, transiciones, invariantes I1–I9) con el contenido presentado.
 - Propuestas de detalle aprobadas con A3: D-47 (validación del pago simulado), D-48 (precedencia del estado visible), D-49 (selección activa única ampliable).
 - Desviación: lectura adicional de solo lectura de `spec.md` (FR, NFR, BR, estados, entidades; líneas 139–270) para redactar con precisión.
+
+## APR-026 — PL-5b: contracts/ y quickstart.md · EXECUTED
+- Escritos con el contenido presentado: `contracts/rest-api.md` (E1–E14, catálogo de errores de dominio, modelos), `contracts/realtime-events.md` (rooms, 4 eventos, protocolo de sincronización) y `quickstart.md` (arranque, guion de demo, pruebas).
+- Propuestas aprobadas con B4: D-50.
+- APR-025 sigue en EXECUTED (validación del propietario pendiente).

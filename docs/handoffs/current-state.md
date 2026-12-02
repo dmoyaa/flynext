@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-025)
+- **Actualizado:** 2026-12-02 (APR-026)
 - **Fase SDD activa:** PHASE 2 — PLAN (iniciada en APR-018). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code
-- **Último APR:** APR-025 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-026 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -23,9 +23,10 @@
 - PL-3 research aceptado (APR-023, D-44): `specs/001-flight-reservation-realtime/research.md`.
 - PL-4 (APR-024): datos semilla D-35 (research R10), zona horaria D-45, moneda D-46; spec sin PROPOSED_ASSUMPTION.
 - PL-5a (APR-025): `plan.md` y `data-model.md`; D-47 a D-49.
+- PL-5b (APR-026): `contracts/rest-api.md`, `contracts/realtime-events.md`, `quickstart.md`; D-50.
 
 ## Siguiente actividad (no autorizada todavía)
-- PL-5b: contracts/ (REST + eventos Socket.IO) y quickstart.md.
+- PL-6: dirección UX/UI (`docs/design/ux-ui.md`; Impeccable `shape`/`init` con APR).
 - Hoja de ruta de Plan aprobada como marco: PL-1..PL-9 (ver APR-018 en audit-log).
 
 ## Pendientes
