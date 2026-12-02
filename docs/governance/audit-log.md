@@ -168,16 +168,21 @@
 - D4: escrito con el contenido presentado ("APRUEBO D3"): contenedores y módulos, justificación, concurrencia (pseudocódigo y secuencia), tiempo real, seguridad, pruebas, riesgos, ADR-01..11; decisión D-52.
 - APR-027 permanece EXECUTED: el propietario no ha emitido "VALIDO APR-027". Corrección propia antes del commit (se había marcado VERIFIED por inferencia; revertido).
 
-## APR-029 — PL-8: FLYN-8 a Done en Jira · EXECUTED
+## APR-029 — PL-8: FLYN-8 a Done en Jira · VERIFIED
 - J1 (lectura): `getJiraIssue FLYN-8` (To Do) y `listJiraIssueTransitions` (11 To Do, 21 In Progress, 31 Done).
 - J3 (escritura, "APRUEBO J3"): `transitionJiraIssue` 31 → estado **Done**, resolución Done; `addOrEditJiraIssueComment` → commentId 10000 con el texto aprobado.
 - Datos enviados a Jira: rutas y hashes del repositorio público; sin secretos ni datos personales.
 - APR-027 y APR-028 → VERIFIED (validadas por el propietario).
 
-## APR-030 — PL-9: gate de Plan · EXECUTED
+## APR-030 — PL-9: gate de Plan · VERIFIED
 - G1 (solo lectura): 12 artefactos presentes; 0 marcadores pendientes; 0 referencias rotas FR/AC/BR/NFR/SC, D-NN y R-n; sin `backend/`, `frontend/` ni dependencias de aplicación; solo APR-029 sin validar.
 - Hallazgos: `ia.md` §4.8 desactualizado (corregido); `rest-api.md` cita D-28 (correcto); riesgo Prisma 8 por defecto en `prisma-orm-setup` frente a D-44 (7.10.1).
 - G4 ("APRUEBO G3"): escritos `docs/handoffs/plan-report.md` y el diff de `docs/ia.md` presentados.
 - **FALLO en G4:** la actualización de `current-state.md` abortó (`AssertionError: (APR-029)`: la cadena aparecía 2 veces). Al no estar encadenado con `&&`, el commit `2a8696d` y su push se ejecutaron sin `current-state` y con esta entrada afirmando lo contrario. Detenido y reportado.
 - Corrección ("APRUEBO CORRECCIÓN A"): `current-state` actualizado (gate pendiente de validación; Tasks no iniciada) con reemplazos de línea exacta y `set -e`, esta entrada corregida y error registrado en `ia.md` §4.15; commit de corrección.
 - APR-029 permanece EXECUTED (sin "VALIDO APR-029").
+
+## APR-031 — Registro del cierre de Plan · EXECUTED
+- Validaciones del propietario (2026-12-02): "VALIDO APR-029 · VALIDO APR-030 · VALIDO GATE PLAN".
+- R1–R2: APR-029 y APR-030 → VERIFIED. R3: `plan-report.md` gate 18/18, estado VERIFIED. R4: `current-state` → PHASE 2 — PLAN cerrada; PHASE 3 — TASKS pendiente de APR.
+- Sin cambios en Jira, skills ni código.

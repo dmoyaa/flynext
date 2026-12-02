@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-030)
-- **Fase SDD activa:** PHASE 2 — PLAN — gate pendiente de validación del propietario (iniciada en APR-018). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Actualizado:** 2026-12-02 (APR-031)
+- **Fase SDD activa:** ninguna. PHASE 3 — TASKS pendiente de APR. PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code
-- **Último APR:** APR-030 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-031 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -28,18 +28,16 @@
 - PL-7 (APR-028): `docs/architecture.md` completo; D-52.
 - PL-8 (APR-029): FLYN-8 → Done en Jira.
 - PL-9 (APR-030): gate de Plan (18 criterios: 15 VERIFIED, 3 PENDING_REVIEW) e informe `docs/handoffs/plan-report.md`; `docs/ia.md` actualizado.
+- Plan cerrada — gate 18/18 (VALIDO GATE PLAN, 2026-12-02; APR-031). Informe `docs/handoffs/plan-report.md` VERIFIED.
 
 ## Siguiente actividad (no autorizada todavía)
-- Validación del gate de Plan por el propietario ("VALIDO GATE PLAN").
-- Después: PHASE 3 — TASKS (`tasks.md`), **no iniciada**; requiere APR propia.
-- Hoja de ruta de Plan aprobada como marco: PL-1..PL-9 (ver APR-018 en audit-log).
+- PHASE 3 — TASKS (`specs/001-flight-reservation-realtime/tasks.md`), **no iniciada**; requiere APR propia.
 
 ## Pendientes
-- Validación de APR-029 y APR-030.
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.
 
 ## Acciones prohibidas en esta fase
-- Iniciar Tasks o Implement; generar código productivo; instalar dependencias de aplicación; escribir en Jira sin APR; ejecutar actividades PL-x sin su APR.
+- Iniciar Tasks sin APR; iniciar Implement; generar código productivo; instalar dependencias de aplicación; escribir en Jira sin APR.
 
 ## Herramientas
 - Spec Kit 1.4.7 · Claude Code 2.1.334 · codex-cli 0.173.0 (login OK) · git 2.53.0 · Node 22.23.5 (nvm) · Docker 29.10.1 / Compose 5.8.1 · Atlassian MCP conectado (escrituras en APR-012 y APR-014).

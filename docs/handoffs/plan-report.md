@@ -1,7 +1,7 @@
 # Informe final — PHASE 2: PLAN
 
 > Feature `001-flight-reservation-realtime` · Agente: Claude Code · Fecha: 2026-12-02 · APR-018 a APR-030
-> Estado: **PENDING_REVIEW** (gate pendiente de validación del propietario)
+> Estado: **VERIFIED** — gate 18/18 validado por el propietario ("VALIDO GATE PLAN", 2026-12-02; registrado en APR-031)
 
 ## A. Resumen ejecutivo
 Plan completó PL-1 a PL-8 con humano en el bucle:
@@ -26,7 +26,7 @@ No se ha escrito código de la aplicación ni se han instalado sus dependencias.
 | PL-6 | `docs/design/ux-ui.md` | APR-027 | `af31b92` |
 | PL-7 | `docs/architecture.md` | APR-028 | `9498b91` |
 | PL-8 | FLYN-8 → Done | APR-029 | `b54a830` |
-| PL-9 | Gate e informe | APR-030 | (este commit) |
+| PL-9 | Gate e informe | APR-030 | `2a8696d`, `4a2523a` (corrección) |
 
 ## C. Artefactos
 `specs/001-flight-reservation-realtime/`: `research.md`, `plan.md`, `data-model.md`, `contracts/rest-api.md`, `contracts/realtime-events.md`, `quickstart.md`.
@@ -56,9 +56,9 @@ D-02, D-03, D-07 (entorno) · D-35 (seed) · D-41, D-42 (skills y hooks) · D-43
 | 13 | Referencias cruzadas resolubles (FR/AC/BR/NFR/SC, D-NN, R-n) | VERIFIED | G1: 0 referencias rotas |
 | 14 | Integridad de Spec Kit | VERIFIED | `integration status` OK en cada commit |
 | 15 | Sin código productivo ni dependencias de la aplicación | VERIFIED | G1: no existen `backend/` ni `frontend/` |
-| 16 | Jira actualizado | PENDING_REVIEW | FLYN-8 Done (APR-029, pendiente de validar) |
-| 17 | `docs/ia.md` actualizado con hechos de Plan | PENDING_REVIEW | APR-030 |
-| 18 | Registros al día y publicados | PENDING_REVIEW | APR-030 G4 |
+| 16 | Jira actualizado | VERIFIED | FLYN-8 Done (APR-029) |
+| 17 | `docs/ia.md` actualizado con hechos de Plan | VERIFIED | APR-030 (+ corrección `4a2523a`) |
+| 18 | Registros al día y publicados | VERIFIED | APR-030, APR-031 |
 
 ## G. Riesgos abiertos para Tasks e Implement
 | Riesgo | Mitigación propuesta |
