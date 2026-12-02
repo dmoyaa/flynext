@@ -29,3 +29,11 @@
 | FLYN-4 (HU-02) | blocks | FLYN-6 (HU-04) |
 | FLYN-11 (TEC-05) | relates to | FLYN-4 (HU-02) |
 | FLYN-11 (TEC-05) | relates to | FLYN-5 (HU-03) |
+
+## Historial de estados
+
+| Fecha | Clave | Cambio | APR | Nota |
+|---|---|---|---|---|
+| 2026-12-02 | FLYN-8 (TEC-02) | To Do → Done (transición 31) | APR-029 | Comentario 10000 con enlace a `docs/architecture.md` y commits de Plan |
+
+Las demás incidencias siguen en To Do.

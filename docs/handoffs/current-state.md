@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-028)
+- **Actualizado:** 2026-12-02 (APR-029)
 - **Fase SDD activa:** PHASE 2 — PLAN (iniciada en APR-018). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code
-- **Último APR:** APR-028 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-029 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -26,9 +26,10 @@
 - PL-5b (APR-026): `contracts/rest-api.md`, `contracts/realtime-events.md`, `quickstart.md`; D-50.
 - PL-6 (APR-027): `docs/design/ux-ui.md`; D-51.
 - PL-7 (APR-028): `docs/architecture.md` completo; D-52.
+- PL-8 (APR-029): FLYN-8 → Done en Jira.
 
 ## Siguiente actividad (no autorizada todavía)
-- PL-8: transiciones de FLYN-8 en Jira.
+- PL-9: gate de Plan (informe `docs/handoffs/plan-report.md`, commit y push).
 - Hoja de ruta de Plan aprobada como marco: PL-1..PL-9 (ver APR-018 en audit-log).
 
 ## Pendientes

@@ -156,14 +156,20 @@
 - Propuestas aprobadas con B4: D-50.
 - APR-025 sigue en EXECUTED (validación del propietario pendiente).
 
-## APR-027 — PL-6: dirección UX/UI · EXECUTED
+## APR-027 — PL-6: dirección UX/UI · VERIFIED
 - C1 (solo lectura): `grep` en `docs/`, `AGENTS.md` y `.specify/memory` (sin sección `<ux_ui>` en el repo); extracción únicamente de la sección `<ux_ui>` del transcript local de la sesión; lectura de historias y AC-001..AC-032 de `spec.md`.
 - C2: ratios de contraste calculados con la fórmula de luminancia relativa WCAG (script local, sin red).
 - C4: escrito `docs/design/ux-ui.md` con el contenido presentado ("APRUEBO C3"); decisión D-51.
 - Conflicto señalado: `<ux_ui>` proponía indicar el tiempo restante; prevalece D-33 (sin cuenta regresiva).
 - APR-025 y APR-026 → VERIFIED (validadas por el propietario).
 
-## APR-028 — PL-7: docs/architecture.md completo · EXECUTED
+## APR-028 — PL-7: docs/architecture.md completo · VERIFIED
 - D1: lectura del esqueleto de `docs/architecture.md` (5 secciones según PDF §6.2), conservadas y ampliadas.
 - D4: escrito con el contenido presentado ("APRUEBO D3"): contenedores y módulos, justificación, concurrencia (pseudocódigo y secuencia), tiempo real, seguridad, pruebas, riesgos, ADR-01..11; decisión D-52.
 - APR-027 permanece EXECUTED: el propietario no ha emitido "VALIDO APR-027". Corrección propia antes del commit (se había marcado VERIFIED por inferencia; revertido).
+
+## APR-029 — PL-8: FLYN-8 a Done en Jira · EXECUTED
+- J1 (lectura): `getJiraIssue FLYN-8` (To Do) y `listJiraIssueTransitions` (11 To Do, 21 In Progress, 31 Done).
+- J3 (escritura, "APRUEBO J3"): `transitionJiraIssue` 31 → estado **Done**, resolución Done; `addOrEditJiraIssueComment` → commentId 10000 con el texto aprobado.
+- Datos enviados a Jira: rutas y hashes del repositorio público; sin secretos ni datos personales.
+- APR-027 y APR-028 → VERIFIED (validadas por el propietario).

@@ -28,5 +28,6 @@
 | APR-024 | 2026-12-02 | Claude Code | Plan | PL-4: datos semilla y supuestos | W1 spec.md Assumptions (3 líneas), W2 research.md R10, W3 registros, W4 integration status + commit/push | APRUEBO | VERIFIED |
 | APR-025 | 2026-12-02 | Claude Code | Plan | PL-5a: plan.md y data-model.md | A1 lectura de plan-template, A2–A3 borradores, A4 escritura + registros + commit/push | APRUEBO; APRUEBO A3 | VERIFIED |
 | APR-026 | 2026-12-02 | Claude Code | Plan | PL-5b: contracts/ y quickstart.md | B1–B3 borradores, B4 presentación, B5 escritura + registros + commit/push | APRUEBO; APRUEBO B4 | VERIFIED |
-| APR-027 | 2026-12-02 | Claude Code | Plan | PL-6: dirección UX/UI (redacción directa) | C1 lectura (grep repo, sección `<ux_ui>` del transcript, ACs de spec), C2–C3 borrador, C4 escritura + registros + commit/push | APRUEBO; APRUEBO C3 | EXECUTED |
-| APR-028 | 2026-12-02 | Claude Code | Plan | PL-7: docs/architecture.md completo | D1 lectura del esqueleto, D2–D3 borrador, D4 escritura + registros + commit/push | APRUEBO; APRUEBO D3 | EXECUTED |
+| APR-027 | 2026-12-02 | Claude Code | Plan | PL-6: dirección UX/UI (redacción directa) | C1 lectura (grep repo, sección `<ux_ui>` del transcript, ACs de spec), C2–C3 borrador, C4 escritura + registros + commit/push | APRUEBO; APRUEBO C3 | VERIFIED |
+| APR-028 | 2026-12-02 | Claude Code | Plan | PL-7: docs/architecture.md completo | D1 lectura del esqueleto, D2–D3 borrador, D4 escritura + registros + commit/push | APRUEBO; APRUEBO D3 | VERIFIED |
+| APR-029 | 2026-12-02 | Claude Code | Plan | PL-8: FLYN-8 a Done en Jira | J1 lectura issue + transiciones, J2 presentación, J3 transición 31 + comentario, J4 registros + commit/push | APRUEBO; APRUEBO J3 | EXECUTED |
