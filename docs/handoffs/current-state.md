@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-037)
-- **Fase SDD activa:** ninguna. PHASE 4 — IMPLEMENT pendiente de una APR emitida para Codex. PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
-- **Agente activo:** Claude Code
-- **Último APR:** APR-037 (ver `docs/governance/approval-log.md`)
+- **Actualizado:** 2026-12-02 (APR-038)
+- **Fase SDD activa:** PHASE 4 — IMPLEMENT, pendiente de que el propietario apruebe la APR del lote 1 propuesta por Codex (T001–T024). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Agente activo:** Codex (transferido en APR-038). Claude Code: solo auditoría, con APR emitida para él.
+- **Último APR:** APR-038 (ver `docs/governance/approval-log.md`) · Siguiente libre: **APR-039** (Codex)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -37,13 +37,13 @@
 - Tasks cerrada — gate 16/16 (VALIDO GATE TASKS, 2026-12-02; APR-037). Informe `docs/handoffs/tasks-report.md` VERIFIED.
 
 ## Siguiente actividad (no autorizada todavía)
-- PHASE 4 — IMPLEMENT: el propietario emite una APR para Codex (lote 1 propuesto: T001–T024) y se actualiza el agente activo a Codex. Codex arranca con `AGENTS.md` y `docs/handoffs/codex-handoff.md`. **No iniciada.**
+- Codex: leer `AGENTS.md` y `docs/handoffs/codex-handoff.md`, recuperar contexto con autorización y proponer APR-039 (lote 1: T001–T024). **No iniciada.**
 
 ## Pendientes
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.
 
 ## Acciones prohibidas en esta fase
-- Iniciar Implement sin una APR emitida para Codex; que Claude Code genere código productivo; instalar dependencias de aplicación; escribir en Jira sin APR.
+- Codex: ejecutar tareas fuera de su APR aprobada. Claude Code: escribir en el repositorio sin APR emitida para él; generar código productivo. Ambos: instalar dependencias de aplicación; escribir en Jira sin APR.
 
 ## Herramientas
 - Spec Kit 1.4.7 · Claude Code 2.1.334 · codex-cli 0.173.0 (login OK) · git 2.53.0 · Node 22.23.5 (nvm) · Docker 29.10.1 / Compose 5.8.1 · Atlassian MCP conectado (escrituras en APR-012 y APR-014).

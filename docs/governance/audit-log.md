@@ -213,7 +213,13 @@
 - H4 ("APRUEBO H3"): escritos `docs/handoffs/tasks-report.md` (gate 16 criterios: 13 VERIFIED, 3 PENDING_REVIEW) y `docs/handoffs/codex-handoff.md`; diff de `docs/ia.md` aplicado. `current-state` → gate de Tasks pendiente de validación; agente activo sigue siendo Claude Code; sin transferencia a Codex ni inicio de Implement.
 - APR-035 → VERIFIED.
 
-## APR-037 — Registro del cierre de Tasks · EXECUTED
+## APR-037 — Registro del cierre de Tasks · VERIFIED
 - Validaciones del propietario (2026-12-02): "VALIDO APR-036 · VALIDO GATE TASKS".
 - R1: APR-036 → VERIFIED. R2: `tasks-report.md` gate 16/16, estado VERIFIED. R3: `current-state` → PHASE 3 — TASKS cerrada; PHASE 4 — IMPLEMENT pendiente de APR emitida para Codex; agente activo sigue siendo Claude Code; lista "Completado" reordenada (sin cambios de contenido).
 - Sin cambios en Jira, skills ni código.
+
+## APR-038 — Handoff: agente activo → Codex · EXECUTED
+- Propietario: "APRUEBO APR-038" (AGENTS.md §9).
+- X1: APR-037 → VERIFIED. X2: `current-state` → agente activo **Codex**; PHASE 4 — IMPLEMENT pendiente de la APR del lote 1 (T001–T024) propuesta por Codex y aprobada por el propietario; siguiente APR libre APR-039.
+- A partir de este commit Claude Code no escribe en el repositorio salvo nueva APR emitida para él (p. ej., auditoría) y nueva transferencia.
+- No se aprobó ni lanzó ninguna acción de Codex. Sin cambios en Jira, skills ni código.

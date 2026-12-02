@@ -38,4 +38,5 @@
 | APR-034 | 2026-12-02 | Claude Code | Tasks | TK-3: comentarios en Jira por incidencia (D-54) | K1–K2 textos, K3 10 comentarios, K4 registros + commit/push | APRUEBO; APRUEBO K2 | VERIFIED |
 | APR-035 | 2026-12-02 | Claude Code | Tasks | TK-4: revisión de consistencia spec ↔ plan ↔ tasks | A1 verificación por script (sin /speckit-analyze), A3 diff, A4 aplicación + registros + commit/push | APRUEBO; APRUEBO A3 | VERIFIED |
 | APR-036 | 2026-12-02 | Claude Code | Tasks | TK-5: gate de Tasks, tasks-report, codex-handoff e ia.md | H1 verificación solo lectura, H2–H3 borradores, H4 escritura + registros + commit/push | APRUEBO; APRUEBO H3 | VERIFIED |
-| APR-037 | 2026-12-02 | Claude Code | Tasks | Registro del cierre de Tasks | R1–R3 registros, R4 integration status + commit/push | APRUEBO | EXECUTED |
+| APR-037 | 2026-12-02 | Claude Code | Tasks | Registro del cierre de Tasks | R1–R3 registros, R4 integration status + commit/push | APRUEBO | VERIFIED |
+| APR-038 | 2026-12-02 | Claude Code | Tasks → Implement | Handoff: agente activo → Codex | X1–X2 registros y current-state, X3 integration status + commit/push | APRUEBO | EXECUTED |
