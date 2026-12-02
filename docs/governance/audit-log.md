@@ -89,7 +89,14 @@
 - Commit único de línea base en `main`: `1dab499f9fcc8cf6b7cc0bac21be49fff7aa2957` (55 archivos, +8 855 líneas).
 - Desviación: 2 búsquedas adicionales de solo lectura para inspeccionar las coincidencias del escaneo (una falló por límite de regex de ugrep).
 
-## APR-017 — Remoto GitHub y push · EXECUTED
+## APR-017 — Remoto GitHub y push · VERIFIED
 - T1: formato HTTPS, usuario `dmoyaa`; `gh` no instalado en WSL.
 - T2: repositorio vacío `flynext`, público, creado por el propietario ("REPO CREADO").
 - T4–T7: commit de registros, `origin` = `https://github.com/dmoyaa/flynext.git`, push de `main` y verificación con `ls-remote`.
+- Cronología de T6: (1) push sin credenciales en WSL → BLOCKED (`could not read Username`); (2) diagnóstico: sin `credential.helper` en WSL; (3) opción B aprobada por el propietario: `credential.helper` global → GCM de Windows (`~/.gitconfig`; reversible con `git config --global --unset credential.helper`); (4) segundo push: credencial guardada rechazada por GitHub (`Invalid username or token`); (5) intento del propietario desde PowerShell: *dubious ownership* (no se añadió `safe.directory`); (6) push del propietario desde WSL: OK.
+- T7: `ls-remote` → `82b71ff987edd02aa33672bf7ad34e0ef38ae3c3 refs/heads/main`, igual al HEAD local; upstream `origin/main`.
+- Desviación: modificación de la configuración global de Git, fuera del límite original de la APR, aprobada expresamente por el propietario (opción B).
+
+## APR-018 — Inicio de PHASE 2 — PLAN · EXECUTED
+- Registros actualizados; `current-state` en PHASE 2 — PLAN.
+- Hoja de ruta PL-1..PL-9 aprobada como marco; cada actividad requiere su propia APR. PL-5 por redacción directa (sin `/speckit-plan`).
