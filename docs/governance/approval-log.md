@@ -32,4 +32,5 @@
 | APR-028 | 2026-12-02 | Claude Code | Plan | PL-7: docs/architecture.md completo | D1 lectura del esqueleto, D2–D3 borrador, D4 escritura + registros + commit/push | APRUEBO; APRUEBO D3 | VERIFIED |
 | APR-029 | 2026-12-02 | Claude Code | Plan | PL-8: FLYN-8 a Done en Jira | J1 lectura issue + transiciones, J2 presentación, J3 transición 31 + comentario, J4 registros + commit/push | APRUEBO; APRUEBO J3 | VERIFIED |
 | APR-030 | 2026-12-02 | Claude Code | Plan | PL-9: gate de Plan, informe e ia.md | G1 verificación solo lectura, G2–G3 borradores, G4 escritura + registros + commit/push | APRUEBO; APRUEBO G3 | VERIFIED |
-| APR-031 | 2026-12-02 | Claude Code | Plan | Registro del cierre de Plan | R1–R4 registros, R5 integration status + commit/push | APRUEBO | EXECUTED |
+| APR-031 | 2026-12-02 | Claude Code | Plan | Registro del cierre de Plan | R1–R4 registros, R5 integration status + commit/push | APRUEBO | VERIFIED |
+| APR-032 | 2026-12-02 | Claude Code | Tasks | Inicio de PHASE 3 — TASKS; hoja de ruta TK-1..TK-5 (marco) | TK-1: registros + commit/push | APRUEBO; M: a; J: a | EXECUTED |

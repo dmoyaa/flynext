@@ -182,7 +182,12 @@
 - Corrección ("APRUEBO CORRECCIÓN A"): `current-state` actualizado (gate pendiente de validación; Tasks no iniciada) con reemplazos de línea exacta y `set -e`, esta entrada corregida y error registrado en `ia.md` §4.15; commit de corrección.
 - APR-029 permanece EXECUTED (sin "VALIDO APR-029").
 
-## APR-031 — Registro del cierre de Plan · EXECUTED
+## APR-031 — Registro del cierre de Plan · VERIFIED
 - Validaciones del propietario (2026-12-02): "VALIDO APR-029 · VALIDO APR-030 · VALIDO GATE PLAN".
 - R1–R2: APR-029 y APR-030 → VERIFIED. R3: `plan-report.md` gate 18/18, estado VERIFIED. R4: `current-state` → PHASE 2 — PLAN cerrada; PHASE 3 — TASKS pendiente de APR.
 - Sin cambios en Jira, skills ni código.
+
+## APR-032 — Inicio de PHASE 3 — TASKS · EXECUTED
+- Propietario: "APRUEBO APR-032 · M: a · J: a". Hoja de ruta TK-1..TK-5 aprobada como marco (cada actividad con su APR).
+- Decisiones: D-53 (M-a, redacción directa de `tasks.md` siguiendo la plantilla, sin `/speckit-tasks`), D-54 (J-a, sin incidencias nuevas; mapeo T-NNN → FLYN existente y un comentario por incidencia).
+- TK-1: APR-031 → VERIFIED; `current-state` → PHASE 3 — TASKS activa.
