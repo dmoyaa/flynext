@@ -31,3 +31,4 @@
 | APR-027 | 2026-12-02 | Claude Code | Plan | PL-6: dirección UX/UI (redacción directa) | C1 lectura (grep repo, sección `<ux_ui>` del transcript, ACs de spec), C2–C3 borrador, C4 escritura + registros + commit/push | APRUEBO; APRUEBO C3 | VERIFIED |
 | APR-028 | 2026-12-02 | Claude Code | Plan | PL-7: docs/architecture.md completo | D1 lectura del esqueleto, D2–D3 borrador, D4 escritura + registros + commit/push | APRUEBO; APRUEBO D3 | VERIFIED |
 | APR-029 | 2026-12-02 | Claude Code | Plan | PL-8: FLYN-8 a Done en Jira | J1 lectura issue + transiciones, J2 presentación, J3 transición 31 + comentario, J4 registros + commit/push | APRUEBO; APRUEBO J3 | EXECUTED |
+| APR-030 | 2026-12-02 | Claude Code | Plan | PL-9: gate de Plan, informe e ia.md | G1 verificación solo lectura, G2–G3 borradores, G4 escritura + registros + commit/push | APRUEBO; APRUEBO G3 | EXECUTED |

@@ -17,7 +17,7 @@
 - Fases: Constitution → Specify → Clarify → Plan → Tasks → Implement → Validate.
 - Gobernanza: Principio 0 (*deny by default*). Cada acción de un agente requiere una solicitud APR-NNN, la aprobación del propietario, la ejecución, un informe de auditoría y la validación humana (`AGENTS.md`, `docs/governance/`).
 - Reparto de roles: Claude Code especifica y audita; Codex implementa; el propietario aprueba.
-- Las skills `speckit-*` no se invocaron en Specify. La especificación se redactó directamente siguiendo la plantilla oficial, para evitar que la skill asumiera requerimientos o generara métricas (ver §4.6).
+- Las skills `speckit-*` no se invocaron ni en Specify ni en Plan. Los artefactos se redactaron directamente siguiendo las plantillas oficiales, para evitar que la skill asumiera requerimientos o generara métricas (ver §4.6).
 
 ## 3. Prompts clave
 
@@ -28,6 +28,9 @@
 | Clarify | Preguntas estructuradas con opciones sobre 14 ambigüedades (AMB-01..AMB-14) | Decisiones D-14 a D-34, aprobadas por el propietario |
 | Specify | Especificación con trazabilidad PDF → US → FR → AC | `specs/001-flight-reservation-realtime/spec.md` |
 | Specify | Backlog Jira con contenido completo, revisado antes de crearse | FLYN-1..FLYN-14 |
+| Plan | Verificación de skills de terceros (fuente, licencia, versión, comportamiento) antes de instalarlas | `docs/skills.md`; Impeccable y 2 skills de Prisma instaladas con controles (APR-021, APR-022) |
+| Plan | Research con alternativas por tema y decisión humana | `research.md` R1–R10; D-44 |
+| Plan | Redacción directa de plan, modelo, contratos, UX/UI y arquitectura, con borrador completo antes de cada escritura | APR-025 a APR-028; D-47 a D-52 |
 
 ## 4. Errores, propuestas subóptimas y correcciones (reales)
 
@@ -38,13 +41,21 @@
 5. **Incumplimientos del protocolo detectados en auditoría:** ejecución en paralelo de pasos que exigían secuencia (APR-001, APR-005), y uso de herramientas no declaradas (ToolSearch, grep, una lectura previa). Quedaron registrados como desviaciones.
 6. **Conflicto entre skills y gobernanza.** Las skills de Spec Kit tienden a asumir requerimientos y proponer métricas. Se mitigó dando precedencia a `AGENTS.md` y redactando los artefactos sin invocar las skills.
 7. **Conclusión incompleta en la inspección de Jira.** La IA concluyó que el proyecto no tenía campo de prioridad (APR-011), pero Jira asignó "Medium" por defecto al crear las incidencias (APR-012). La prioridad se gestiona con etiquetas (D-38).
-8. **Inconsistencias menores pendientes:** FR-021 está redactado "no MUST" en lugar de "MUST NOT", y FLYN-6 cita FR-026, que la especificación clasifica como transversal.
+8. **Inconsistencias menores, corregidas en APR-014:** FR-021 pasó de "no MUST" a "MUST NOT", y la descripción de FLYN-6 aclara que FR-026 es transversal.
+9. **Push sin credenciales en WSL** (APR-017): el primer push falló porque WSL no tenía `credential.helper`. La IA no dio por bueno un "push hecho" que no aparecía en `git ls-remote`; se configuró el GCM y se verificó.
+10. **Instalación de Docker** (APR-020): el prefijo `!` no admite `sudo` y el archivo de repositorio previsto no llegó a crearse. Se sustituyó por una línea `deb` equivalente, ejecutada por el propietario en su terminal.
+11. **Instalador binario con efectos no declarados** (APR-022): el instalador de Impeccable no se podía inspeccionar como código fuente y creó hooks y subagentes no previstos. La IA se detuvo; el propietario decidió desactivar los hooks y conservar los subagentes (D-42).
+12. **Desajuste entre una skill y la decisión de stack:** `prisma-orm-setup` usa Prisma 8 por defecto, mientras que D-44 fija 7.10.1. Se detectó en el gate de Plan y queda como riesgo para Tasks.
+13. **Validación inferida** (APR-028): la IA marcó APR-027 como VERIFIED sin la validación expresa del propietario. Lo detectó antes del commit y lo revirtió.
+14. **Criterio en conflicto:** los criterios UX/UI del master prompt proponían mostrar el tiempo restante, pero D-33 lo había descartado. Prevaleció la decisión humana (APR-027).
 
 ## 5. Impacto (cualitativo, con evidencia)
 
 - Trazabilidad completa PDF → historia → FR/AC → Jira (tabla de Trazabilidad de la especificación y `docs/jira-mapping.md`).
 - Ambigüedades resueltas antes de diseñar: 14 identificadas y decididas por el humano (decision-log).
 - No se miden ahorros de tiempo: no hay una línea base comparable registrada.
+- Plan: 0 referencias rotas entre spec, decisiones y artefactos de diseño (verificación del gate, APR-030).
+- Accesibilidad: contrastes de la paleta calculados con la fórmula WCAG, no estimados (`ux-ui.md` §2.1).
 
 ## 6. Pendiente por fase
-- Plan, Tasks, Implement y Validate: se añadirán prompts, errores y correcciones reales de cada fase.
+- Tasks, Implement y Validate: se añadirán prompts, errores y correcciones reales de cada fase.

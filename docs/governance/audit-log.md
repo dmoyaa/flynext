@@ -173,3 +173,9 @@
 - J3 (escritura, "APRUEBO J3"): `transitionJiraIssue` 31 → estado **Done**, resolución Done; `addOrEditJiraIssueComment` → commentId 10000 con el texto aprobado.
 - Datos enviados a Jira: rutas y hashes del repositorio público; sin secretos ni datos personales.
 - APR-027 y APR-028 → VERIFIED (validadas por el propietario).
+
+## APR-030 — PL-9: gate de Plan · EXECUTED
+- G1 (solo lectura): 12 artefactos presentes; 0 marcadores pendientes; 0 referencias rotas FR/AC/BR/NFR/SC, D-NN y R-n; sin `backend/`, `frontend/` ni dependencias de aplicación; solo APR-029 sin validar.
+- Hallazgos: `ia.md` §4.8 desactualizado (corregido); `rest-api.md` cita D-28 (correcto); riesgo Prisma 8 por defecto en `prisma-orm-setup` frente a D-44 (7.10.1).
+- G4 ("APRUEBO G3"): escritos `docs/handoffs/plan-report.md` y el diff de `docs/ia.md` presentados; `current-state` → gate pendiente de validación; Tasks no iniciada.
+- APR-029 permanece EXECUTED (sin "VALIDO APR-029").
