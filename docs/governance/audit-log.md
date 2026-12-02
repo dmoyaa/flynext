@@ -140,7 +140,13 @@
 - Q4: propietario "R1–R9: ACEPTO" (D-44). Q5: `specs/001-flight-reservation-realtime/research.md` escrito con el contenido presentado, más una línea de estado (aceptación D-44) y un anexo de versiones con los datos de Q1–Q2.
 - Desviación: consulta adicional de solo lectura de dist-tags (prisma, @prisma/client, typescript) y peer TS de `@angular/compiler-cli`.
 
-## APR-024 — PL-4: datos semilla y supuestos · EXECUTED
+## APR-024 — PL-4: datos semilla y supuestos · VERIFIED
 - W1: `spec.md` Assumptions: referencia de D-35 a `research.md` R10; los 2 PROPOSED_ASSUMPTION pasan a DEC [D-45] (zona horaria) y DEC [D-46] (moneda). `PROPOSED_ASSUMPTION` restantes: 0.
 - W2: `research.md` R10 (datos semilla, fechas relativas al seed, aeronaves S/M, usuarios, seed idempotente, zona horaria).
 - W3: D-35 APROBADA; D-45, D-46.
+
+## APR-025 — PL-5a: plan.md y data-model.md · EXECUTED
+- A1: lectura de `.specify/templates/plan-template.md` (sin `/speckit-plan`).
+- A2–A3: borradores presentados; propietario "APRUEBO A3". A4: escritos `plan.md` (Constitution Check 15/15 PASS) y `data-model.md` (7 entidades, transiciones, invariantes I1–I9) con el contenido presentado.
+- Propuestas de detalle aprobadas con A3: D-47 (validación del pago simulado), D-48 (precedencia del estado visible), D-49 (selección activa única ampliable).
+- Desviación: lectura adicional de solo lectura de `spec.md` (FR, NFR, BR, estados, entidades; líneas 139–270) para redactar con precisión.

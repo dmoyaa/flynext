@@ -25,4 +25,5 @@
 | APR-021 | 2026-12-02 | Claude Code | Plan | PL-2: verificación de skills candidatas | K1–K4 lecturas web (agente web-fetch), K5 docs/skills.md, K6 registros + commit/push | APRUEBO; APRUEBO K5 | VERIFIED |
 | APR-022 | 2026-12-02 | Claude Code | Plan | Instalación de skills autorizadas | I1–I7 Impeccable (instalador npm inspeccionado; hooks desactivados), P1–P3 Prisma (copia manual fijada a commit), R1–R3 registros + AGENTS.md §5 + commit/push | APRUEBO; CONTINUAR A; I7: b · AGENTES: conservar | VERIFIED |
 | APR-023 | 2026-12-02 | Claude Code | Plan | PL-3: research técnico | Q1–Q2 versiones (npm view, docker manifest), Q3–Q4 borrador, Q5 research.md + registros + commit/push | APRUEBO; R1–R9: ACEPTO | VERIFIED |
-| APR-024 | 2026-12-02 | Claude Code | Plan | PL-4: datos semilla y supuestos | W1 spec.md Assumptions (3 líneas), W2 research.md R10, W3 registros, W4 integration status + commit/push | APRUEBO | EXECUTED |
+| APR-024 | 2026-12-02 | Claude Code | Plan | PL-4: datos semilla y supuestos | W1 spec.md Assumptions (3 líneas), W2 research.md R10, W3 registros, W4 integration status + commit/push | APRUEBO | VERIFIED |
+| APR-025 | 2026-12-02 | Claude Code | Plan | PL-5a: plan.md y data-model.md | A1 lectura de plan-template, A2–A3 borradores, A4 escritura + registros + commit/push | APRUEBO; APRUEBO A3 | EXECUTED |

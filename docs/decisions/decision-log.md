@@ -48,3 +48,6 @@
 | D-44 | Research PL-3 R1–R9 aceptado: Angular 22.3 + NestJS 12.6 + TypeScript 6.0 + Prisma 7.10.1 (estable) + PostgreSQL 18 + Socket.IO 4.8; REST para mutaciones y Socket.IO para push; UPDATE condicional atómico + UNIQUE; expiración en BD con barrido y comprobación perezosa; JWT + roles + argon2; Compose solo para PostgreSQL (ver `research.md`) | APROBADA | 2026-12-02 | Propietario |
 | D-45 | Zona horaria única `America/Bogota` para búsqueda y presentación; instantes en UTC en BD (antes PROPOSED_ASSUMPTION) | APROBADA | 2026-12-02 | Propietario |
 | D-46 | Moneda única COP, importes enteros sin decimales (antes PROPOSED_ASSUMPTION) | APROBADA | 2026-12-02 | Propietario |
+| D-47 | Pago simulado: Luhn (13–19 dígitos), vencimiento MM/AA vigente, CVV 3–4, titular no vacío; tarjeta de rechazo `4000 0000 0000 0002`; solo se guardan los últimos 4 dígitos (plan.md) | APROBADA | 2026-12-02 | Propietario |
+| D-48 | Estado visible del vuelo derivado con precedencia Cancelado > Agotado > Retrasado > Programado; la API expone además `status` y `soldOut` (data-model.md) | APROBADA | 2026-12-02 | Propietario |
+| D-49 | Una sola selección activa por cliente y vuelo; añadir asientos la amplía sin reiniciar el temporizador (índice único parcial; data-model.md) | APROBADA | 2026-12-02 | Propietario |
