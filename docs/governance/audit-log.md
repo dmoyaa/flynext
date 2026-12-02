@@ -1,0 +1,90 @@
+# Registro de auditoría
+
+## APR-001 — Inspección inicial · VERIFIED
+- Entorno: Ubuntu 26.04.1 LTS sobre WSL2, bash 5.3.9. La raíz `/home/david/flynext` no es un repo Git.
+- Hallazgos: el PDF está en la raíz; `Flynext-backend/` y `Flynext-frontend/` contienen solo `.git`.
+- Herramientas: git 2.53.0, npm 10.9.2 (Windows), Python 3.14.4, uv 0.13.12, specify, codex y claude presentes. `node` y `docker` ausentes en WSL.
+- Desviación: los comandos se ejecutaron en paralelo, no uno a uno.
+
+## APR-002 — Lectura del PDF · VERIFIED
+- Primer intento: FAILED (`pdftoppm is not installed`). Opción A (Read sin `pages`): OK, 4/4 páginas.
+- Resultado: inventario literal por página (HU-1 a HU-4, §4 requisitos técnicos, §5 estructura, §6 docs obligatorios, §7 checklist de 8 ítems).
+
+## APR-003 — Verificación de herramientas · VERIFIED
+- specify-cli 1.4.8.dev0, codex-cli 0.173.0, Claude Code 2.1.334, Node v22.17.1 (solo Windows).
+- Repos `Flynext-backend` y `Flynext-frontend`: rama `main` sin commits, con remoto GitHub.
+- Atlassian: Jira read-write accesible.
+- Desviación: uso de ToolSearch (carga de esquemas MCP) no declarado.
+
+## APR-004 — Preparación metodológica · VERIFIED
+- Flags de `specify init` verificados (`--here`, `--force`, `--integration`, `--non-interactive`, `--extension`).
+- Mecanismo `CLAUDE.md` con `@AGENTS.md` verificado en la documentación oficial de Claude Code.
+- W4 (documentación de Codex): HTTP 503.
+- Desviación: `grep` sobre la salida guardada de W3, no declarado.
+
+## APR-005 — Spec Kit v1.4.7 y sandbox · VERIFIED
+- P2 (`uv tool install … @v1.4.7`) denegado por el clasificador del modo auto. Lo ejecutó el propietario.
+- `init` con Claude y Codex en el sandbox: 40 archivos, sin `git init`, sin escrituras globales, sin AGENTS.md ni CLAUDE.md.
+- Desviación: P2–P5 se lanzaron en paralelo pese a exigirse secuencia estricta (P3–P5 son de lectura, sin efectos).
+
+## APR-006 — Repo local R1 · VERIFIED
+- `/home/david/flynext/flynext` creado. `specify init --here` y la integración codex: status OK.
+- Copia del PDF en `docs/source/` con SHA-256 idéntico (`d55b6d5d…cfae85302`).
+- `git init -b main`, sin commits ni remotos.
+- Codex lee `AGENTS.md` desde la raíz Git hacia abajo (límite de 32 KiB), según la documentación oficial.
+- Advertencia: el directorio de trabajo de la sesión cambió a `/home/david/flynext/flynext` tras Q3.
+
+## APR-007 — Gobernanza e instrucciones compartidas · VERIFIED
+- 8 archivos creados: AGENTS.md (6 970 bytes), CLAUDE.md, .gitignore, docs/governance/{protocol,approval-log,audit-log}.md, docs/decisions/decision-log.md, docs/handoffs/current-state.md.
+- Spec Kit `integration status`: OK (0 archivos gestionados modificados). Sin commits.
+
+## APR-008 — Constitución v1.0.0 · VERIFIED
+- `.specify/memory/constitution.md` escrito (Principio 0 + I–XIV). 4 registros actualizados. `integration status`: OK.
+- Desviación: lectura previa (3 líneas) de constitution.md, exigida por la herramienta Write, no declarada.
+
+## Actividades 7 y 8 — Análisis funcional y Clarify · VERIFIED
+- Realizadas sin herramientas, sobre el contenido del PDF leído en APR-002. VERIFIED por el propietario.
+- Decisiones resultantes: D-14 a D-34 (ver `docs/decisions/decision-log.md`).
+
+## APR-009 — Registro de Clarify · VERIFIED
+- Lectura de `.specify/templates/spec-template.md` (estructura oficial de la especificación).
+- D-14 a D-35 registradas; D-05 resuelta. Sin desviaciones.
+
+## APR-010 — Especificación del MVP · VERIFIED
+- `specs/001-flight-reservation-realtime/spec.md` y `.specify/feature.json` escritos; 3 registros actualizados.
+- Observación conocida: FR-021 redactado como "no MUST poder generarse" en lugar de "MUST NOT" (sin parche solicitado).
+
+## APR-011 — Inspección de Jira · VERIFIED
+- Único proyecto: `FLYN` "Flynext" (team-managed, 0 incidencias). La clave FRS no existe. Tipos: Epic, Story, Task, Bug, Subtask.
+- Workflow: To Do → In Progress → Done. Campo priority ausente en la pantalla de creación de Story. Permiso de creación: sí. Duplicados: 0.
+- Desviaciones: prioridades verificadas vía `getJiraIssueTypeMetaWithFields` y permiso vía `listJiraProjects action=create` (no existen operaciones dedicadas); JQL con `project = FLYN` en lugar de FRS.
+
+## APR-012 — Backlog Jira y trazabilidad · VERIFIED
+- Creadas 14 incidencias en To Do: épicas FLYN-1 (funcional) y FLYN-2 (técnica); historias FLYN-3..6 (parent FLYN-1); tareas FLYN-7..14 (parent FLYN-2).
+- Enlaces: FLYN-4 blocks FLYN-5 y FLYN-6; FLYN-11 relates to FLYN-4 y FLYN-5. Verificado con JQL.
+- Tabla de trazabilidad de spec.md actualizada; mapeo en `docs/jira-mapping.md`.
+- Observación: Jira asignó prioridad por defecto "Medium" a todas las incidencias, aunque el campo no aparecía en la metadata de creación.
+
+## APR-013 — Documentos entregables iniciales · VERIFIED
+- K5: README.md no existía (comprobado con `ls`).
+- Creados: `docs/ia.md` (hechos reales de Specify, sin métricas), `docs/architecture.md` (esqueleto con requisitos de concurrencia y tiempo real; tecnología PENDIENTE) y `README.md` (esqueleto, estado Specify).
+- Registros: APR-012 → VERIFIED; alta de APR-013; current-state actualizado.
+
+## APR-014 — Correcciones, quality gate, informe final y handoff · VERIFIED
+- L1: `spec.md:170` FR-021 "no MUST" → "MUST NOT". L2: `spec.md:18` nota de referencias Jira → proyecto FLYN. Enmienda de redacción, sin cambio funcional.
+- L3: descripción de FLYN-6 → "FR-024, FR-025 (FR-026 transversal)". Sigue en To Do.
+- M1: criterios del gate en la constitución. M2: secciones A–J y 27 criterios del gate recuperados literalmente del transcript de la sesión. M3: 0 NEEDS CLARIFICATION / TODO / PENDING; 2 PROPOSED_ASSUMPTION. M4: `integration status` OK; 0 archivos de código productivo. M5: 0 incidencias FLYN fuera de To Do.
+- N1: `docs/handoffs/specify-report.md`, aprobado su contenido ("APRUEBO N1"). Gate: 26/27 VERIFIED; el criterio 22 (handoff) se resuelve con N2.
+- Desviaciones: en M2, 4 búsquedas en lugar de 1 (2 fallaron por límites de complejidad de regex de ugrep; se añadieron búsquedas de `<quality_gate>` e "impeccable"); en M3, lecturas adicionales de supuestos, riesgos y decisiones pendientes. Todas de solo lectura.
+
+## Cierre de PHASE 1 — SPECIFY · VERIFIED
+- Specify cerrada: "VALIDO APR-014" y "VALIDO GATE SPECIFY" del propietario (2026-12-02). Gate 27/27 VERIFIED.
+
+## APR-015 — Registro del cierre de Specify · VERIFIED
+- Actualizados approval-log, audit-log, `docs/handoffs/specify-report.md` (estado, criterio 22, resumen) y current-state. Sin Git, Jira ni skills.
+
+## APR-016 — Primer commit · EXECUTED
+- S1: primer intento BLOCKED por falta de identidad Git; la configuró el propietario y respondió "CONTINUAR APR-016".
+- S2: `.claude/settings.local.json` ignorado; escaneo de secretos sin valores reales (solo texto normativo y documentación de Spec Kit).
+- Commit único de línea base en `main` (el hash se registra en la siguiente APR).
+- Desviación: 2 búsquedas adicionales de solo lectura para inspeccionar las coincidencias del escaneo (una falló por límite de regex de ugrep).

@@ -1,0 +1,24 @@
+# Dependencias y builds
+node_modules/
+dist/
+build/
+coverage/
+.angular/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Configuración local de agentes (las skills de .claude/ y .agents/ sí se versionan)
+.claude/settings.local.json
+CLAUDE.local.md
+.codex-log/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,20 @@
+# Registro de aprobaciones
+
+| ID | Fecha | Agente | Fase | Actividad | Alcance resumido | Decisión humana | Estado |
+|---|---|---|---|---|---|---|---|
+| APR-001 | 2026-12-02 | Claude Code | Specify | Inspección inicial del entorno | Comandos de lectura C1–C9 | APRUEBO | VERIFIED |
+| APR-002 | 2026-12-02 | Claude Code | Specify | Lectura completa del PDF | Read del PDF. Falló por falta de `pdftoppm`; luego opción A: Read sin `pages` | APRUEBO; luego "APRUEBO A, Y SI FALLA B" | VERIFIED |
+| APR-003 | 2026-12-02 | Claude Code | Specify | Verificación de herramientas | V1–V8 (versiones, repos, Node) + Atlassian M1–M2 de lectura | APRUEBO | VERIFIED |
+| APR-004 | 2026-12-02 | Claude Code | Specify | Preparación metodológica Spec Kit | `specify --help`/`version` + WebFetch W1–W4 (W4 con HTTP 503) | APRUEBO | VERIFIED |
+| APR-005 | 2026-12-02 | Claude Code | Specify | Fijar Spec Kit v1.4.7 y prueba de `init` en sandbox | P1–P12. P2 denegado por el clasificador y ejecutado por el propietario; consulta adicional a la página de instalación (opción A) | APRUEBO; "a" | VERIFIED |
+| APR-006 | 2026-12-02 | Claude Code | Specify | Crear repo local R1 + `specify init` + copia del PDF | Q1–Q7. Q1 redirigido a otro dominio, autorizado (opción A) | APRUEBO; "a" | VERIFIED |
+| APR-007 | 2026-12-02 | Claude Code | Specify | Gobernanza e instrucciones compartidas | Escritura de 8 archivos (AGENTS.md, CLAUDE.md, .gitignore, docs/governance, docs/decisions, docs/handoffs) | APRUEBO | VERIFIED |
+| APR-008 | 2026-12-02 | Claude Code | Specify | Constitución + actualización de registros | Write de constitution.md; Edit de 4 registros; verificación con `integration status` | APRUEBO | VERIFIED |
+| APR-009 | 2026-12-02 | Claude Code | Specify | Registro de Clarify + lectura de spec-template | Read de spec-template.md; Edit de 4 registros (D-14 a D-35) | APRUEBO; FR-022a: SÍ; AMB-14: SÍ | VERIFIED |
+| APR-010 | 2026-12-02 | Claude Code | Specify | Escritura de la especificación del MVP | Write de specs/001-flight-reservation-realtime/spec.md y .specify/feature.json; Edit de 3 registros | APRUEBO | VERIFIED |
+| APR-011 | 2026-12-02 | Claude Code | Specify | Inspección de Jira (solo lectura) | J1–J7: discover, proyectos, tipos, campos, estados, permiso de creación, JQL de duplicados | APRUEBO; D-36/D-37/D-38: a | VERIFIED |
+| APR-012 | 2026-12-02 | Claude Code | Specify | Backlog Jira + trazabilidad | G1–G10: 14 incidencias FLYN-1..14, 4 enlaces, tabla de trazabilidad de spec.md, registros, docs/jira-mapping.md | APRUEBO | VERIFIED |
+| APR-013 | 2026-12-02 | Claude Code | Specify | Documentos entregables iniciales | K1–K5: Write de docs/ia.md, docs/architecture.md (esqueleto) y README.md (esqueleto); actualización de registros | APRUEBO | VERIFIED |
+| APR-014 | 2026-12-02 | Claude Code | Specify | Correcciones menores, quality gate, informe final y handoff | L1–L2 (redacción de spec.md), L3 (descripción de FLYN-6), M1–M5 (lecturas), N1 (specify-report.md), N2 (registros) | APRUEBO; APRUEBO N1 | VERIFIED |
+| APR-015 | 2026-12-02 | Claude Code | Specify | Registro del cierre de Specify | P1–P4: approval-log, audit-log, specify-report.md, current-state.md | APRUEBO | VERIFIED |
+| APR-016 | 2026-12-02 | Claude Code | Entre fases | Primer commit (línea base de Specify) | S1–S6: identidad Git, escaneo de secretos, registros, git add, commit, git log | APRUEBO; CONTINUAR (tras configurar identidad) | EXECUTED |

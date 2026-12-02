@@ -1,0 +1,42 @@
+# Registro de decisiones
+
+| ID | Decisión | Estado | Fecha | Origen |
+|---|---|---|---|---|
+| D-01 | Repositorio único nuevo (R1), con la estructura del PDF §5 | APROBADA | 2026-12-02 | Propietario |
+| D-02 | Runtime Node.js: WSL o Windows (v22.17.1 solo en Windows) | PENDIENTE (Plan) | — | — |
+| D-03 | Docker no disponible en WSL; Docker Compose es una propuesta del stack | PENDIENTE (Plan) | — | — |
+| D-04 | Estado de los repos `Flynext-backend`/`Flynext-frontend`: vacíos, con remoto GitHub | RESUELTA (informativa) | 2026-12-02 | APR-003 |
+| D-05 | Cómo se distingue al actor "administrador o usuario espectador" de HU-4 | RESUELTA por D-18/D-20 | 2026-12-02 | Propietario |
+| D-06 | Fijar Spec Kit en la v1.4.7 estable | APROBADA | 2026-12-02 | Propietario |
+| D-07 | Autenticación de Codex sin verificar; necesaria antes de Implement | PENDIENTE | — | — |
+| D-08 | Verificar `specify init` en un sandbox antes del repo real | APROBADA y ejecutada | 2026-12-02 | Propietario |
+| D-09 | Verificar en la documentación oficial cómo Codex lee AGENTS.md | APROBADA y verificada | 2026-12-02 | Propietario |
+| D-10 | Repo en `/home/david/flynext/flynext/`; remoto GitHub más adelante | APROBADA | 2026-12-02 | Propietario |
+| D-11 | Versionar una copia del PDF en `docs/source/` | APROBADA | 2026-12-02 | Propietario |
+| D-12 | Conservar el sandbox del scratchpad (no borrarlo) | APROBADA | 2026-12-02 | Propietario |
+| D-13 | Objetivo de accesibilidad WCAG 2.2 AA (constitución, principio IX) | APROBADA con APR-008 | 2026-12-02 | Propietario |
+| D-14 | El administrador cambia el estado de los vuelos (FR-024) | APROBADA | 2026-12-02 | Propietario |
+| D-15 | Dueño del bloqueo = usuario autenticado (sustituye a "sesión anónima") | APROBADA (revisada) | 2026-12-02 | Propietario |
+| D-16 | Varios asientos por reserva | APROBADA | 2026-12-02 | Propietario |
+| D-17 | "Agotado" automático cuando hay 0 asientos disponibles; reversible | APROBADA | 2026-12-02 | Propietario |
+| D-18 | Login con roles cliente y administrador; usuarios semilla; sin registro | APROBADA | 2026-12-02 | Propietario |
+| D-19 | Búsqueda pública; login al bloquear y confirmar | APROBADA | 2026-12-02 | Propietario |
+| D-20 | Dashboard HU-4 visible para clientes autenticados y administrador | APROBADA | 2026-12-02 | Propietario |
+| D-21 | El administrador cambia estados y ve el dashboard; no compra | APROBADA | 2026-12-02 | Propietario |
+| D-22 | Máximo de asientos por reserva configurable, 4 por defecto | APROBADA | 2026-12-02 | Propietario |
+| D-23 | Un temporizador por selección; los asientos expiran juntos | APROBADA | 2026-12-02 | Propietario |
+| D-24 | Confirmación todo o nada; un código único por reserva | APROBADA | 2026-12-02 | Propietario |
+| D-25 | Duración del bloqueo configurable, 5 min por defecto (PDF: ej. 5-10 min) | APROBADA | 2026-12-02 | Propietario |
+| D-26 | Ante una desconexión, el bloqueo se mantiene hasta expirar | APROBADA | 2026-12-02 | Propietario |
+| D-27 | Vuelo cancelado: se liberan los bloqueos y se impiden nuevos; las reservas confirmadas se mantienen | APROBADA | 2026-12-02 | Propietario |
+| D-28 | FR-021 (liberar la selección) incluida; FR-022 (cuenta regresiva) excluida | APROBADA | 2026-12-02 | Propietario |
+| D-29 | Filtros de HU-1: solo origen, destino y fecha | APROBADA | 2026-12-02 | Propietario |
+| D-30 | Pasajero por asiento + tarjeta ficticia validada en formato, sin almacenar; un número de prueba simula el rechazo | APROBADA | 2026-12-02 | Propietario |
+| D-31 | Boleto en pantalla (código, vuelo, asientos, pasajeros, importe) | APROBADA | 2026-12-02 | Propietario |
+| D-32 | Tarifa por vuelo; total = tarifa × número de asientos | APROBADA | 2026-12-02 | Propietario |
+| D-33 | FR-022a: distinguir los asientos bloqueados por mí de los bloqueados por otros, sin cuenta regresiva | APROBADA | 2026-12-02 | Propietario |
+| D-34 | AMB-14: "tiempo real" = el cambio se ve sin recargar una vez confirmado por el servidor; sin métricas numéricas | APROBADA | 2026-12-02 | Propietario |
+| D-35 | AMB-13: datos semilla de vuelos y aeronaves | PENDIENTE (Plan) | — | — |
+| D-36 | Jira: reutilizar el proyecto team-managed existente `FLYN` "Flynext" (la clave FRS no existe) | APROBADA | 2026-12-02 | Propietario |
+| D-37 | Workflow Jira sin modificar (To Do / In Progress / Done); la fase SDD se indica con etiquetas `sdd-*` | APROBADA | 2026-12-02 | Propietario |
+| D-38 | Prioridad indicada con etiquetas `prioridad-p1` / `prioridad-p2` y el orden del backlog | APROBADA | 2026-12-02 | Propietario |

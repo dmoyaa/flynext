@@ -1,0 +1,32 @@
+# Estado actual del proyecto
+
+- **Actualizado:** 2026-12-02 (APR-015)
+- **Fase SDD activa:** PHASE 1 — SPECIFY: CERRADA (VERIFIED). Ninguna fase activa hasta aprobar Plan.
+- **Agente activo:** Claude Code
+- **Último APR:** APR-015 (ver `docs/governance/approval-log.md`)
+
+## Completado
+- Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
+- Spec Kit v1.4.7 inicializado con las integraciones claude y codex.
+- Gobernanza compartida: AGENTS.md, CLAUDE.md y registros.
+- Constitución v1.0.0 ratificada.
+- Análisis funcional (Actividad 7) y Clarify (Actividad 8) VERIFIED; decisiones D-14 a D-34.
+
+- Especificación `specs/001-flight-reservation-realtime/spec.md` VERIFIED (APR-010).
+- Jira: backlog creado en FLYN (FLYN-1..14), mapeo en `docs/jira-mapping.md` (APR-012, VERIFIED). Decisiones D-36 a D-38.
+- Documentos iniciales (ia, architecture, README) — APR-013 (VERIFIED).
+- Correcciones de redacción (FR-021, nota Jira, FLYN-6), quality gate e informe final `docs/handoffs/specify-report.md` — APR-014 (VERIFIED).
+- Specify cerrada — gate 27/27 (VALIDO GATE SPECIFY, 2026-12-02).
+
+## Siguiente actividad (no autorizada todavía)
+- Primer commit (APR propia) y/o solicitud de inicio de PHASE 2 — PLAN.
+
+## Pendientes
+- Decisiones D-02, D-03, D-07 y D-35 (ver `docs/decisions/decision-log.md`).
+- Primer commit y remoto GitHub: requieren APR.
+
+## Acciones prohibidas en esta fase
+- Iniciar Plan, Tasks o Implement; generar código productivo; instalar dependencias de aplicación; escribir en Jira sin APR.
+
+## Herramientas
+- Spec Kit 1.4.7 · Claude Code 2.1.334 · codex-cli 0.173.0 · git 2.53.0 · Atlassian MCP conectado (escrituras realizadas solo en APR-012).
