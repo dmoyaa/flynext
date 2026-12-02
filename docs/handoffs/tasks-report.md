@@ -1,7 +1,7 @@
 # Informe final — PHASE 3: TASKS
 
 > Feature `001-flight-reservation-realtime` · Agente: Claude Code · Fecha: 2026-12-02 · APR-032 a APR-036
-> Estado: **PENDING_REVIEW** (gate pendiente de validación del propietario)
+> Estado: **VERIFIED** — gate 16/16 validado por el propietario ("VALIDO GATE TASKS", 2026-12-02; registrado en APR-037)
 
 ## A. Resumen ejecutivo
 `tasks.md` convierte el diseño aprobado en **65 tareas** (T001–T065), organizadas en 7 fases:
@@ -22,7 +22,7 @@ Las pruebas se escriben primero (Constitución VII). La cobertura es completa y 
 | TK-2 | `tasks.md`; D-55 a D-58; `plan.md` alineado | APR-033 | `34d61d9` |
 | TK-3 | 10 comentarios en Jira (IDs 10001 a 10010) | APR-034 | `44a1a94` |
 | TK-4 | Consistencia: corrección de FR-028 e I8 | APR-035 | `17229f7` |
-| TK-5 | Gate, informe y handoff | APR-036 | (este commit) |
+| TK-5 | Gate, informe y handoff | APR-036 | `6cec83f` |
 
 ## C. Decisiones de Tasks
 - D-53: redacción directa, sin `/speckit-tasks`.
@@ -50,9 +50,9 @@ Todas APROBADAS.
 | 11 | Jira trazado (D-54) | VERIFIED | 10 comentarios; `jira-mapping.md` |
 | 12 | Sin código ni dependencias de la aplicación | VERIFIED | H1 |
 | 13 | Integridad de Spec Kit | VERIFIED | `integration status` OK |
-| 14 | Handoff a Codex preparado | PENDING_REVIEW | `docs/handoffs/codex-handoff.md` (APR-036) |
-| 15 | `docs/ia.md` actualizado con hechos de Tasks | PENDING_REVIEW | APR-036 |
-| 16 | Registros al día y publicados | PENDING_REVIEW | APR-036 |
+| 14 | Handoff a Codex preparado | VERIFIED | `docs/handoffs/codex-handoff.md` (APR-036) |
+| 15 | `docs/ia.md` actualizado con hechos de Tasks | VERIFIED | APR-036 |
+| 16 | Registros al día y publicados | VERIFIED | APR-036, APR-037 |
 
 ## E. Riesgos para Implement
 | Riesgo | Mitigación |

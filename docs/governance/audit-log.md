@@ -208,7 +208,12 @@
 - A4 ("APRUEBO A3"): diff aplicado a `tasks.md` (T013 + FR-028; T049 + comprobación I8/BR-005). Cobertura: FR 30/30, AC 32/32, SC 7/7 (SC-008/009 en Validate), I 9/9.
 - APR-034 → VERIFIED.
 
-## APR-036 — TK-5: gate de Tasks · EXECUTED
+## APR-036 — TK-5: gate de Tasks · VERIFIED
 - H1 (solo lectura): artefactos presentes; 0 marcadores pendientes (la coincidencia `[ID]` es la línea de formato); cobertura completa (script A1); APR-032..034 VERIFIED; sin `backend/`, `frontend/`, `package.json` ni `node_modules`; `integration status` OK.
 - H4 ("APRUEBO H3"): escritos `docs/handoffs/tasks-report.md` (gate 16 criterios: 13 VERIFIED, 3 PENDING_REVIEW) y `docs/handoffs/codex-handoff.md`; diff de `docs/ia.md` aplicado. `current-state` → gate de Tasks pendiente de validación; agente activo sigue siendo Claude Code; sin transferencia a Codex ni inicio de Implement.
 - APR-035 → VERIFIED.
+
+## APR-037 — Registro del cierre de Tasks · EXECUTED
+- Validaciones del propietario (2026-12-02): "VALIDO APR-036 · VALIDO GATE TASKS".
+- R1: APR-036 → VERIFIED. R2: `tasks-report.md` gate 16/16, estado VERIFIED. R3: `current-state` → PHASE 3 — TASKS cerrada; PHASE 4 — IMPLEMENT pendiente de APR emitida para Codex; agente activo sigue siendo Claude Code; lista "Completado" reordenada (sin cambios de contenido).
+- Sin cambios en Jira, skills ni código.

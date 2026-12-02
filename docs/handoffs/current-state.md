@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-036)
-- **Fase SDD activa:** PHASE 3 — TASKS — gate pendiente de validación del propietario (iniciada en APR-032). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Actualizado:** 2026-12-02 (APR-037)
+- **Fase SDD activa:** ninguna. PHASE 4 — IMPLEMENT pendiente de una APR emitida para Codex. PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code
-- **Último APR:** APR-036 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-037 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -28,22 +28,22 @@
 - PL-7 (APR-028): `docs/architecture.md` completo; D-52.
 - PL-8 (APR-029): FLYN-8 → Done en Jira.
 - PL-9 (APR-030): gate de Plan (18 criterios: 15 VERIFIED, 3 PENDING_REVIEW) e informe `docs/handoffs/plan-report.md`; `docs/ia.md` actualizado.
+- Plan cerrada — gate 18/18 (VALIDO GATE PLAN, 2026-12-02; APR-031). Informe `docs/handoffs/plan-report.md` VERIFIED.
+- TK-1 (APR-032): inicio de PHASE 3 — TASKS; D-53, D-54.
 - TK-2 (APR-033): `specs/001-flight-reservation-realtime/tasks.md` (T001–T065); D-55 a D-58.
 - TK-3 (APR-034): 10 comentarios en Jira con la lista de tareas por incidencia (D-54).
 - TK-4 (APR-035): consistencia verificada; cobertura completa FR/AC/SC/E/eventos/I tras corregir FR-028 e I8.
 - TK-5 (APR-036): gate de Tasks (16 criterios: 13 VERIFIED, 3 PENDING_REVIEW), `docs/handoffs/tasks-report.md`, `docs/handoffs/codex-handoff.md`; `docs/ia.md` actualizado.
-- Plan cerrada — gate 18/18 (VALIDO GATE PLAN, 2026-12-02; APR-031). Informe `docs/handoffs/plan-report.md` VERIFIED.
+- Tasks cerrada — gate 16/16 (VALIDO GATE TASKS, 2026-12-02; APR-037). Informe `docs/handoffs/tasks-report.md` VERIFIED.
 
 ## Siguiente actividad (no autorizada todavía)
-- Validación del gate de Tasks por el propietario ("VALIDO GATE TASKS") y APR de cierre.
-- Después: APR emitida para Codex (PHASE 4 — IMPLEMENT, lote 1 propuesto T001–T024) y cambio de agente activo. **No iniciada.**
-- Hoja de ruta de Tasks aprobada como marco: TK-1..TK-5 (APR-032). Jira según D-54.
+- PHASE 4 — IMPLEMENT: el propietario emite una APR para Codex (lote 1 propuesto: T001–T024) y se actualiza el agente activo a Codex. Codex arranca con `AGENTS.md` y `docs/handoffs/codex-handoff.md`. **No iniciada.**
 
 ## Pendientes
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.
 
 ## Acciones prohibidas en esta fase
-- Ejecutar actividades TK-x sin su APR; iniciar Implement; generar código productivo; instalar dependencias de aplicación; escribir en Jira sin APR.
+- Iniciar Implement sin una APR emitida para Codex; que Claude Code genere código productivo; instalar dependencias de aplicación; escribir en Jira sin APR.
 
 ## Herramientas
 - Spec Kit 1.4.7 · Claude Code 2.1.334 · codex-cli 0.173.0 (login OK) · git 2.53.0 · Node 22.23.5 (nvm) · Docker 29.10.1 / Compose 5.8.1 · Atlassian MCP conectado (escrituras en APR-012 y APR-014).

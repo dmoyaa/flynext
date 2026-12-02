@@ -37,4 +37,5 @@
 | APR-033 | 2026-12-02 | Claude Code | Tasks | TK-2: tasks.md | T1 lectura (plantilla, R8–R10, jira-mapping; + JQL lectura FLYN-7/9–14 con "CONTINUAR opción A"), T2–T3 borrador, T4 escritura + plan.md (D-55/56) + registros + commit/push | APRUEBO; CONTINUAR A; APRUEBO T3 | VERIFIED |
 | APR-034 | 2026-12-02 | Claude Code | Tasks | TK-3: comentarios en Jira por incidencia (D-54) | K1–K2 textos, K3 10 comentarios, K4 registros + commit/push | APRUEBO; APRUEBO K2 | VERIFIED |
 | APR-035 | 2026-12-02 | Claude Code | Tasks | TK-4: revisión de consistencia spec ↔ plan ↔ tasks | A1 verificación por script (sin /speckit-analyze), A3 diff, A4 aplicación + registros + commit/push | APRUEBO; APRUEBO A3 | VERIFIED |
-| APR-036 | 2026-12-02 | Claude Code | Tasks | TK-5: gate de Tasks, tasks-report, codex-handoff e ia.md | H1 verificación solo lectura, H2–H3 borradores, H4 escritura + registros + commit/push | APRUEBO; APRUEBO H3 | EXECUTED |
+| APR-036 | 2026-12-02 | Claude Code | Tasks | TK-5: gate de Tasks, tasks-report, codex-handoff e ia.md | H1 verificación solo lectura, H2–H3 borradores, H4 escritura + registros + commit/push | APRUEBO; APRUEBO H3 | VERIFIED |
+| APR-037 | 2026-12-02 | Claude Code | Tasks | Registro del cierre de Tasks | R1–R3 registros, R4 integration status + commit/push | APRUEBO | EXECUTED |
