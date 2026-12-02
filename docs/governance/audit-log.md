@@ -162,3 +162,8 @@
 - C4: escrito `docs/design/ux-ui.md` con el contenido presentado ("APRUEBO C3"); decisión D-51.
 - Conflicto señalado: `<ux_ui>` proponía indicar el tiempo restante; prevalece D-33 (sin cuenta regresiva).
 - APR-025 y APR-026 → VERIFIED (validadas por el propietario).
+
+## APR-028 — PL-7: docs/architecture.md completo · EXECUTED
+- D1: lectura del esqueleto de `docs/architecture.md` (5 secciones según PDF §6.2), conservadas y ampliadas.
+- D4: escrito con el contenido presentado ("APRUEBO D3"): contenedores y módulos, justificación, concurrencia (pseudocódigo y secuencia), tiempo real, seguridad, pruebas, riesgos, ADR-01..11; decisión D-52.
+- APR-027 permanece EXECUTED: el propietario no ha emitido "VALIDO APR-027". Corrección propia antes del commit (se había marcado VERIFIED por inferencia; revertido).
