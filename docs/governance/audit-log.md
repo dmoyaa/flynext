@@ -192,8 +192,13 @@
 - Decisiones: D-53 (M-a, redacción directa de `tasks.md` siguiendo la plantilla, sin `/speckit-tasks`), D-54 (J-a, sin incidencias nuevas; mapeo T-NNN → FLYN existente y un comentario por incidencia).
 - TK-1: APR-031 → VERIFIED; `current-state` → PHASE 3 — TASKS activa.
 
-## APR-033 — TK-2: tasks.md · EXECUTED
+## APR-033 — TK-2: tasks.md · VERIFIED
 - T1: lectura de `tasks-template.md`, `research.md` R8–R10 y `docs/jira-mapping.md`. **Bloqueo**: las descripciones de FLYN-7 y FLYN-9..14 no estaban en el repo; detenido y presentadas alternativas. Propietario: "CONTINUAR APR-033 opción A" → una consulta JQL de solo lectura (`summary`, `description`); sin escrituras en Jira.
 - Hallazgo: FLYN-10 (CI/CD) condicionada a decisión de Plan no tomada → D-58.
 - T4 ("APRUEBO T3"): escrito `tasks.md` (T001–T065; 7 fases; pruebas primero; mapeo Jira D-54). Decisiones D-55..D-58. `plan.md` Primary Dependencies alineada con D-55/D-56.
 - APR-032 → VERIFIED.
+
+## APR-034 — TK-3: comentarios en Jira · EXECUTED
+- K3 ("APRUEBO K2"): 10 `addOrEditJiraIssueComment` con los textos aprobados; todos OK. commentId: FLYN-3 10001, FLYN-4 10002, FLYN-5 10003, FLYN-6 10004, FLYN-9 10005, FLYN-10 10006, FLYN-11 10007, FLYN-12 10008, FLYN-13 10009, FLYN-1 10010.
+- Sin incidencias nuevas ni cambios de estado o campos. Datos enviados: IDs y descripciones de tareas ya públicas en el repo.
+- APR-033 → VERIFIED.

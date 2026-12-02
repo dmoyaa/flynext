@@ -35,5 +35,6 @@
 | Fecha | Clave | Cambio | APR | Nota |
 |---|---|---|---|---|
 | 2026-12-02 | FLYN-8 (TEC-02) | To Do → Done (transición 31) | APR-029 | Comentario 10000 con enlace a `docs/architecture.md` y commits de Plan |
+| 2026-12-02 | FLYN-1, 3, 4, 5, 6, 9, 10, 11, 12, 13 | Comentario con su lista de tareas T-NNN (sin cambio de estado) | APR-034 | IDs de comentario: FLYN-3 10001, FLYN-4 10002, FLYN-5 10003, FLYN-6 10004, FLYN-9 10005, FLYN-10 10006, FLYN-11 10007, FLYN-12 10008, FLYN-13 10009, FLYN-1 10010 |
 
-Las demás incidencias siguen en To Do.
+Las demás incidencias siguen en To Do. Mapeo tarea → incidencia: `specs/001-flight-reservation-realtime/tasks.md` §Mapeo a Jira (D-54).
