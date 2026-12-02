@@ -123,7 +123,7 @@
 - Hallazgos clave: Impeccable Apache-2.0 con hooks que se ejecutan aunque se denieguen los comandos, binario descargable y telemetría por defecto; angular/skills y kadajett sin licencia declarada; neogenz con instalación hacia otro propietario.
 - Desviaciones: K3 leyó además `docs/plugins.md` y `docs/agent-skills.md` de wshobson/agents; K4 no leyó el final del README de sickn33 (~23 000 caracteres).
 
-## APR-022 — Instalación de skills · EXECUTED
+## APR-022 — Instalación de skills · VERIFIED
 - I1: npm `impeccable` 4.13.0, repo pbakaus/impeccable, Apache-2.0, sin scripts de instalación npm.
 - I2: tgz (7 archivos) inspeccionado; `cli.js` es un shim que ejecuta un engine nativo (Rust) verificado por SHA-256 contra el manifiesto. Hallazgo: la lógica del instalador no es inspeccionable como código fuente → propietario: "CONTINUAR A".
 - I4: `DO_NOT_TRACK=1 npx -y impeccable@4.13.0 install --providers=claude,codex --scope=project` OK. Engine v0.1.34 en `~/.impeccable/bin/` (checksum coincide).
@@ -132,3 +132,10 @@
 - I7 (propietario: b): eliminados `.claude/settings.local.json` y `.codex/hooks.json`. Subagentes conservados.
 - P1–P3: prisma/skills commit `8bc720f…`; 18 archivos .md, sin ejecutables ni comandos peligrosos; copiados con LICENSE y SOURCE.md.
 - Hallazgo independiente: `.specify/feature.json` no está versionado (excluido por `.specify/.gitignore:6`, desde APR-010). Pendiente de decisión.
+- Propietario: `.specify/feature.json` se deja sin versionar (D-43).
+
+## APR-023 — PL-3: research técnico · EXECUTED
+- Q1: versiones con `npm view` (16 paquetes). Hallazgos: Angular 22.3 exige TypeScript `>=6.0 <6.1` (TS `latest` = 7.0.2, incompatible); `prisma` CLI `latest` = 8.0.0-rc.36 (estable = 7.10.1 = `@prisma/client` latest).
+- Q2: `docker manifest inspect postgres:18-alpine`: imagen existente (amd64 y otras); no se descargó.
+- Q4: propietario "R1–R9: ACEPTO" (D-44). Q5: `specs/001-flight-reservation-realtime/research.md` escrito con el contenido presentado, más una línea de estado (aceptación D-44) y un anexo de versiones con los datos de Q1–Q2.
+- Desviación: consulta adicional de solo lectura de dist-tags (prisma, @prisma/client, typescript) y peer TS de `@angular/compiler-cli`.

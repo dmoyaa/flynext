@@ -44,3 +44,5 @@
 | D-40 | Visibilidad del remoto: público desde ya (incluye el PDF versionado, D-11) | APROBADA | 2026-12-02 | Propietario |
 | D-41 | Skills de terceros autorizadas: Impeccable + prisma-orm-setup + prisma-client-api (ver `docs/skills.md`) | APROBADA | 2026-12-02 | Propietario |
 | D-42 | Hooks de Impeccable desactivados (Claude y Codex); subagentes `.claude/agents/impeccable-*` conservados; reactivación de hooks solo con APR | APROBADA | 2026-12-02 | Propietario |
+| D-43 | `.specify/feature.json` se mantiene sin versionar (exclusión por defecto de Spec Kit) | APROBADA | 2026-12-02 | Propietario |
+| D-44 | Research PL-3 R1–R9 aceptado: Angular 22.3 + NestJS 12.6 + TypeScript 6.0 + Prisma 7.10.1 (estable) + PostgreSQL 18 + Socket.IO 4.8; REST para mutaciones y Socket.IO para push; UPDATE condicional atómico + UNIQUE; expiración en BD con barrido y comprobación perezosa; JWT + roles + argon2; Compose solo para PostgreSQL (ver `research.md`) | APROBADA | 2026-12-02 | Propietario |
