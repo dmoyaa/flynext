@@ -48,6 +48,7 @@
 12. **Desajuste entre una skill y la decisión de stack:** `prisma-orm-setup` usa Prisma 8 por defecto, mientras que D-44 fija 7.10.1. Se detectó en el gate de Plan y queda como riesgo para Tasks.
 13. **Validación inferida** (APR-028): la IA marcó APR-027 como VERIFIED sin la validación expresa del propietario. Lo detectó antes del commit y lo revirtió.
 14. **Criterio en conflicto:** los criterios UX/UI del master prompt proponían mostrar el tiempo restante, pero D-33 lo había descartado. Prevaleció la decisión humana (APR-027).
+15. **Script de registros no atómico** (APR-030): un reemplazo de texto falló porque la cadena buscada aparecía dos veces, pero el commit y el push se ejecutaron igualmente porque los comandos no estaban encadenados. Se publicó un `current-state` desfasado. La IA se detuvo, informó y, con aprobación, lo corrigió en un commit aparte usando `set -e`.
 
 ## 5. Impacto (cualitativo, con evidencia)
 

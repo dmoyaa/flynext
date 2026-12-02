@@ -177,5 +177,7 @@
 ## APR-030 — PL-9: gate de Plan · EXECUTED
 - G1 (solo lectura): 12 artefactos presentes; 0 marcadores pendientes; 0 referencias rotas FR/AC/BR/NFR/SC, D-NN y R-n; sin `backend/`, `frontend/` ni dependencias de aplicación; solo APR-029 sin validar.
 - Hallazgos: `ia.md` §4.8 desactualizado (corregido); `rest-api.md` cita D-28 (correcto); riesgo Prisma 8 por defecto en `prisma-orm-setup` frente a D-44 (7.10.1).
-- G4 ("APRUEBO G3"): escritos `docs/handoffs/plan-report.md` y el diff de `docs/ia.md` presentados; `current-state` → gate pendiente de validación; Tasks no iniciada.
+- G4 ("APRUEBO G3"): escritos `docs/handoffs/plan-report.md` y el diff de `docs/ia.md` presentados.
+- **FALLO en G4:** la actualización de `current-state.md` abortó (`AssertionError: (APR-029)`: la cadena aparecía 2 veces). Al no estar encadenado con `&&`, el commit `2a8696d` y su push se ejecutaron sin `current-state` y con esta entrada afirmando lo contrario. Detenido y reportado.
+- Corrección ("APRUEBO CORRECCIÓN A"): `current-state` actualizado (gate pendiente de validación; Tasks no iniciada) con reemplazos de línea exacta y `set -e`, esta entrada corregida y error registrado en `ia.md` §4.15; commit de corrección.
 - APR-029 permanece EXECUTED (sin "VALIDO APR-029").
