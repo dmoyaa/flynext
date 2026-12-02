@@ -187,7 +187,13 @@
 - R1–R2: APR-029 y APR-030 → VERIFIED. R3: `plan-report.md` gate 18/18, estado VERIFIED. R4: `current-state` → PHASE 2 — PLAN cerrada; PHASE 3 — TASKS pendiente de APR.
 - Sin cambios en Jira, skills ni código.
 
-## APR-032 — Inicio de PHASE 3 — TASKS · EXECUTED
+## APR-032 — Inicio de PHASE 3 — TASKS · VERIFIED
 - Propietario: "APRUEBO APR-032 · M: a · J: a". Hoja de ruta TK-1..TK-5 aprobada como marco (cada actividad con su APR).
 - Decisiones: D-53 (M-a, redacción directa de `tasks.md` siguiendo la plantilla, sin `/speckit-tasks`), D-54 (J-a, sin incidencias nuevas; mapeo T-NNN → FLYN existente y un comentario por incidencia).
 - TK-1: APR-031 → VERIFIED; `current-state` → PHASE 3 — TASKS activa.
+
+## APR-033 — TK-2: tasks.md · EXECUTED
+- T1: lectura de `tasks-template.md`, `research.md` R8–R10 y `docs/jira-mapping.md`. **Bloqueo**: las descripciones de FLYN-7 y FLYN-9..14 no estaban en el repo; detenido y presentadas alternativas. Propietario: "CONTINUAR APR-033 opción A" → una consulta JQL de solo lectura (`summary`, `description`); sin escrituras en Jira.
+- Hallazgo: FLYN-10 (CI/CD) condicionada a decisión de Plan no tomada → D-58.
+- T4 ("APRUEBO T3"): escrito `tasks.md` (T001–T065; 7 fases; pruebas primero; mapeo Jira D-54). Decisiones D-55..D-58. `plan.md` Primary Dependencies alineada con D-55/D-56.
+- APR-032 → VERIFIED.

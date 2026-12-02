@@ -23,7 +23,7 @@ Prototipo web para buscar vuelos (HU-01), bloquear temporalmente asientos en un 
 **Language/Version**: TypeScript 6.0.x (fijada; Angular 22.3 exige `>=6.0 <6.1`) sobre Node.js 22 LTS (22.23.5, vía nvm; `.nvmrc`).
 
 **Primary Dependencies**:
-- Backend: NestJS 12.6.x (`@nestjs/core`, `@nestjs/websockets`, `@nestjs/platform-socket.io`, `@nestjs/jwt`, `@nestjs/passport`), Prisma 7.10.1 (CLI y Client), Socket.IO 4.8.x, argon2 0.45.x.
+- Backend: NestJS 12.6.x (`@nestjs/core`, `@nestjs/websockets`, `@nestjs/platform-socket.io`, `@nestjs/jwt`; sin `@nestjs/passport` ni `@nestjs/schedule`: D-55, D-56), Prisma 7.10.1 (CLI y Client), Socket.IO 4.8.x, argon2 0.45.x, class-validator/class-transformer (versión en Tasks, D-52).
 - Frontend: Angular 22.3.x y `socket.io-client` 4.8.x.
 
 **Storage**: PostgreSQL 18 (`postgres:18-alpine`, Docker Compose). Instantes en UTC; presentación en `America/Bogota` (D-45).

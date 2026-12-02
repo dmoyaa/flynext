@@ -56,3 +56,7 @@
 | D-52 | Arquitectura (PL-7): serialización de mutaciones por vuelo (lock de fila vía `seat_version`, orden vuelo → selección → asientos); comparaciones de expiración con `clock_timestamp()`; reintento de la confirmación ante colisión de código (máx. 3); emisión tras commit sin outbox (ADR-08); DTOs con class-validator (versión a fijar en Tasks) | APROBADA | 2026-12-02 | Propietario |
 | D-53 | Tasks: `tasks.md` se redacta directamente siguiendo `.specify/templates/tasks-template.md`, sin invocar `/speckit-tasks` | APROBADA | 2026-12-02 | Propietario |
 | D-54 | Jira en Tasks: sin incidencias nuevas; cada T-NNN se mapea a una incidencia FLYN existente (FLYN-3..FLYN-14) y cada incidencia recibe un comentario con su lista de tareas | APROBADA | 2026-12-02 | Propietario |
+| D-55 | `JwtAuthGuard` propio con `JwtService`; sin `@nestjs/passport` ni `passport-jwt` | APROBADA | 2026-12-02 | Propietario |
+| D-56 | Barrido de expiración con `setInterval` + barrido en `onApplicationBootstrap`; sin `@nestjs/schedule` | APROBADA | 2026-12-02 | Propietario |
+| D-57 | Token JWT del frontend en `sessionStorage` (una sesión por pestaña; demo de 2 clientes en el mismo navegador) | APROBADA | 2026-12-02 | Propietario |
+| D-58 | CI de FLYN-10 (T064): opcional, solo si sobra tiempo | APROBADA | 2026-12-02 | Propietario |
