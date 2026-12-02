@@ -83,8 +83,13 @@
 ## APR-015 — Registro del cierre de Specify · VERIFIED
 - Actualizados approval-log, audit-log, `docs/handoffs/specify-report.md` (estado, criterio 22, resumen) y current-state. Sin Git, Jira ni skills.
 
-## APR-016 — Primer commit · EXECUTED
+## APR-016 — Primer commit · VERIFIED
 - S1: primer intento BLOCKED por falta de identidad Git; la configuró el propietario y respondió "CONTINUAR APR-016".
 - S2: `.claude/settings.local.json` ignorado; escaneo de secretos sin valores reales (solo texto normativo y documentación de Spec Kit).
-- Commit único de línea base en `main` (el hash se registra en la siguiente APR).
+- Commit único de línea base en `main`: `1dab499f9fcc8cf6b7cc0bac21be49fff7aa2957` (55 archivos, +8 855 líneas).
 - Desviación: 2 búsquedas adicionales de solo lectura para inspeccionar las coincidencias del escaneo (una falló por límite de regex de ugrep).
+
+## APR-017 — Remoto GitHub y push · EXECUTED
+- T1: formato HTTPS, usuario `dmoyaa`; `gh` no instalado en WSL.
+- T2: repositorio vacío `flynext`, público, creado por el propietario ("REPO CREADO").
+- T4–T7: commit de registros, `origin` = `https://github.com/dmoyaa/flynext.git`, push de `main` y verificación con `ls-remote`.

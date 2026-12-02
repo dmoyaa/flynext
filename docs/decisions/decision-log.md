@@ -40,3 +40,5 @@
 | D-36 | Jira: reutilizar el proyecto team-managed existente `FLYN` "Flynext" (la clave FRS no existe) | APROBADA | 2026-12-02 | Propietario |
 | D-37 | Workflow Jira sin modificar (To Do / In Progress / Done); la fase SDD se indica con etiquetas `sdd-*` | APROBADA | 2026-12-02 | Propietario |
 | D-38 | Prioridad indicada con etiquetas `prioridad-p1` / `prioridad-p2` y el orden del backlog | APROBADA | 2026-12-02 | Propietario |
+| D-39 | Remoto GitHub: repositorio nuevo `dmoyaa/flynext` (HTTPS), creado por el propietario | APROBADA | 2026-12-02 | Propietario |
+| D-40 | Visibilidad del remoto: público desde ya (incluye el PDF versionado, D-11) | APROBADA | 2026-12-02 | Propietario |

@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-015)
+- **Actualizado:** 2026-12-02 (APR-017)
 - **Fase SDD activa:** PHASE 1 — SPECIFY: CERRADA (VERIFIED). Ninguna fase activa hasta aprobar Plan.
 - **Agente activo:** Claude Code
-- **Último APR:** APR-015 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-017 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -17,13 +17,13 @@
 - Documentos iniciales (ia, architecture, README) — APR-013 (VERIFIED).
 - Correcciones de redacción (FR-021, nota Jira, FLYN-6), quality gate e informe final `docs/handoffs/specify-report.md` — APR-014 (VERIFIED).
 - Specify cerrada — gate 27/27 (VALIDO GATE SPECIFY, 2026-12-02).
+- Línea base versionada: commit `1dab499` (APR-016). Remoto público `https://github.com/dmoyaa/flynext` (APR-017; D-39, D-40).
 
 ## Siguiente actividad (no autorizada todavía)
-- Primer commit (APR propia) y/o solicitud de inicio de PHASE 2 — PLAN.
+- Solicitud de inicio de PHASE 2 — PLAN.
 
 ## Pendientes
 - Decisiones D-02, D-03, D-07 y D-35 (ver `docs/decisions/decision-log.md`).
-- Primer commit y remoto GitHub: requieren APR.
 
 ## Acciones prohibidas en esta fase
 - Iniciar Plan, Tasks o Implement; generar código productivo; instalar dependencias de aplicación; escribir en Jira sin APR.

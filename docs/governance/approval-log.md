@@ -17,4 +17,5 @@
 | APR-013 | 2026-12-02 | Claude Code | Specify | Documentos entregables iniciales | K1–K5: Write de docs/ia.md, docs/architecture.md (esqueleto) y README.md (esqueleto); actualización de registros | APRUEBO | VERIFIED |
 | APR-014 | 2026-12-02 | Claude Code | Specify | Correcciones menores, quality gate, informe final y handoff | L1–L2 (redacción de spec.md), L3 (descripción de FLYN-6), M1–M5 (lecturas), N1 (specify-report.md), N2 (registros) | APRUEBO; APRUEBO N1 | VERIFIED |
 | APR-015 | 2026-12-02 | Claude Code | Specify | Registro del cierre de Specify | P1–P4: approval-log, audit-log, specify-report.md, current-state.md | APRUEBO | VERIFIED |
-| APR-016 | 2026-12-02 | Claude Code | Entre fases | Primer commit (línea base de Specify) | S1–S6: identidad Git, escaneo de secretos, registros, git add, commit, git log | APRUEBO; CONTINUAR (tras configurar identidad) | EXECUTED |
+| APR-016 | 2026-12-02 | Claude Code | Entre fases | Primer commit (línea base de Specify) | S1–S6: identidad Git, escaneo de secretos, registros, git add, commit, git log | APRUEBO; CONTINUAR (tras configurar identidad) | VERIFIED |
+| APR-017 | 2026-12-02 | Claude Code | Entre fases | Remoto GitHub público y push de la línea base | T1–T7: lectura de formato de URL, repo creado por el propietario, registros, commit, remote add, push, verificación | APRUEBO; REPO CREADO | EXECUTED |
