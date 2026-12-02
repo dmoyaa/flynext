@@ -203,7 +203,12 @@
 - Sin incidencias nuevas ni cambios de estado o campos. Datos enviados: IDs y descripciones de tareas ya públicas en el repo.
 - APR-033 → VERIFIED.
 
-## APR-035 — TK-4: revisión de consistencia · EXECUTED
+## APR-035 — TK-4: revisión de consistencia · VERIFIED
 - A1 (script de solo lectura; sin `/speckit-analyze`): 65 tareas consecutivas; AC 32/32, SC-001..007, E1..E14 y 4 eventos cubiertos; 0 referencias inexistentes; 0 tareas sin ruta; 0 `[P]` con archivo compartido. Huecos: FR-028 (no citado) e I8 (sin prueba explícita).
 - A4 ("APRUEBO A3"): diff aplicado a `tasks.md` (T013 + FR-028; T049 + comprobación I8/BR-005). Cobertura: FR 30/30, AC 32/32, SC 7/7 (SC-008/009 en Validate), I 9/9.
 - APR-034 → VERIFIED.
+
+## APR-036 — TK-5: gate de Tasks · EXECUTED
+- H1 (solo lectura): artefactos presentes; 0 marcadores pendientes (la coincidencia `[ID]` es la línea de formato); cobertura completa (script A1); APR-032..034 VERIFIED; sin `backend/`, `frontend/`, `package.json` ni `node_modules`; `integration status` OK.
+- H4 ("APRUEBO H3"): escritos `docs/handoffs/tasks-report.md` (gate 16 criterios: 13 VERIFIED, 3 PENDING_REVIEW) y `docs/handoffs/codex-handoff.md`; diff de `docs/ia.md` aplicado. `current-state` → gate de Tasks pendiente de validación; agente activo sigue siendo Claude Code; sin transferencia a Codex ni inicio de Implement.
+- APR-035 → VERIFIED.

@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-035)
-- **Fase SDD activa:** PHASE 3 — TASKS (iniciada en APR-032). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Actualizado:** 2026-12-02 (APR-036)
+- **Fase SDD activa:** PHASE 3 — TASKS — gate pendiente de validación del propietario (iniciada en APR-032). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code
-- **Último APR:** APR-035 (ver `docs/governance/approval-log.md`)
+- **Último APR:** APR-036 (ver `docs/governance/approval-log.md`)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -31,10 +31,12 @@
 - TK-2 (APR-033): `specs/001-flight-reservation-realtime/tasks.md` (T001–T065); D-55 a D-58.
 - TK-3 (APR-034): 10 comentarios en Jira con la lista de tareas por incidencia (D-54).
 - TK-4 (APR-035): consistencia verificada; cobertura completa FR/AC/SC/E/eventos/I tras corregir FR-028 e I8.
+- TK-5 (APR-036): gate de Tasks (16 criterios: 13 VERIFIED, 3 PENDING_REVIEW), `docs/handoffs/tasks-report.md`, `docs/handoffs/codex-handoff.md`; `docs/ia.md` actualizado.
 - Plan cerrada — gate 18/18 (VALIDO GATE PLAN, 2026-12-02; APR-031). Informe `docs/handoffs/plan-report.md` VERIFIED.
 
 ## Siguiente actividad (no autorizada todavía)
-- TK-5: gate de Tasks, `docs/handoffs/tasks-report.md` y handoff a Codex.
+- Validación del gate de Tasks por el propietario ("VALIDO GATE TASKS") y APR de cierre.
+- Después: APR emitida para Codex (PHASE 4 — IMPLEMENT, lote 1 propuesto T001–T024) y cambio de agente activo. **No iniciada.**
 - Hoja de ruta de Tasks aprobada como marco: TK-1..TK-5 (APR-032). Jira según D-54.
 
 ## Pendientes

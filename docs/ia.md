@@ -17,7 +17,7 @@
 - Fases: Constitution → Specify → Clarify → Plan → Tasks → Implement → Validate.
 - Gobernanza: Principio 0 (*deny by default*). Cada acción de un agente requiere una solicitud APR-NNN, la aprobación del propietario, la ejecución, un informe de auditoría y la validación humana (`AGENTS.md`, `docs/governance/`).
 - Reparto de roles: Claude Code especifica y audita; Codex implementa; el propietario aprueba.
-- Las skills `speckit-*` no se invocaron ni en Specify ni en Plan. Los artefactos se redactaron directamente siguiendo las plantillas oficiales, para evitar que la skill asumiera requerimientos o generara métricas (ver §4.6).
+- Las skills `speckit-*` no se invocaron ni en Specify, ni en Plan, ni en Tasks. Los artefactos se redactaron directamente siguiendo las plantillas oficiales, para evitar que la skill asumiera requerimientos o generara métricas (ver §4.6).
 
 ## 3. Prompts clave
 
@@ -31,6 +31,8 @@
 | Plan | Verificación de skills de terceros (fuente, licencia, versión, comportamiento) antes de instalarlas | `docs/skills.md`; Impeccable y 2 skills de Prisma instaladas con controles (APR-021, APR-022) |
 | Plan | Research con alternativas por tema y decisión humana | `research.md` R1–R10; D-44 |
 | Plan | Redacción directa de plan, modelo, contratos, UX/UI y arquitectura, con borrador completo antes de cada escritura | APR-025 a APR-028; D-47 a D-52 |
+| Tasks | Descomposición del diseño aprobado en tareas por historia, con las pruebas primero y trazabilidad FR/AC → Jira | `tasks.md` T001–T065; D-53 a D-58 (APR-033) |
+| Tasks | Verificación de cobertura por script (FR, AC, SC, endpoints, eventos, invariantes) | 2 huecos detectados y corregidos (APR-035) |
 
 ## 4. Errores, propuestas subóptimas y correcciones (reales)
 
@@ -49,6 +51,9 @@
 13. **Validación inferida** (APR-028): la IA marcó APR-027 como VERIFIED sin la validación expresa del propietario. Lo detectó antes del commit y lo revirtió.
 14. **Criterio en conflicto:** los criterios UX/UI del master prompt proponían mostrar el tiempo restante, pero D-33 lo había descartado. Prevaleció la decisión humana (APR-027).
 15. **Script de registros no atómico** (APR-030): un reemplazo de texto falló porque la cadena buscada aparecía dos veces, pero el commit y el push se ejecutaron igualmente porque los comandos no estaban encadenados. Se publicó un `current-state` desfasado. La IA se detuvo, informó y, con aprobación, lo corrigió en un commit aparte usando `set -e`.
+16. **Información de Jira ausente en el repositorio** (APR-033): las descripciones de las incidencias técnicas solo estaban en Jira. La IA se detuvo en lugar de mapear las tareas por suposición, y el propietario autorizó una consulta de solo lectura. Así se detectó que FLYN-10 (CI) dependía de una decisión de Plan no tomada (D-58).
+17. **Huecos de cobertura** (APR-035): el borrador de `tasks.md` no citaba FR-028 y no tenía una prueba explícita de I8 (un asiento ocupado no cambia). Los detectó la verificación por script y se corrigieron antes del gate.
+18. **Desvío menor de texto** (APR-033): al escribir `plan.md`, la IA añadió a la línea de dependencias menciones (D-56, class-validator) que no estaban en el texto mostrado. Las declaró en el informe de auditoría.
 
 ## 5. Impacto (cualitativo, con evidencia)
 
@@ -57,6 +62,7 @@
 - No se miden ahorros de tiempo: no hay una línea base comparable registrada.
 - Plan: 0 referencias rotas entre spec, decisiones y artefactos de diseño (verificación del gate, APR-030).
 - Accesibilidad: contrastes de la paleta calculados con la fórmula WCAG, no estimados (`ux-ui.md` §2.1).
+- Tasks: cobertura verificada FR 30/30, AC 32/32, SC 7/7, endpoints 14/14, eventos 4/4 e invariantes 9/9 (APR-035).
 
 ## 6. Pendiente por fase
-- Tasks, Implement y Validate: se añadirán prompts, errores y correcciones reales de cada fase.
+- Implement y Validate: se añadirán prompts, errores y correcciones reales de cada fase (Codex los aporta en T065).
