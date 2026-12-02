@@ -97,6 +97,21 @@
 - T7: `ls-remote` → `82b71ff987edd02aa33672bf7ad34e0ef38ae3c3 refs/heads/main`, igual al HEAD local; upstream `origin/main`.
 - Desviación: modificación de la configuración global de Git, fuera del límite original de la APR, aprobada expresamente por el propietario (opción B).
 
-## APR-018 — Inicio de PHASE 2 — PLAN · EXECUTED
+## APR-018 — Inicio de PHASE 2 — PLAN · VERIFIED
 - Registros actualizados; `current-state` en PHASE 2 — PLAN.
 - Hoja de ruta PL-1..PL-9 aprobada como marco; cada actividad requiere su propia APR. PL-5 por redacción directa (sin `/speckit-plan`).
+
+## APR-019 — PL-1: inspección del entorno · VERIFIED
+- WSL: sin `node` (npm/npx/corepack resuelven a `/mnt/c/Program Files/nodejs/`), sin nvm/fnm/volta, sin pnpm, sin docker, sin psql, sin redis. systemd activo. 16 CPU, 7,5 GiB RAM, 954 GB libres.
+- Windows: Node v22.17.1; `C:\Program Files\PostgreSQL` presente (versión no verificada); Docker Desktop ausente.
+- apt (caché local): postgresql 18+290ubuntu1; docker.io sin candidato; nodejs no listado.
+- Codex: "Not logged in"; `~/.codex/auth.json` ausente.
+- Decisiones del propietario: D-02 nvm + Node 22 en WSL; D-03 docker-ce + Compose en WSL; D-07 login antes de Implement.
+
+## APR-020 — PL-1: decisiones e instalación del entorno · EXECUTED
+- V1: D-02, D-03 y D-07 registradas como APROBADA; APR-018/019 → VERIFIED.
+- V2–V4: nvm v0.41.0 (README oficial). `install.sh` descargado al scratchpad e inspeccionado antes de ejecutar (SHA-256 `045932fe…227f48b`; sin sudo; solo `~/.nvm` y `~/.bashrc`). Node **v22.23.5**, npm **10.9.9**, alias `default -> 22`; checksum del binario verificado por nvm. `node`/`npm`/`npx` resuelven a `~/.nvm` (prioridad sobre `/mnt/c`).
+- V5: guía oficial de Docker: Ubuntu 26.04 "Resolute" soportado; codename `resolute`, arch `amd64`.
+- V6 (propietario, en su terminal): clave GPG OK. El `!` de Claude Code no admite el prompt de sudo. El archivo `.sources` no llegó a crearse (probablemente se cortó al pegarlo); se sustituyó por el formato de una línea `docker.list` (misma URL, clave y suite). Instalados docker-ce/cli **29.10.1**, containerd.io 2.4.2, buildx 0.39.1 y compose-plugin **5.8.1** (`~ubuntu.26.04~resolute`); usuario en el grupo `docker`; `wsl --shutdown`.
+- V7: servicio `active`; client/server 29.10.1; Docker Compose v5.8.1; `docker run --rm hello-world` OK, sin sudo.
+- Desviaciones: formato `docker.list` en lugar de `docker.sources`; diagnósticos adicionales de solo lectura (dpkg, sources.list.d, accesibilidad del repositorio de Docker con curl, `getent group`); el reinicio de WSL implicó reiniciar la sesión de Claude Code (contexto conservado en la conversación).
