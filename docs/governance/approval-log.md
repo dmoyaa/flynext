@@ -35,4 +35,5 @@
 | APR-031 | 2026-12-02 | Claude Code | Plan | Registro del cierre de Plan | R1–R4 registros, R5 integration status + commit/push | APRUEBO | VERIFIED |
 | APR-032 | 2026-12-02 | Claude Code | Tasks | Inicio de PHASE 3 — TASKS; hoja de ruta TK-1..TK-5 (marco) | TK-1: registros + commit/push | APRUEBO; M: a; J: a | VERIFIED |
 | APR-033 | 2026-12-02 | Claude Code | Tasks | TK-2: tasks.md | T1 lectura (plantilla, R8–R10, jira-mapping; + JQL lectura FLYN-7/9–14 con "CONTINUAR opción A"), T2–T3 borrador, T4 escritura + plan.md (D-55/56) + registros + commit/push | APRUEBO; CONTINUAR A; APRUEBO T3 | VERIFIED |
-| APR-034 | 2026-12-02 | Claude Code | Tasks | TK-3: comentarios en Jira por incidencia (D-54) | K1–K2 textos, K3 10 comentarios, K4 registros + commit/push | APRUEBO; APRUEBO K2 | EXECUTED |
+| APR-034 | 2026-12-02 | Claude Code | Tasks | TK-3: comentarios en Jira por incidencia (D-54) | K1–K2 textos, K3 10 comentarios, K4 registros + commit/push | APRUEBO; APRUEBO K2 | VERIFIED |
+| APR-035 | 2026-12-02 | Claude Code | Tasks | TK-4: revisión de consistencia spec ↔ plan ↔ tasks | A1 verificación por script (sin /speckit-analyze), A3 diff, A4 aplicación + registros + commit/push | APRUEBO; APRUEBO A3 | EXECUTED |

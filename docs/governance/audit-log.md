@@ -198,7 +198,12 @@
 - T4 ("APRUEBO T3"): escrito `tasks.md` (T001–T065; 7 fases; pruebas primero; mapeo Jira D-54). Decisiones D-55..D-58. `plan.md` Primary Dependencies alineada con D-55/D-56.
 - APR-032 → VERIFIED.
 
-## APR-034 — TK-3: comentarios en Jira · EXECUTED
+## APR-034 — TK-3: comentarios en Jira · VERIFIED
 - K3 ("APRUEBO K2"): 10 `addOrEditJiraIssueComment` con los textos aprobados; todos OK. commentId: FLYN-3 10001, FLYN-4 10002, FLYN-5 10003, FLYN-6 10004, FLYN-9 10005, FLYN-10 10006, FLYN-11 10007, FLYN-12 10008, FLYN-13 10009, FLYN-1 10010.
 - Sin incidencias nuevas ni cambios de estado o campos. Datos enviados: IDs y descripciones de tareas ya públicas en el repo.
 - APR-033 → VERIFIED.
+
+## APR-035 — TK-4: revisión de consistencia · EXECUTED
+- A1 (script de solo lectura; sin `/speckit-analyze`): 65 tareas consecutivas; AC 32/32, SC-001..007, E1..E14 y 4 eventos cubiertos; 0 referencias inexistentes; 0 tareas sin ruta; 0 `[P]` con archivo compartido. Huecos: FR-028 (no citado) e I8 (sin prueba explícita).
+- A4 ("APRUEBO A3"): diff aplicado a `tasks.md` (T013 + FR-028; T049 + comprobación I8/BR-005). Cobertura: FR 30/30, AC 32/32, SC 7/7 (SC-008/009 en Validate), I 9/9.
+- APR-034 → VERIFIED.

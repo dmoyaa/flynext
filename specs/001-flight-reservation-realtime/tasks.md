@@ -79,7 +79,7 @@ Mapeo a Jira según D-54.
 
 ### Backend — núcleo
 - [ ] T012 [P] Módulo `config`: carga y valida las variables y falla al arrancar si falta alguna obligatoria — `backend/src/config/` · plan §Configuración
-- [ ] T013 [P] `PrismaService` y helper `runInTransaction(fn)`, que devuelve `{ result, events }` y publica **solo tras el commit** — `backend/src/prisma/` · I9, arch §4
+- [ ] T013 [P] `PrismaService` y helper `runInTransaction(fn)`, que devuelve `{ result, events }` y publica **solo tras el commit** — `backend/src/prisma/` · FR-028, I9, arch §4
 - [ ] T014 [P] Módulo `common`:
   - clases `DomainError` con los códigos de `rest-api.md`;
   - filtro de excepciones con el formato `{ error: { code, message, details } }`;
@@ -238,8 +238,9 @@ Mapeo a Jira según D-54.
 - [ ] T049 [P] [US3] E13:
   - transiciones permitidas; desde CANCELLED → 409; quien no es admin → 403;
   - **cancelar libera los bloqueos y pasa las selecciones a CANCELLED, sin tocar las reservas**;
-  - después no se permiten nuevos bloqueos.
-  — `backend/test/integration/flight-status.spec.ts` · AC-024, AC-025, D-27
+  - después no se permiten nuevos bloqueos;
+  - **los asientos OCCUPIED no cambian** al cancelar, al liberar ni al expirar.
+  — `backend/test/integration/flight-status.spec.ts` · AC-024, AC-025, D-27, I8, BR-005
 - [ ] T050 [P] [US3] Tiempo real: `flight.updated` llega a la room `flights` al cambiar el estado y al entrar o salir de Agotado — `backend/test/realtime/flights.spec.ts` · AC-022, AC-023, SC-006
 
 ### Implementación
