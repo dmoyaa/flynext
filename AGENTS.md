@@ -43,6 +43,7 @@
   - No adivines requerimientos. Registra los supuestos como `PROPOSED_ASSUMPTION` y sométete a la decisión humana.
   - No inventes métricas de latencia, capacidad ni disponibilidad.
 - No instales extensiones ni presets de Spec Kit (incluido `.specify/extensions.yml`) sin APR.
+- Skills de terceros autorizadas y su versión fijada: ver docs/skills.md. Ninguna otra skill de terceros puede usarse sin APR.
 - No edites archivos gestionados por Spec Kit (`.specify/scripts/`, `.specify/templates/`, skills `speckit-*`). Verifica su integridad con `specify integration status`.
 - Rutas: la constitución está en `.specify/memory/constitution.md` y las especificaciones en `specs/NNN-<nombre>/`.
 

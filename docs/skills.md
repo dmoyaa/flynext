@@ -35,3 +35,12 @@
 | Tasks | Ninguna |
 | Implement (Codex) | Impeccable · prisma-orm-setup y prisma-client-api (si se confirma Prisma) · angular-developer (solo si se verifica la licencia) |
 | Validate | Impeccable (`audit`, `critique`) |
+
+## 5. Estado de instalación (APR-022)
+
+| Skill | Estado | Versión fijada | Ubicación | Notas |
+|---|---|---|---|---|
+| Impeccable | **INSTALADA** | npm `impeccable@4.13.0` (tgz SHA-256 `20d528c0…033278bf`); engine `v0.1.34` linux-x64 (SHA-256 `dddba483…a18da12f`, coincide con el manifiesto) | `.claude/skills/impeccable/`, `.agents/skills/impeccable/`, `.claude/agents/impeccable-*.md` (5 subagentes); engine en `~/.impeccable/bin/0.1.34/` (fuera del repo) | **Hooks desactivados** (D-42); telemetría desactivada (`.impeccable/config.json`); *live mode* no autorizado |
+| prisma-orm-setup | **INSTALADA** | prisma/skills commit `8bc720f16102b3acce16e789c027f19b26492e87` (skill v1.1.0) | `.claude/skills/` y `.agents/skills/` | Copia manual + LICENSE + SOURCE.md |
+| prisma-client-api | **INSTALADA** | mismo commit (skill v7.9.1) | `.claude/skills/` y `.agents/skills/` | Copia manual + LICENSE + SOURCE.md |
+| Resto del inventario | No instaladas | — | — | Ver §1 |

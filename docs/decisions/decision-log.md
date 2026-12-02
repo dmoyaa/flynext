@@ -42,3 +42,5 @@
 | D-38 | Prioridad indicada con etiquetas `prioridad-p1` / `prioridad-p2` y el orden del backlog | APROBADA | 2026-12-02 | Propietario |
 | D-39 | Remoto GitHub: repositorio nuevo `dmoyaa/flynext` (HTTPS), creado por el propietario | APROBADA | 2026-12-02 | Propietario |
 | D-40 | Visibilidad del remoto: público desde ya (incluye el PDF versionado, D-11) | APROBADA | 2026-12-02 | Propietario |
+| D-41 | Skills de terceros autorizadas: Impeccable + prisma-orm-setup + prisma-client-api (ver `docs/skills.md`) | APROBADA | 2026-12-02 | Propietario |
+| D-42 | Hooks de Impeccable desactivados (Claude y Codex); subagentes `.claude/agents/impeccable-*` conservados; reactivación de hooks solo con APR | APROBADA | 2026-12-02 | Propietario |
