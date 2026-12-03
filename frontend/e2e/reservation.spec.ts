@@ -52,7 +52,9 @@ test('busca, bloquea y confirma un asiento que el segundo cliente ve en vivo', a
       await expect(buyer.getByRole('timer')).toHaveText(/^\d+:\d{2}$/);
       await buyer.getByLabel('Pasajero · 1A').fill('Pasajero de prueba');
       await buyer.getByLabel('Número de tarjeta').fill('4111 1111 1111 1111');
-      await buyer.getByLabel('Vencimiento').fill(`12/${new Date().getUTCFullYear() + 2}`);
+      const expiryYear = String((new Date().getUTCFullYear() + 2) % 100).padStart(2, '0');
+      await buyer.getByLabel('Vencimiento').pressSequentially(`12${expiryYear}`);
+      await expect(buyer.getByLabel('Vencimiento')).toHaveValue(`12/${expiryYear}`);
       await buyer.getByLabel('CVV').fill('123');
       await buyer.getByLabel('Titular').fill('Titular de prueba');
 

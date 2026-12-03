@@ -55,3 +55,16 @@ export function invalidPaymentFields(payment: PaymentInput, now = new Date()): P
 export function isPaymentField(value: unknown): value is PaymentField {
   return typeof value === 'string' && Object.hasOwn(paymentFields, value);
 }
+
+/**
+ * Máscara del vencimiento mientras se escribe: inserta la barra tras el mes ("12" → "12/"),
+ * completa el mes de un dígito ("4" → "04/") y admite hasta 6 dígitos (MM/AAAA).
+ * Al borrar no vuelve a añadir la barra, para que el usuario pueda corregir.
+ */
+export function formatExpiryInput(raw: string, deleting: boolean): string {
+  let digits = raw.replace(/\D/g, '').slice(0, 6);
+  if (!deleting && /^[2-9]$/.test(digits)) digits = `0${digits}`;
+  if (digits.length < 2) return digits;
+  if (digits.length === 2) return deleting && !raw.trim().endsWith('/') ? digits : `${digits}/`;
+  return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+}

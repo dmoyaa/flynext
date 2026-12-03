@@ -472,4 +472,11 @@
 - Antes: 6 vuelos y 22 reservas. `npm run prisma.seed` (backend/.env → `flynext`) sin errores. Después: 86 vuelos (12 por día del 3 al 5 de diciembre, porque los 6 de demostración se crearon el 2 de diciembre; 10 por día del 6 al 10), 22 reservas y 37 asientos ocupados en FN101 (reservas de demo previas). API de desarrollo con health ok.- Validación del propietario: "VALIDO APR-074".
 
 ## APR-075 — Commit y push del seed ampliado (D-67) · EXECUTED
-- Propietario: "VALIDO APR-074 · haz commit y push". Commit en `main` sobre `fd9a3e2`; `docs/handoffs/claude-handoff.md` fuera.
+- Propietario: "VALIDO APR-074 · haz commit y push". Commit en `main` sobre `fd9a3e2`; `docs/handoffs/claude-handoff.md` fuera.- Resultado: commit `2b8b84c`; push `fd9a3e2..2b8b84c`.
+
+## APR-076 — Vencimiento con barra por defecto (D-68) · EXECUTED
+- Propietario: "quiero cambiar el formato de fecha de vencimiento para que por defecto esté incluido el slash, modifica lo que tengas que modificar sin preguntarme por aprobaciones, haz los test y si todo finaliza bien haz el push correspondiente". Aprobación explícita con alcance: cambio, pruebas, commit y push condicionados a que todo pase.
+- Pruebas primero: `frontend/e2e/payment-expiry.spec.ts` (nueva prueba de `formatExpiryInput`) falló con `formatExpiryInput is not a function`. `reservation.spec` teclea `12AA` y espera `12/AA`.
+- Cambio: `formatExpiryInput` en `payment-validation.ts`; `onExpiryInput` en el checkout; input con `inputmode="numeric"` y `maxlength="7"`.
+- Para Playwright, Claude Code paró los servidores de desarrollo que había arrancado (puertos 3000 y 4200) y los vuelve a arrancar al final.
+- Verificación: build del frontend sin errores; Playwright 3 suites, 5/5; backend 31/31, 43/43 y 7/7. D-68 y `architecture.md` §10.

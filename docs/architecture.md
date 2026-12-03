@@ -228,4 +228,4 @@ Registradas durante Implement y Validate (`docs/governance/audit-log.md`):
 - Los fallos de emisión tras el commit se registran sin propagarse (D-65).
 - Contador del tiempo restante (D-66): `Selection` incluye `expiresAt` y `serverTime`; reemplaza la exclusión de la cuenta regresiva de D-33.
 - Sin lint ni formato: se mantiene en Validate (D-63).
-- El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) antes de validar y enviar (FLYN-15).
+- El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) antes de validar y enviar (FLYN-15), y el campo inserta la barra mientras se escribe (D-68).

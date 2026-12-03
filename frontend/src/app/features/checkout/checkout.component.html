@@ -71,9 +71,9 @@
             </div>
             <div class="field">
               <label for="expiry">Vencimiento</label>
-              <input id="expiry" name="expiry" type="text" autocomplete="cc-exp" placeholder="MM/AA" maxlength="9" required
+              <input id="expiry" name="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="7" required
                 [attr.aria-invalid]="issue('expiry') ? 'true' : null"
-                [attr.aria-describedby]="issue('expiry') ? 'expiry-error' : null" (input)="clearIssue('expiry')" />
+                [attr.aria-describedby]="issue('expiry') ? 'expiry-error' : null" (input)="onExpiryInput($event)" />
               @if (issue('expiry'); as message) { <p class="field-error" id="expiry-error">{{ message }}</p> }
             </div>
             <div class="field">

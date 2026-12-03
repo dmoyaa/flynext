@@ -15,7 +15,7 @@ import { cop, flightDateTime } from '../flight/flight-data';
 import type { FlightDetail, Seat, SeatMap, Selection } from '../flight/flight-data';
 import { SelectionCountdownComponent } from '../flight/selection-countdown.component';
 import { BookingApiService } from './booking-api.service';
-import { invalidPaymentFields, isPaymentField, normalizeExpiry, paymentFields } from './payment-validation';
+import { formatExpiryInput, invalidPaymentFields, isPaymentField, normalizeExpiry, paymentFields } from './payment-validation';
 import type { PaymentField, PaymentInput } from './payment-validation';
 
 interface Checkout {
@@ -100,6 +100,13 @@ export class CheckoutComponent {
 
   protected issue(id: string): string | undefined {
     return this.fieldIssues().find(issue => issue.id === id)?.message;
+  }
+
+  protected onExpiryInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const deleting = event instanceof InputEvent && event.inputType.startsWith('delete');
+    input.value = formatExpiryInput(input.value, deleting);
+    this.clearIssue('expiry');
   }
 
   protected clearIssue(id: string): void {
