@@ -33,7 +33,7 @@ export function flightDisplayStatus(status: FlightStatus, soldOut: boolean): Dis
       font-weight: 650;
     }
 
-    [data-status="SCHEDULED"] { color: var(--color-ok); background: var(--color-ok-bg); }
+    [data-status="SCHEDULED"] { color: var(--scheduled-badge-color, var(--color-ok)); background: var(--scheduled-badge-bg, var(--color-ok-bg)); }
     [data-status="DELAYED"] { color: var(--color-warn); background: var(--color-warn-bg); }
     [data-status="CANCELLED"] { color: var(--color-error); background: var(--color-error-bg); }
     [data-status="SOLD_OUT"] { color: var(--color-occupied); background: var(--color-locked); }

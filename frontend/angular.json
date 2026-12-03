@@ -14,6 +14,7 @@
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
             "styles": ["src/styles/global.css"],
+            "assets": [{ "glob": "**/*", "input": "src/assets", "output": "/assets/" }],
             "outputPath": "dist/flynext"
           }
         },

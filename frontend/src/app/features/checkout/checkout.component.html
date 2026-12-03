@@ -1,5 +1,5 @@
 <header class="checkout-heading">
-  <h1 tabindex="-1">Confirmar reserva</h1>
+  <h1 tabindex="-1">Pasajeros y pago</h1>
   @if (checkout(); as current) {
     <p><code>{{ current.flight.flightNumber }}</code> · {{ current.flight.origin }} → {{ current.flight.destination }} · {{ date(current.flight.departureAt) }}</p>
   }
@@ -35,7 +35,7 @@
   @if (!terminal()) {
     <form class="checkout-layout" novalidate (submit)="submit($event)">
       <aside class="summary" aria-labelledby="summary-title">
-        <h2 id="summary-title">Resumen</h2>
+        <h2 id="summary-title">Resumen de reserva</h2>
         <p>{{ current.seats.length }} {{ current.seats.length === 1 ? 'asiento' : 'asientos' }} × {{ money(current.flight.fare) }}</p>
         <p class="total">Total <strong>{{ total() }}</strong></p>
         <p class="payment-note">Se libera si no confirmas a tiempo.</p>
@@ -95,7 +95,7 @@
       </div>
 
       <div class="checkout-actions">
-        <button class="confirm" type="submit" [disabled]="!canSubmit()">
+        <button class="confirm action-primary" type="submit" [disabled]="!canSubmit()">
           {{ submitting() ? 'Confirmando…' : 'Confirmar y pagar ' + total() }}
         </button>
         <a class="text-action" [routerLink]="['/flights', flightId()]">Volver al mapa</a>

@@ -12,7 +12,7 @@ import { ErrorSummaryComponent } from '../../shared/error-summary.component';
 import { FlightStatusBadgeComponent } from '../../shared/flight-status-badge.component';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 import { FlightApiService } from './flight-api.service';
-import { applySeatEvent, cop, flightDateTime } from './flight-data';
+import { applySeatEvent, cop, flightDateTime, flightTime } from './flight-data';
 import type { FlightDetail, Seat, SeatMap, Selection } from './flight-data';
 import { SeatLegendComponent } from './seat-legend.component';
 import { SeatMapComponent } from './seat-map.component';
@@ -26,15 +26,23 @@ import { SelectionPanelComponent } from './selection-panel.component';
   ],
   template: `
     <header class="flight-heading">
-      <div>
-        <h1 tabindex="-1">{{ flight()?.flightNumber ?? 'Detalle del vuelo' }}</h1>
+      <div class="flight-summary">
+        <h1 tabindex="-1">Elige tus asientos</h1>
         @if (flight(); as detail) {
-          <p class="route">{{ detail.origin }} <span aria-hidden="true">→</span><span class="sr-only"> a </span> {{ detail.destination }}</p>
-          <p class="flight-meta">{{ formatDate(detail.departureAt) }} · {{ formatFare(detail.fare) }} por asiento</p>
+          <p class="route">
+            {{ detail.origin }} <span class="route-line" aria-hidden="true"></span><span class="sr-only"> a </span> {{ detail.destination }}
+          </p>
+          <p class="flight-meta">
+            <code>{{ detail.flightNumber }}</code> · {{ formatDate(detail.departureAt) }}–{{ formatTime(detail.arrivalAt) }}
+          </p>
         }
       </div>
       @if (flight(); as detail) {
         <app-flight-status-badge [status]="detail.status" [soldOut]="detail.soldOut" />
+        <div class="flight-fare">
+          <img src="assets/aircraft-profile.svg" width="300" height="78" alt="" />
+          <p>{{ formatFare(detail.fare) }} por asiento</p>
+        </div>
       }
     </header>
 
@@ -50,7 +58,7 @@ import { SelectionPanelComponent } from './selection-panel.component';
 
     <div class="layout">
       <section class="seat-panel" aria-labelledby="map-title">
-        <h2 id="map-title">Asientos</h2>
+        <h2 id="map-title">Mapa de asientos</h2>
         <app-seat-legend />
         @if (actionError(); as message) {
           <app-error-summary [message]="message" />
@@ -62,14 +70,16 @@ import { SelectionPanelComponent } from './selection-panel.component';
         } @else if (!loadError()) {
           <app-skeleton variant="seats" label="Cargando mapa de asientos" />
         }
-        <a class="dashboard-link" [routerLink]="['/flights', flightId(), 'dashboard']">Ver ocupación del vuelo</a>
       </section>
 
-      @if (flight() && seatMap() && auth.user()?.role !== 'ADMIN') {
-        <app-selection-panel class="selection" [flightId]="flightId()" [fare]="flight()!.fare"
-          [seats]="ownSeats()" [disabled]="!canInteract() || pending() !== null"
-          (remove)="choose($event)" (releaseAll)="releaseAll()" />
-      }
+      <div class="selection">
+        @if (flight() && seatMap() && auth.user()?.role !== 'ADMIN') {
+          <app-selection-panel [flightId]="flightId()" [fare]="flight()!.fare"
+            [seats]="ownSeats()" [disabled]="!canInteract() || pending() !== null"
+            (remove)="choose($event)" (releaseAll)="releaseAll()" />
+        }
+        <a class="dashboard-link" [routerLink]="['/flights', flightId(), 'dashboard']">Ver ocupación del vuelo</a>
+      </div>
     </div>
 
     <app-confirm-dialog #loginDialog heading="Inicia sesión para seleccionar asientos"
@@ -83,16 +93,55 @@ import { SelectionPanelComponent } from './selection-panel.component';
   styles: `
     :host { display: grid; gap: var(--space-4); }
     .flight-heading {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: start;
-      justify-content: space-between;
-      flex-wrap: wrap;
       gap: var(--space-2) var(--space-4);
+      padding: clamp(var(--space-4), 3vw, var(--space-8));
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border-radius: var(--radius-card);
+      --scheduled-badge-bg: var(--color-accent);
+      --scheduled-badge-color: var(--color-primary);
     }
-    h1 { margin: 0; font-family: var(--font-mono); }
-    .route { margin: var(--space-1) 0 0; font-size: var(--text-h3); font-weight: 650; }
-    .flight-meta, .occupancy { color: var(--color-muted); font-variant-numeric: tabular-nums; }
-    .flight-meta { margin: var(--space-1) 0 0; }
+    h1 { margin: 0; font-size: clamp(2.35rem, 4vw, 3.375rem); }
+    h1:focus-visible { outline-color: var(--color-accent); }
+    .flight-summary { grid-column: 1 / -1; }
+    .route {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin: var(--space-2) 0;
+      font: 600 clamp(2.5rem, 4vw, 3.25rem)/1 var(--font-display);
+    }
+    .route-line {
+      position: relative;
+      inline-size: clamp(1.25rem, 5vw, 3.25rem);
+      border-block-start: 1px solid var(--color-accent);
+    }
+    .route-line::after {
+      content: '';
+      position: absolute;
+      inset: -3px 0 auto auto;
+      inline-size: 5px;
+      block-size: 5px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+    .flight-meta, .flight-fare p { margin: 0; font-size: var(--text-caption); }
+    .flight-meta { color: var(--color-on-dark-muted); }
+    .flight-fare { grid-row: 2; grid-column: 1; color: var(--color-accent); font-weight: 700; }
+    .flight-fare img { display: none; }
+    .occupancy { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    @media (min-width: 51rem) {
+      .flight-heading { grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem) auto; }
+      .flight-summary, .flight-fare { grid-row: 1; }
+      .flight-summary { grid-column: 1; }
+      app-flight-status-badge { grid-column: 3; }
+      .flight-fare { grid-column: 2; align-self: end; }
+      .flight-fare img { display: block; max-inline-size: 100%; block-size: auto; }
+    }
 
     .layout { display: grid; gap: var(--space-4); align-items: start; }
     .seat-panel {
@@ -105,6 +154,7 @@ import { SelectionPanelComponent } from './selection-panel.component';
       background: var(--color-surface);
     }
     .seat-panel h2, .occupancy, .banner { margin: 0; }
+    .selection { display: grid; gap: var(--space-2); }
     .dashboard-link { display: inline-flex; justify-self: start; align-items: center; min-block-size: 44px; }
 
     .banner {
@@ -138,12 +188,8 @@ import { SelectionPanelComponent } from './selection-panel.component';
       border-radius: var(--radius-control);
     }
 
-    .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-    @media (min-width: 40rem) and (max-width: 63.99rem) {
-      .selection { position: sticky; inset-block-end: 0; }
-    }
     @media (min-width: 64rem) {
-      .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem); }
+      .layout { grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr); }
       .seat-panel { padding: var(--space-6); }
       .selection { position: sticky; inset-block-start: 8rem; }
     }
@@ -204,6 +250,7 @@ export class FlightDetailComponent {
   }
 
   protected formatDate(value: string): string { return flightDateTime.format(new Date(value)); }
+  protected formatTime(value: string): string { return flightTime.format(new Date(value)); }
   protected formatFare(fare: number): string { return cop.format(fare); }
 
   protected retry(): void { this.watchFlight(this.flightId()); }

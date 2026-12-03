@@ -1,4 +1,4 @@
-:host { display: grid; gap: var(--space-4); max-inline-size: 62rem; margin-inline: auto; }
+:host { display: grid; gap: var(--space-4);  }
 h1, h2, p { margin: 0; }
 .ticket {
   display: grid;
@@ -7,7 +7,7 @@ h1, h2, p { margin: 0; }
   border-radius: var(--radius-card);
 }
 .details, .ticket-stub { min-inline-size: 0; padding: clamp(var(--space-4), 4vw, var(--space-8)); }
-.details h1 { display: flex; align-items: center; gap: var(--space-3); }
+.ticket-heading { display: flex; align-items: center; gap: var(--space-3); }
 .confirmed-mark {
   flex: 0 0 .75rem;
   block-size: 1.25rem;
@@ -16,7 +16,8 @@ h1, h2, p { margin: 0; }
   transform: rotate(45deg);
   margin-inline: var(--space-1);
 }
-.route { margin-block-start: var(--space-4); font-size: var(--text-h3); font-weight: 650; }
+.route { font: 600 clamp(2.25rem, 5vw, 3.75rem)/1 var(--font-display); }
+.flight-number { margin-block-start: var(--space-3); color: var(--color-muted); }
 .schedule, .payment { margin-block-start: var(--space-2); color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .payment { margin-block-start: var(--space-4); }
 table { border-collapse: collapse; inline-size: 100%; margin-block-start: var(--space-4); }
@@ -26,26 +27,20 @@ tbody tr { border-block-start: var(--border-width) solid var(--color-locked); }
 tbody td { overflow-wrap: anywhere; }
 .ticket-stub {
   border-block-start: 1px dashed var(--color-border);
-  background: var(--color-bg);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   border-end-start-radius: var(--radius-card);
   border-end-end-radius: var(--radius-card);
 }
-.ticket-stub h2 { font-size: var(--text-body); }
-.booking-code { margin-block: var(--space-2); font-size: var(--text-h1); font-weight: 700; overflow-wrap: anywhere; }
+.ticket-stub h2 { color: var(--color-on-dark-muted); font: 700 var(--text-caption)/1.5 var(--font-body); }
+.booking-code { margin-block: var(--space-2); font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--color-accent); overflow-wrap: anywhere; }
 .booking-code code { user-select: all; }
 .ticket-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .ticket-actions a, .ticket-actions button { display: inline-flex; align-items: center; min-block-size: 44px; }
-.ticket-actions button {
-  padding-inline: var(--space-3);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-primary);
-  cursor: pointer;
-}
+
 
 @media (min-width: 40rem), print {
-  .ticket { grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem); }
+  .ticket { grid-template-columns: minmax(0, 1fr) minmax(13rem, 30%); }
   .ticket-stub {
     border-block-start: 0;
     border-inline-start: 1px dashed var(--color-border);
@@ -54,8 +49,13 @@ tbody td { overflow-wrap: anywhere; }
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ticket { animation: reveal .22s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes reveal { from { opacity: .85; } to { opacity: 1; } }
+}
+
 @media print {
   .ticket-actions { display: none; }
   .ticket { break-inside: avoid; color: #000; }
-  .ticket-stub { background: transparent; }
+  .ticket-stub, .ticket-stub h2, .booking-code { background: transparent; color: #000; }
 }

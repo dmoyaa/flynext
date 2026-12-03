@@ -1,5 +1,7 @@
-<h1 tabindex="-1">Buscar vuelos</h1>
-<app-flight-search-form #filters (search)="list.search($event)" />
+<section class="search-hero" aria-labelledby="search-title">
+  <h1 id="search-title" tabindex="-1">Buscar vuelos</h1>
+  <app-flight-search-form #filters (search)="list.search($event)" />
+</section>
 
 <div class="sr-only" aria-live="polite" aria-atomic="true">{{ list.announcement() }}</div>
 @if (list.error(); as message) {
@@ -8,7 +10,8 @@
 @if (list.flights(); as flights) {
   @if (flights.length) {
     <section aria-labelledby="results-title">
-      <h2 id="results-title">{{ flights.length }} {{ flights.length === 1 ? 'vuelo' : 'vuelos' }} · {{ list.query().origin }} → {{ list.query().destination }} · {{ date(list.query().date) }}</h2>
+      <h2 id="results-title">Vuelos {{ list.query().origin }}–{{ list.query().destination }}</h2>
+      <p class="result-summary">{{ flights.length }} {{ flights.length === 1 ? 'resultado' : 'resultados' }} · {{ date(list.query().date) }}</p>
       @if (!list.ready() && !list.error()) {
         <p class="stale" role="status">Los resultados pueden estar desactualizados.</p>
       }

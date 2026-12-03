@@ -22,17 +22,18 @@ import type { FlightQuery } from './flight-data';
           }
         </select>
       </div>
-      <div class="field">
+      <div class="field date-field">
         <label for="flight-date">Fecha de salida</label>
         <input #date id="flight-date" type="date" [value]="initial.date" required />
       </div>
-      <button type="submit">Buscar</button>
+      <button class="action-primary" type="submit">Buscar</button>
     </form>
   `,
   styles: `
+
     form {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(5.5rem, auto);
       align-items: end;
       gap: var(--space-3);
       background: var(--color-surface);
@@ -40,28 +41,21 @@ import type { FlightQuery } from './flight-data';
       border-radius: var(--radius-card);
       padding: var(--space-4);
     }
-    .field { display: grid; gap: var(--space-1); }
-    label { font-weight: 650; }
-    select, input, button {
+    .field { display: grid; gap: var(--space-1); min-inline-size: 0; }
+    label { font-size: var(--text-caption); font-weight: 700; }
+    select, input {
       inline-size: 100%;
       min-inline-size: 0;
-      min-block-size: 44px;
+      min-block-size: 46px;
       border: var(--border-width) solid var(--color-border);
       border-radius: var(--radius-control);
-      padding: var(--space-2) var(--space-3);
+      padding: var(--space-2);
       color: var(--color-ink);
       background: var(--color-surface);
     }
-    button {
-      padding-inline: var(--space-6);
-      border-color: var(--color-primary);
-      background: var(--color-primary);
-      color: var(--color-on-primary);
-      font-weight: 650;
-      cursor: pointer;
-    }
     @media (max-width: 40rem) {
-      form { grid-template-columns: 1fr; }
+      form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-3); }
+      .date-field, button { grid-column: 1 / -1; }
     }
   `,
 })

@@ -40,13 +40,13 @@ import type { Seat } from './flight-data';
     .grid {
       display: grid;
       gap: var(--space-2);
-      max-inline-size: 25rem;
+      max-inline-size: calc((3 + var(--right-columns)) * 3.5rem + 3.5rem);
       margin-inline: auto;
       font-variant-numeric: tabular-nums;
     }
     .row {
       display: grid;
-      grid-template-columns: 1.25rem repeat(3, minmax(2rem, 1fr)) .5rem repeat(var(--right-columns), minmax(2rem, 1fr));
+      grid-template-columns: 1.25rem repeat(3, minmax(0, 1fr)) clamp(.5rem, 2.5vw, 1rem) repeat(var(--right-columns), minmax(0, 1fr));
       gap: var(--space-1);
       align-items: center;
     }
@@ -64,8 +64,15 @@ import type { Seat } from './flight-data';
       transition: background-color var(--seat-transition-duration), color var(--seat-transition-duration);
       scroll-margin-block-start: 9rem;
     }
+    button::after {
+      content: '';
+      inline-size: 60%;
+      border-block-end: 1px solid currentColor;
+    }
+    .seat-icon, .loading { order: -1; }
+    button[aria-busy='true'] { background: var(--color-ok-bg); color: var(--color-ok); }
     button[aria-disabled='true'] { cursor: default; }
-    button:not([aria-disabled='true']):hover { border-color: var(--color-primary); }
+    button:not([aria-disabled='true']):hover { box-shadow: inset 0 0 0 1px var(--color-ok); }
     .loading {
       inline-size: 0.625rem;
       block-size: 0.625rem;

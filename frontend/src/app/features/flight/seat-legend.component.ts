@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
       @for (item of items; track item.state) {
         <li>
           <span class="seat-mark" [attr.data-state]="item.state" aria-hidden="true">
-            {{ item.code }}<span class="seat-icon"></span>
+            <span class="seat-icon"></span>
           </span>
           {{ item.label }}
         </li>
@@ -26,14 +26,17 @@ import { Component } from '@angular/core';
       font-size: var(--text-caption);
     }
     li { display: flex; align-items: center; gap: var(--space-2); }
-    .seat-mark { inline-size: 2rem; block-size: 2.25rem; }
+    .seat-mark { inline-size: 1.125rem; block-size: 1.125rem; }
+    @media (max-width: 35rem) {
+      ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   `,
 })
 export class SeatLegendComponent {
   protected readonly items = [
-    { state: 'available', code: '3A', label: 'Disponible' },
-    { state: 'mine', code: '3B', label: 'Tu selección' },
-    { state: 'locked', code: '3C', label: 'Bloqueado' },
-    { state: 'occupied', code: '3D', label: 'Ocupado' },
+    { state: 'available', label: 'Disponible' },
+    { state: 'mine', label: 'Tu selección' },
+    { state: 'locked', label: 'Bloqueado por otro' },
+    { state: 'occupied', label: 'Ocupado' },
   ];
 }

@@ -23,9 +23,9 @@ import type { Seat } from './flight-data';
         <p class="note">Se libera si no confirmas a tiempo.</p>
         <div class="actions">
           @if (!disabled()) {
-            <a [routerLink]="['/flights', flightId(), 'checkout']">Continuar al pago</a>
+            <a class="action-primary" [routerLink]="['/flights', flightId(), 'checkout']">Continuar al pago</a>
           } @else {
-            <button class="checkout" type="button" disabled>Continuar al pago</button>
+            <button class="action-primary" type="button" disabled>Continuar al pago</button>
           }
           <button type="button" [disabled]="disabled()" (click)="releaseAll.emit()">Liberar todo</button>
         </div>
@@ -48,25 +48,19 @@ import type { Seat } from './flight-data';
     code, .total { font-variant-numeric: tabular-nums; }
     .note { color: var(--color-muted); margin-block: var(--space-2); }
     .actions { display: grid; gap: var(--space-2); margin-block-start: var(--space-4); }
-    button, a {
+    button:not(.action-primary) {
       min-block-size: 44px;
-      padding: var(--space-2) var(--space-3);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-control);
-      background: var(--color-surface);
-      color: var(--color-primary);
+      padding: var(--space-2) 0;
+      border: 0;
+      background: transparent;
+      color: var(--color-ok);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: .15em;
       cursor: pointer;
     }
-    a, .checkout {
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: var(--color-on-primary);
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-      text-decoration: none;
-    }
-    button:disabled { opacity: .7; cursor: default; }
+    button:not(.action-primary):disabled { color: var(--color-muted); cursor: default; }
+    .actions > button:not(.action-primary) { justify-self: start; }
   `,
 })
 export class SelectionPanelComponent {

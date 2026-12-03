@@ -10,17 +10,47 @@ h1, p { margin: 0; }
 table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { text-align: start; color: var(--color-muted); padding: var(--space-3) var(--space-4); }
 th, td { padding: var(--space-3); border-block-start: var(--border-width) solid var(--color-locked); text-align: start; }
-thead th { background: var(--color-bg); white-space: nowrap; }
+thead th { background: var(--color-bg); }
 tbody th { overflow-wrap: anywhere; }
 .row-actions { display: flex; align-items: center; gap: var(--space-2); }
-select, button {
-  min-block-size: 44px;
-  padding: var(--space-2) var(--space-3);
+select {
+  min-inline-size: 0;
+  min-block-size: 46px;
+  padding: var(--space-2);
   color: var(--color-ink);
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
 }
-button { color: var(--color-on-primary); background: var(--color-primary); border-color: var(--color-primary); cursor: pointer; }
-button:disabled, button[aria-disabled='true'] { opacity: .7; cursor: default; }
-.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.mobile-label { display: none; }
+@media (max-width: 51rem) {
+  .table-scroll { overflow: visible; background: transparent; border: 0; }
+  table, caption, tbody { display: block; }
+  caption { padding-inline: 0; }
+  thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  tbody { display: grid; gap: var(--space-3); }
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-2);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-3);
+  }
+  tbody th, td { border: 0; padding: 0; }
+  .flight-status { grid-column: 2; grid-row: 1; }
+  .flight-date { grid-column: 1 / -1; }
+  .flight-available { grid-column: 2; grid-row: 2; }
+  .flight-actions { grid-column: 1 / -1; }
+  .flight-actions select { flex: 1; }
+  .mobile-label { display: inline; }
+}

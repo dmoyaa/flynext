@@ -5,9 +5,6 @@
       <p><code>{{ detail.flightNumber }}</code> · {{ detail.origin }} → {{ detail.destination }}</p>
     }
   </div>
-  @if (occupancy(); as current) {
-    <app-flight-status-badge [status]="status()" [soldOut]="current.counts.available === 0" />
-  }
 </header>
 
 <div class="sr-only" aria-live="polite" aria-atomic="true">{{ announcement() }}</div>
@@ -19,19 +16,8 @@
     <p class="stale" role="status">Los conteos pueden estar desactualizados.</p>
   }
   <section class="occupancy" aria-labelledby="occupancy-title">
-    <h2 id="occupancy-title">Distribución de asientos</h2>
-    <dl class="metrics">
-      @for (metric of metrics(); track metric.state) {
-        <div class="metric">
-          <dt><span class="swatch" [attr.data-state]="metric.state" aria-hidden="true"></span>{{ metric.label }}</dt>
-          <dd>{{ metric.value }} <small>{{ metric.percentage }}</small></dd>
-        </div>
-      }
-      <div class="metric total">
-        <dt>Total</dt>
-        <dd>{{ current.counts.total }}</dd>
-      </div>
-    </dl>
+    <app-flight-status-badge [status]="status()" [soldOut]="current.counts.available === 0" />
+    <h2 id="occupancy-title">{{ current.counts.total }} asientos en total</h2>
     <div class="bar" role="img" [attr.aria-label]="describe(current.counts)">
       @for (metric of metrics(); track metric.state) {
         @if (metric.width > 0) {
@@ -39,6 +25,14 @@
         }
       }
     </div>
+    <dl class="metrics">
+      @for (metric of metrics(); track metric.state) {
+        <div class="metric">
+          <dt><span class="swatch" [attr.data-state]="metric.state" aria-hidden="true"></span>{{ metric.label }}</dt>
+          <dd>{{ metric.value }} <small>{{ metric.percentage }}</small></dd>
+        </div>
+      }
+    </dl>
   </section>
 } @else if (!error()) {
   <app-skeleton label="Cargando ocupación" />

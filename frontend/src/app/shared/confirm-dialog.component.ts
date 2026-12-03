@@ -12,7 +12,7 @@ let nextDescriptionId = 0;
       <p [id]="descriptionId">{{ message() }}</p>
       <div class="actions">
         <button type="button" autofocus (click)="close(false)">{{ cancelLabel() }}</button>
-        <button class="confirm" type="button" (click)="close(true)">{{ confirmLabel() }}</button>
+        <button class="action-primary" [class.danger]="destructive()" type="button" (click)="close(true)">{{ confirmLabel() }}</button>
       </div>
     </dialog>
   `,
@@ -25,11 +25,13 @@ let nextDescriptionId = 0;
       border: var(--border-width) solid var(--color-border);
       border-radius: var(--radius-card);
     }
-    dialog::backdrop { background: rgb(20 32 43 / 48%); }
+    dialog::backdrop { background: rgb(22 41 36 / 50%); }
+    dialog[open] { animation: dialog-enter 180ms cubic-bezier(.2,.8,.2,1); }
+    @keyframes dialog-enter { from { opacity: .85; transform: translateY(4px); } }
     h2 { margin: 0; }
     p { margin-block: var(--space-3) var(--space-6); }
     .actions { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--space-2); }
-    button {
+    button:not(.action-primary) {
       min-block-size: 44px;
       padding-inline: var(--space-3);
       color: var(--color-ink);
@@ -38,7 +40,8 @@ let nextDescriptionId = 0;
       border-radius: var(--radius-control);
       cursor: pointer;
     }
-    .confirm { color: var(--color-on-primary); background: var(--color-primary); border-color: var(--color-primary); }
+    .danger { color: var(--color-on-primary); background: var(--color-error); border-color: var(--color-error); }
+    .danger:hover { background: var(--color-ink); border-color: var(--color-ink); }
   `,
 })
 export class ConfirmDialogComponent {
@@ -46,6 +49,7 @@ export class ConfirmDialogComponent {
   readonly message = input.required<string>();
   readonly confirmLabel = input('Confirmar');
   readonly cancelLabel = input('Cancelar');
+  readonly destructive = input(false);
   protected readonly descriptionId = `flynext-dialog-description-${++nextDescriptionId}`;
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly document = inject(DOCUMENT);

@@ -17,9 +17,9 @@ import { AppHeaderComponent } from './shell/app-header.component';
   `,
   styles: `
     main {
-      max-inline-size: 75rem;
+      inline-size: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
       margin-inline: auto;
-      padding: clamp(var(--space-6), 5vw, var(--space-12)) var(--space-4);
+      padding-block: clamp(var(--space-6), 3vw, 2.25rem) var(--space-12);
     }
   `,
 })

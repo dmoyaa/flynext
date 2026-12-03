@@ -10,13 +10,14 @@ import { ConnectionIndicatorComponent } from './connection-indicator.component';
   template: `
     <header>
       <div class="header-inner">
-        <a class="brand" routerLink="/">FlyNext</a>
+        <a class="brand" routerLink="/"><img src="assets/flynext-mark.svg" width="24" height="24" alt="" />FlyNext</a>
         <nav aria-label="Navegación principal">
           <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Buscar</a>
           @if (user()?.role === 'ADMIN') {
             <a routerLink="/admin" routerLinkActive="current" ariaCurrentWhenActive="page">Administración</a>
           }
         </nav>
+        <app-connection-indicator />
         <div class="session">
           @if (user(); as profile) {
             <span class="identity">{{ profile.displayName }} ({{ profile.role === 'ADMIN' ? 'Administrador' : 'Cliente' }})</span>
@@ -25,7 +26,6 @@ import { ConnectionIndicatorComponent } from './connection-indicator.component';
             <a routerLink="/login" routerLinkActive="current" ariaCurrentWhenActive="page">Iniciar sesión</a>
           }
         </div>
-        <app-connection-indicator />
       </div>
       @if (connection() === 'disconnected') {
         <p class="connection-warning">Sin conexión en tiempo real. Reintentando… Los datos visibles pueden estar desactualizados.</p>
@@ -33,67 +33,51 @@ import { ConnectionIndicatorComponent } from './connection-indicator.component';
     </header>
   `,
   styles: `
+
     :host {
       display: block;
       position: sticky;
       inset-block-start: 0;
-      z-index: 1;
+      z-index: 2;
     }
-
-    header {
-      background: var(--color-surface);
-      border-block-end: var(--border-width) solid var(--color-border);
-    }
-
+    header { background: var(--color-primary); color: var(--color-on-primary); }
     .header-inner {
-      max-inline-size: 75rem;
-      min-block-size: 4rem;
+      inline-size: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
+      min-block-size: 67px;
       margin-inline: auto;
-      padding: var(--space-2) var(--space-4);
+      padding-block: var(--space-2);
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      column-gap: var(--space-6);
-      row-gap: 0;
+      align-items: center;
+      gap: 0 clamp(var(--space-3), 3vw, var(--space-8));
     }
-
     nav, .session {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-2) var(--space-4);
+      gap: 0 var(--space-4);
+      min-inline-size: 0;
     }
-
-    .session { margin-inline-start: auto; }
-    .identity { color: var(--color-muted); overflow-wrap: anywhere; }
-
+    app-connection-indicator { margin-inline-start: auto; }
+    .identity { color: var(--color-on-dark-muted); overflow-wrap: anywhere; }
     a, button {
       display: inline-flex;
       align-items: center;
       min-block-size: 44px;
+      color: inherit;
+      font-size: .875rem;
+      font-weight: 700;
+      text-decoration: none;
     }
-
-    a { text-decoration: none; }
-    a:hover, .current { text-decoration: underline; }
-
+    a:hover, .current, button:hover { text-decoration: underline; }
     .brand {
-      color: var(--color-ink);
-      font-size: var(--text-h3);
-      font-weight: 750;
-      letter-spacing: -0.025em;
+      gap: var(--space-2);
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
     }
-
-    button {
-      padding-inline: var(--space-3);
-      color: var(--color-primary);
-      background: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-control);
-      cursor: pointer;
-    }
-
-    button:hover { background: var(--color-bg); }
-
+    button { padding-inline: 0; background: transparent; border: 0; cursor: pointer; }
+    :focus-visible { outline-color: var(--color-accent); }
     .connection-warning {
       margin: 0;
       padding: var(--space-2) var(--space-4);
@@ -101,10 +85,12 @@ import { ConnectionIndicatorComponent } from './connection-indicator.component';
       background: var(--color-warn-bg);
       text-align: center;
     }
-
-    @media (max-width: 40rem) {
-      .header-inner { column-gap: var(--space-4); }
-      .session { margin-inline-start: 0; }
+    @media (max-width: 46rem) {
+      .header-inner, nav { gap: 0 var(--space-2); }
+      nav a, .session a, .session button { font-size: .8125rem; }
+      .brand { font-size: 1.625rem; }
+      .session { flex-basis: 100%; justify-content: space-between; }
+      .identity { font-size: var(--text-caption); }
     }
   `,
 })

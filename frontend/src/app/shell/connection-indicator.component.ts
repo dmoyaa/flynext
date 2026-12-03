@@ -17,8 +17,12 @@ import { ToastComponent } from '../shared/toast.component';
       display: inline-flex;
       align-items: center;
       gap: var(--space-2);
+      padding: .25rem .625rem;
+      border-radius: var(--radius-control);
+      background: var(--color-warn-bg);
       color: var(--color-warn);
-      font-size: var(--text-caption);
+      font-size: .75rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -29,7 +33,7 @@ import { ToastComponent } from '../shared/toast.component';
       border-radius: 50%;
     }
 
-    .is-live { color: var(--color-ok); }
+    .is-live { background: var(--color-accent); color: var(--color-primary); }
     .is-live .dot { background: currentColor; }
   `,
 })
