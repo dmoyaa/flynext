@@ -32,7 +32,7 @@ npm ci
 npm start
 ```
 
-Abre [FlyNext](http://localhost:4200). El backend responde en [`/api/health`](http://localhost:3000/api/health). El seed crea seis vuelos a partir de la fecha de su primera ejecución. Repetirlo conserva los vuelos existentes y sus reservas.
+Abre [FlyNext](http://localhost:4200). El backend responde en [`/api/health`](http://localhost:3000/api/health). El seed crea los 6 vuelos de demostración y 10 vuelos diarios de hoy a hoy + 7 (D-67). Repetirlo otro día añade los días que faltan sin duplicar nada y conserva los vuelos existentes y sus reservas.
 
 ## Usuarios y demo
 
@@ -42,7 +42,7 @@ Abre [FlyNext](http://localhost:4200). El backend responde en [`/api/health`](ht
 | `cliente2` | Cliente | `ClienteDemo2!` |
 | `admin` | Administrador | `AdminDemo1!` |
 
-1. En una ventana, busca BOG → MDE para el día siguiente a la primera ejecución del seed y abre el mapa de un vuelo con asientos disponibles. Abre el mismo vuelo en otra sesión de navegador.
+1. En una ventana, busca BOG → MDE para mañana y abre el mapa de un vuelo con asientos disponibles. Abre el mismo vuelo en otra sesión de navegador.
 2. Inicia sesión con `cliente1` en la primera sesión y con `cliente2` en la segunda. Bloquea un asiento y comprueba que en la otra sesión aparece como bloqueado por otro cliente. Al liberarlo o vencer el bloqueo, se vuelve a mostrar disponible.
 3. Continúa al checkout. Introduce un pasajero por asiento y usa solo datos ficticios. Usa `4111 1111 1111 1111` para un pago simulado aprobado o `4000 0000 0000 0002` para simular un rechazo. Completa el vencimiento con un mes futuro, el CVV con `123` y el titular con un nombre ficticio.
 4. Con el pago aprobado, comprueba que aparece el boleto y que el asiento se muestra ocupado en la segunda sesión. Abre el dashboard para ver los mismos conteos que en el mapa.

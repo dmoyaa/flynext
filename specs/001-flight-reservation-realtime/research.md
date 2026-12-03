@@ -97,6 +97,7 @@
 ## R10. Datos semilla (D-35) y convenciones (D-45, D-46)
 - **Vuelos:** 6, de una aerolínea ficticia, en rutas de demostración BOG↔MDE, BOG↔CTG y MDE↔CLO.
   - *Propuesta de detalle:* las fechas son **relativas al momento de ejecutar el seed** (de hoy+1 a hoy+3), para que la demo tenga siempre vuelos futuros.
+- **Programación ampliada (D-67):** además de los 6 vuelos, 10 vuelos diarios de hoy a hoy + 7 entre BOG, MDE, CTG y CLO (06:00 a 20:00), número `FN` + franja + día del año (p. ej., FN3339). Repetir el seed otro día añade los días que faltan sin duplicar.
 - **Aeronaves:** 2 tipos.
   - **S:** 10 filas × 4 asientos (A–D) = 40 asientos.
   - **M:** 20 filas × 6 asientos (A–F) = 120 asientos.

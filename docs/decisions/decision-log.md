@@ -36,7 +36,7 @@
 | D-32 | Tarifa por vuelo; total = tarifa × número de asientos | APROBADA | 2026-12-02 | Propietario |
 | D-33 | FR-022a: distinguir los asientos bloqueados por mí de los bloqueados por otros, sin cuenta regresiva | APROBADA; parte reemplazada por D-66 (cuenta regresiva) | 2026-12-02 | Propietario |
 | D-34 | AMB-14: "tiempo real" = el cambio se ve sin recargar una vez confirmado por el servidor; sin métricas numéricas | APROBADA | 2026-12-02 | Propietario |
-| D-35 | AMB-13: datos semilla → 6 vuelos (BOG↔MDE, BOG↔CTG, MDE↔CLO; fechas relativas al seed), aeronaves S 10×4 y M 20×6, 1 retrasado y 1 casi lleno, usuarios cliente1/cliente2/admin (ver `research.md` R10) | APROBADA | 2026-12-02 | Propietario |
+| D-35 | AMB-13: datos semilla → 6 vuelos (BOG↔MDE, BOG↔CTG, MDE↔CLO; fechas relativas al seed), aeronaves S 10×4 y M 20×6, 1 retrasado y 1 casi lleno, usuarios cliente1/cliente2/admin (ver `research.md` R10) | APROBADA; ampliada por D-67 | 2026-12-02 | Propietario |
 | D-36 | Jira: reutilizar el proyecto team-managed existente `FLYN` "Flynext" (la clave FRS no existe) | APROBADA | 2026-12-02 | Propietario |
 | D-37 | Workflow Jira sin modificar (To Do / In Progress / Done); la fase SDD se indica con etiquetas `sdd-*` | APROBADA | 2026-12-02 | Propietario |
 | D-38 | Prioridad indicada con etiquetas `prioridad-p1` / `prioridad-p2` y el orden del backlog | APROBADA | 2026-12-02 | Propietario |
@@ -68,3 +68,4 @@
 | D-64 | El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) (APR-052, FLYN-15) | APROBADA | 2026-12-02 | Propietario |
 | D-65 | Un fallo al publicar eventos después del commit se registra y no se propaga al cliente; los clientes se resincronizan por `seatVersion` (hallazgo D2, APR-066) | APROBADA | 2026-12-03 | Propietario |
 | D-66 | El panel de selección y el checkout muestran el tiempo restante de la selección, calculado con `expiresAt` y `serverTime` (reloj de la BD) que devuelve la API; el servidor sigue siendo la única autoridad sobre la expiración. Avisos para lector de pantalla a 1:00 y 0:30; el último minuto se marca con texto, icono y color. Reemplaza la exclusión de la cuenta regresiva de D-28, D-33 y D-51 (APR-069, APR-070) | APROBADA | 2026-12-03 | Propietario |
+| D-67 | El seed añade 10 vuelos diarios de hoy a hoy + 7 (fechas relativas al día de ejecución, hora de Bogotá) en las 4 ciudades actuales, con aeronaves S y M y tarifas de 150.000 a 235.000 COP; número `FN` + franja + día del año; se omiten las franjas ya pasadas y se conservan los 6 vuelos de D-35. Limitación aceptada: el número se repite al año siguiente (APR-072, APR-073) | APROBADA | 2026-12-03 | Propietario |

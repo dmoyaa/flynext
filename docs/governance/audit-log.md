@@ -454,5 +454,22 @@
 - Sin commit.
 - Validación del propietario: "VALIDO APR-070".
 
-## APR-071 — Commit y push del contador (D-66) · EXECUTED
-- Propietario: "VALIDO APR-070 · haz el commit y el push". Commit en `main` sobre `1d59390` con el trabajo de APR-068 a APR-070; `docs/handoffs/claude-handoff.md` fuera. Comprobaciones (`diff --check` y archivos sensibles) como pasos separados que detienen el script si fallan.
+## APR-071 — Commit y push del contador (D-66) · VERIFIED
+- Propietario: "VALIDO APR-070 · haz el commit y el push". Commit en `main` sobre `1d59390` con el trabajo de APR-068 a APR-070; `docs/handoffs/claude-handoff.md` fuera. Comprobaciones (`diff --check` y archivos sensibles) como pasos separados que detienen el script si fallan.- Resultado: commit `fd9a3e2`; push `1d59390..fd9a3e2`. Una línea en blanco final en `audit-log.md` se corrigió antes del commit (`diff --check` con exit=0). Validación: "VALIDO APR-071".
+
+## APR-072 — Más vuelos semilla: lectura y propuesta · EXECUTED
+- Propietario: "VALIDO APR-071 · APRUEBO APR-072 · 1: 8 días · 2: relativas · 3: actuales".
+- Hallazgos: las pruebas no dependen del seed; `flight.flight_number` es único global, así que el número debe variar por fecha.
+
+## APR-073 — Ampliar los vuelos semilla (D-67) · VERIFIED
+- Propietario: "APRUEBO APR-073".
+- `backend/prisma/seed.ts`: programación de 10 franjas, helper `ensureFlight`, días de hoy a hoy + 7, franjas pasadas omitidas, timeout 60 s. Los 6 vuelos de D-35 conservan su cálculo de fecha.
+- Verificación: build sin errores. BD temporal `flynext_seedcheck` (contenedor de pruebas): migraciones aplicadas, seed ejecutado dos veces; 10 vuelos generados por día del 2026-12-03 al 2026-12-10; 86 vuelos, 6.880 asientos, 9 reservas y 36 asientos ocupados en FN101 (sin duplicados). BD temporal borrada. Suites contra `flynext_test`: 31/31, 43/43 y 7/7.
+- Documentos: D-67 (D-35 ampliada), `research.md` R10 y README. No se aplicó el seed a `flynext`. Sin commit.- Validación del propietario: "VALIDO APR-073".
+
+## APR-074 — Aplicar el seed ampliado a flynext · VERIFIED
+- Propietario: "VALIDO APR-073 · APRUEBO aplicar seed a flynext".
+- Antes: 6 vuelos y 22 reservas. `npm run prisma.seed` (backend/.env → `flynext`) sin errores. Después: 86 vuelos (12 por día del 3 al 5 de diciembre, porque los 6 de demostración se crearon el 2 de diciembre; 10 por día del 6 al 10), 22 reservas y 37 asientos ocupados en FN101 (reservas de demo previas). API de desarrollo con health ok.- Validación del propietario: "VALIDO APR-074".
+
+## APR-075 — Commit y push del seed ampliado (D-67) · EXECUTED
+- Propietario: "VALIDO APR-074 · haz commit y push". Commit en `main` sobre `fd9a3e2`; `docs/handoffs/claude-handoff.md` fuera.
