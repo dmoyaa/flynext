@@ -3,6 +3,7 @@ node_modules/
 dist/
 build/
 coverage/
+playwright-report/
 .angular/
 
 # Entorno y secretos
@@ -22,3 +23,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Cliente generado por Prisma
+/backend/src/generated/prisma/

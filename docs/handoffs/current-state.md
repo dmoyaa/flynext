@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-038)
-- **Fase SDD activa:** PHASE 4 — IMPLEMENT, pendiente de que el propietario apruebe la APR del lote 1 propuesta por Codex (T001–T024). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Actualizado:** 2026-12-02 (APR-040)
+- **Fase SDD activa:** PHASE 4 — IMPLEMENT, lote 2 (T025–T037, US1) cerrado (VERIFIED, APR-040). Lote 3 (T038–T047, US2) pendiente de aprobación. Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Codex (transferido en APR-038). Claude Code: solo auditoría, con APR emitida para él.
-- **Último APR:** APR-038 (ver `docs/governance/approval-log.md`) · Siguiente libre: **APR-039** (Codex)
+- **Último APR:** APR-040 (VERIFIED; tareas, checkpoint e informe de US1 validados)
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -36,14 +36,40 @@
 - TK-5 (APR-036): gate de Tasks (16 criterios: 13 VERIFIED, 3 PENDING_REVIEW), `docs/handoffs/tasks-report.md`, `docs/handoffs/codex-handoff.md`; `docs/ia.md` actualizado.
 - Tasks cerrada — gate 16/16 (VALIDO GATE TASKS, 2026-12-02; APR-037). Informe `docs/handoffs/tasks-report.md` VERIFIED.
 
-## Siguiente actividad (no autorizada todavía)
-- Codex: leer `AGENTS.md` y `docs/handoffs/codex-handoff.md`, recuperar contexto con autorización y proponer APR-039 (lote 1: T001–T024). **No iniciada.**
+## Estado del lote 1 (APR-039)
+- T001, T002 y T008: archivos escritos.
+- T003: scaffold manual del backend compilado. T004: scaffold manual del frontend instalado desde el lockfile y compilado en WSL según la evidencia de T006.
+- T005: dependencias instaladas desde el lockfile en WSL; compilación, prueba de argon2 y arranque del CLI Prisma comprobados. T006: dependencias del frontend instaladas desde el lockfile y compilación exitosa en WSL. T007: script de arranque presente, seed comprobado en T011 y tres scripts de pruebas comprobados en T019. El propietario aceptó la falta de configuración de lint y formato en el scaffold manual.
+- T009: esquema Prisma presente y cliente generado en T011. T010: migración aplicada por el propietario y validada tras comprobar el índice único parcial y el CHECK en `flynext_test`.
+- T011: seed idempotente validado por el propietario tras dos ejecuciones con registros idénticos en siete tablas de PostgreSQL de pruebas.
+- T012: módulo de configuración validado por el propietario. Pasaron la compilación, ocho casos de configuración inválida o incompleta y el arranque HTTP con CORS.
+- T013: servicio Prisma validado por el propietario. Se comprobó `READ COMMITTED`, publicación después del commit y ausencia de publicación en rollback en `flynext_test`.
+- T014: manejo de errores y validación global validados por el propietario tras la compilación y las pruebas HTTP.
+- T015: pruebas de autenticación escritas antes de T016. El propietario validó la evidencia: seis casos HTTP devolvieron 404 por rutas ausentes y la suite unitaria se detuvo al importar el guard pendiente.
+- T016: autenticación validada por el propietario. Compilación correcta y 12 pruebas de T015 en verde contra `flynext_test`.
+- T017: gateway y publicador de Socket.IO validados por el propietario tras la compilación y una prueba de salas con tres clientes.
+- T018: prefijo REST, salud y CORS validados por el propietario. Pasó la prueba integrada de arranque, login y Socket.IO contra `flynext_test`, donde ya se validó el seed en T011.
+- T019: infraestructura de pruebas validada por el propietario. Pasaron 6 pruebas unitarias, 6 de integración y 1 de tiempo real con las configuraciones permanentes de Jest.
+- T020: tokens y estilos globales de Angular validados por el propietario tras comprobar el CSS compilado.
+- T021: autenticación del frontend validada por el propietario tras la compilación y una prueba en Node del servicio, interceptor y guards.
+- T022: servicio de tiempo real del frontend validado por el propietario tras la compilación y una prueba en loopback con Socket.IO y snapshots controlados.
+- T023: shell, rutas y login validados por el propietario tras la compilación y una prueba en Node. Revisión visual en escritorio y móvil pendiente por falta de navegador.
+- T024: seis componentes compartidos validados por el propietario tras la compilación y una prueba en Node. Revisión visual y de teclado en navegador pendiente.
+- El propietario aprobó el [informe de lote](implement-lote-1-report.md) y el cierre de APR-039. La revisión visual y de teclado de T023 y T024 queda para T061.
+- Restricción del entorno: Codex obtuvo `EAI_AGAIN` con `registry.npmjs.org` y `binaries.prisma.sh`. WSL pudo instalar desde npm y ejecutar Prisma con su motor de esquema.
+
+## Estado del lote 2 (APR-040)
+- T025–T029: línea base de 15 fallos esperados y repetición con los 15 casos en verde contra `flynext_test`, ambas validadas por el propietario. La prueba de concurrencia obtuvo un bloqueo y nueve rechazos de diez peticiones.
+- T030–T031: detalle público del vuelo, mapa de asientos y precedencia de estado validados por el propietario. Pasaron la compilación, 6 pruebas unitarias y 2 de integración.
+- T032–T035: expiración, bloqueo, liberación y barrido validados por el propietario después de ejecutar las cinco suites de US1.
+- T036–T037: pantalla de vuelo y comportamiento sin conexión validados. Pasaron las compilaciones, la prueba de frontend en Node y las 36 pruebas de backend.
+- Checkpoint US1: demo y revisión visual y de teclado validadas en dos sesiones de Chromium. Se confirmó bloqueo, conflicto 409, expiración, liberación y reconexión sin recargar. El propietario validó la corrección del aviso «Reconectado», aprobó el [informe del lote 2](implement-lote-2-report.md) y autorizó el cierre.
 
 ## Pendientes
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.
 
 ## Acciones prohibidas en esta fase
-- Codex: ejecutar tareas fuera de su APR aprobada. Claude Code: escribir en el repositorio sin APR emitida para él; generar código productivo. Ambos: instalar dependencias de aplicación; escribir en Jira sin APR.
+- Codex: ejecutar tareas fuera del alcance de su APR aprobada o instalar dependencias de aplicación fuera del alcance de instalación aprobado. Para el lote 1, el alcance de instalación se limita a las dependencias de T005 y T006, con las versiones acordadas. Claude Code: escribir en el repositorio sin una APR emitida para él o generar código productivo. Ambos: escribir en Jira sin APR.
 
 ## Herramientas
 - Spec Kit 1.4.7 · Claude Code 2.1.334 · codex-cli 0.173.0 (login OK) · git 2.53.0 · Node 22.23.5 (nvm) · Docker 29.10.1 / Compose 5.8.1 · Atlassian MCP conectado (escrituras en APR-012 y APR-014).

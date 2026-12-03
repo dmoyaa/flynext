@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: flynext
+      POSTGRES_PASSWORD: flynext_dev
+      POSTGRES_DB: flynext
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+  postgres-test:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: flynext
+      POSTGRES_PASSWORD: flynext_test
+      POSTGRES_DB: flynext_test
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql
+
+volumes:
+  postgres-data:

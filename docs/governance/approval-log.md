@@ -39,4 +39,6 @@
 | APR-035 | 2026-12-02 | Claude Code | Tasks | TK-4: revisión de consistencia spec ↔ plan ↔ tasks | A1 verificación por script (sin /speckit-analyze), A3 diff, A4 aplicación + registros + commit/push | APRUEBO; APRUEBO A3 | VERIFIED |
 | APR-036 | 2026-12-02 | Claude Code | Tasks | TK-5: gate de Tasks, tasks-report, codex-handoff e ia.md | H1 verificación solo lectura, H2–H3 borradores, H4 escritura + registros + commit/push | APRUEBO; APRUEBO H3 | VERIFIED |
 | APR-037 | 2026-12-02 | Claude Code | Tasks | Registro del cierre de Tasks | R1–R3 registros, R4 integration status + commit/push | APRUEBO | VERIFIED |
-| APR-038 | 2026-12-02 | Claude Code | Tasks → Implement | Handoff: agente activo → Codex | X1–X2 registros y current-state, X3 integration status + commit/push | APRUEBO | EXECUTED |
+| APR-038 | 2026-12-02 | Claude Code | Tasks → Implement | Handoff: agente activo → Codex | X1–X2 registros y current-state, X3 integration status + commit/push | APRUEBO; VALIDO APR-038 | VERIFIED |
+| APR-039 | 2026-12-02 | Codex | Implement | Lote 1: Setup + Foundational | T001–T024, corrección de Acciones prohibidas, registros y comprobación local | APRUEBO APR-039; informe «aprobado»; desviación T007 y registro del cierre «sí acepto» | VERIFIED |
+| APR-040 | 2026-12-02 | Codex | Implement | Lote 2 cerrado (US1) | T025–T037, pruebas en flynext_test y Node, descarga temporal de Chromium y bibliotecas, demo en dos sesiones y corrección del aviso de reconexión | APRUEBO; tareas, checkpoint, corrección e informe validados; cierre autorizado | VERIFIED |

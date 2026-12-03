@@ -17,7 +17,13 @@ Prototipo de prueba técnica Full Stack Senior: búsqueda de vuelos, selección 
 PENDIENTE (Plan/Implement).
 
 ## Usuarios de prueba
-PENDIENTE (Implement): credenciales semilla de los roles cliente y administrador (D-18). No son secretos reales.
+Desde `backend/`, con `DATABASE_URL` apuntando a la base local de demostración ya migrada, ejecuta `npx prisma generate`, `npm run build` y `npm run prisma.seed`.
+
+| Usuario | Rol | Contraseña de demostración |
+|---|---|---|
+| `cliente1` | Cliente | `ClienteDemo1!` |
+| `cliente2` | Cliente | `ClienteDemo2!` |
+| `admin` | Administrador | `AdminDemo1!` |
 
 ## Arquitectura (resumen)
 PENDIENTE (Plan). Ver `docs/architecture.md`.

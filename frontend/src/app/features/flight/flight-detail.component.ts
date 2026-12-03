@@ -1,0 +1,327 @@
+import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Subscription, distinctUntilChanged, firstValueFrom, forkJoin, map, of, switchMap } from 'rxjs';
+import type { Observable } from 'rxjs';
+import { mapAuthError } from '../../core/auth/auth-error';
+import { safeReturnUrl } from '../../core/auth/auth.guards';
+import { AuthService } from '../../core/auth/auth.service';
+import { RealtimeService } from '../../core/realtime/realtime.service';
+import { ConfirmDialogComponent } from '../../shared/confirm-dialog.component';
+import { ErrorSummaryComponent } from '../../shared/error-summary.component';
+import { FlightStatusBadgeComponent } from '../../shared/flight-status-badge.component';
+import { SkeletonComponent } from '../../shared/skeleton.component';
+import { FlightApiService } from './flight-api.service';
+import { applySeatEvent, cop, flightDateTime } from './flight-data';
+import type { FlightDetail, Seat, SeatMap, Selection } from './flight-data';
+import { SeatLegendComponent } from './seat-legend.component';
+import { SeatMapComponent } from './seat-map.component';
+import { SelectionPanelComponent } from './selection-panel.component';
+
+@Component({
+  selector: 'app-flight-detail',
+  imports: [
+    RouterLink, FlightStatusBadgeComponent, ErrorSummaryComponent, SkeletonComponent,
+    SeatLegendComponent, SeatMapComponent, SelectionPanelComponent, ConfirmDialogComponent,
+  ],
+  template: `
+    <header class="flight-heading">
+      <div>
+        <h1 tabindex="-1">{{ flight()?.flightNumber ?? 'Detalle del vuelo' }}</h1>
+        @if (flight(); as detail) {
+          <p class="route">{{ detail.origin }} <span aria-hidden="true">→</span><span class="sr-only"> a </span> {{ detail.destination }}</p>
+          <p class="flight-meta">{{ formatDate(detail.departureAt) }} · {{ formatFare(detail.fare) }} por asiento</p>
+        }
+      </div>
+      @if (flight(); as detail) {
+        <app-flight-status-badge [status]="detail.status" [soldOut]="detail.soldOut" />
+      }
+    </header>
+
+    @if (flight()?.status === 'CANCELLED') {
+      <p class="banner cancelled" role="status">Vuelo cancelado: no se pueden seleccionar asientos.</p>
+    }
+    @if (seatMap() && !synchronized() && !loadError() && flight()?.status !== 'CANCELLED') {
+      <p class="banner" role="status">Los asientos pueden estar desactualizados. Las acciones se habilitarán al sincronizar.</p>
+    }
+    @if (loadError(); as message) {
+      <app-error-summary [message]="message" [retryable]="true" (retry)="retry()" />
+    }
+
+    <div class="layout">
+      <section class="seat-panel" aria-labelledby="map-title">
+        <h2 id="map-title">Asientos</h2>
+        <app-seat-legend />
+        @if (actionError(); as message) {
+          <app-error-summary [message]="message" />
+        }
+        @if (flight() && seatMap()) {
+          <app-seat-map [flightNumber]="flight()!.flightNumber" [letters]="letters()" [seats]="seatMap()!.seats"
+            [disabled]="!canInteract()" [pendingSeat]="pending()" (seatActivated)="choose($event)" />
+          <p class="occupancy">{{ seatMap()!.counts.available }} de {{ seatMap()!.counts.total }} asientos disponibles</p>
+        } @else if (!loadError()) {
+          <app-skeleton variant="seats" label="Cargando mapa de asientos" />
+        }
+        <a class="dashboard-link" [routerLink]="['/flights', flightId(), 'dashboard']">Ver ocupación del vuelo</a>
+      </section>
+
+      @if (flight() && seatMap() && auth.user()?.role !== 'ADMIN') {
+        <app-selection-panel class="selection" [flightId]="flightId()" [fare]="flight()!.fare"
+          [seats]="ownSeats()" [disabled]="!canInteract() || pending() !== null"
+          (remove)="choose($event)" (releaseAll)="releaseAll()" />
+      }
+    </div>
+
+    <app-confirm-dialog #loginDialog heading="Inicia sesión para seleccionar asientos"
+      message="Usa tu cuenta para bloquear un asiento en este vuelo." confirmLabel="Iniciar sesión" />
+    <dialog class="selection-notice" [open]="notice() !== null" aria-label="Selección liberada"
+      aria-describedby="selection-notice-text" (keydown.escape)="notice.set(null)">
+      <p id="selection-notice-text" role="status">{{ notice() }}</p>
+      <button type="button" (click)="notice.set(null)">Cerrar aviso</button>
+    </dialog>
+  `,
+  styles: `
+    :host { display: grid; gap: var(--space-4); }
+    .flight-heading {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+    h1 { margin: 0; font-family: var(--font-mono); }
+    .route { margin: var(--space-1) 0 0; font-size: var(--text-h3); font-weight: 650; }
+    .flight-meta, .occupancy { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .flight-meta { margin: var(--space-1) 0 0; }
+
+    .layout { display: grid; gap: var(--space-4); align-items: start; }
+    .seat-panel {
+      display: grid;
+      gap: var(--space-4);
+      min-inline-size: 0;
+      padding: var(--space-3);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+    }
+    .seat-panel h2, .occupancy, .banner { margin: 0; }
+    .dashboard-link { display: inline-flex; justify-self: start; align-items: center; min-block-size: 44px; }
+
+    .banner {
+      padding: var(--space-2) var(--space-3);
+      color: var(--color-warn);
+      background: var(--color-warn-bg);
+      border: var(--border-width) solid currentColor;
+      border-radius: var(--radius-control);
+    }
+    .cancelled { color: var(--color-error); background: var(--color-error-bg); }
+
+    .selection-notice[open] {
+      position: fixed;
+      z-index: 2;
+      inset: auto var(--space-4) var(--space-4) auto;
+      max-inline-size: min(24rem, calc(100% - 2 * var(--space-4)));
+      margin: 0;
+      padding: var(--space-4);
+      color: var(--color-ink);
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-card);
+    }
+    .selection-notice p { margin-block: 0 var(--space-2); }
+    .selection-notice button {
+      min-block-size: 44px;
+      padding-inline: var(--space-3);
+      background: var(--color-surface);
+      color: var(--color-primary);
+      border: var(--border-width) solid currentColor;
+      border-radius: var(--radius-control);
+    }
+
+    .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (min-width: 40rem) and (max-width: 63.99rem) {
+      .selection { position: sticky; inset-block-end: 0; }
+    }
+    @media (min-width: 64rem) {
+      .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem); }
+      .seat-panel { padding: var(--space-6); }
+      .selection { position: sticky; inset-block-start: 8rem; }
+    }
+  `,
+})
+export class FlightDetailComponent {
+  protected readonly auth = inject(AuthService);
+  private readonly api = inject(FlightApiService);
+  private readonly realtime = inject(RealtimeService);
+  private readonly router = inject(Router);
+  private readonly loginDialog = viewChild.required<ConfirmDialogComponent>('loginDialog');
+  private watchers = new Subscription();
+  private selectionId: string | null = null;
+  private readonly mapReady = signal(false);
+  private readonly flightReady = signal(false);
+
+  protected readonly flightId = signal('');
+  protected readonly flight = signal<FlightDetail | null>(null);
+  protected readonly seatMap = signal<SeatMap | null>(null);
+  protected readonly loadError = signal<string | null>(null);
+  protected readonly actionError = signal<string | null>(null);
+  protected readonly notice = signal<string | null>(null);
+  protected readonly pending = signal<string | null>(null);
+  protected readonly letters = computed(() => this.flight()?.aircraft.seatLetters.split('') ?? []);
+  protected readonly ownSeats = computed(() => this.seatMap()?.seats.filter(seat => seat.mine) ?? []);
+  protected readonly synchronized = computed(() => {
+    const state = this.realtime.connection();
+    return (state === 'connected' || state === 'reconnected') && this.mapReady() && this.flightReady();
+  });
+  protected readonly canInteract = computed(() =>
+    this.synchronized() && this.flight()?.status !== 'CANCELLED' && this.auth.user()?.role !== 'ADMIN' &&
+    (!this.auth.token() || this.auth.user() !== null),
+  );
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.watchers.unsubscribe());
+    inject(ActivatedRoute).paramMap.pipe(
+      map(params => params.get('id') ?? ''),
+      distinctUntilChanged(),
+      takeUntilDestroyed(),
+    ).subscribe(id => {
+      this.flightId.set(id);
+      this.flight.set(null);
+      this.seatMap.set(null);
+      this.pending.set(null);
+      this.selectionId = null;
+      this.actionError.set(null);
+      this.notice.set(null);
+      this.watchFlight(id);
+    });
+    this.realtime.selectionEnded.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (event.flightId !== this.flightId() || (this.selectionId && event.selectionId !== this.selectionId)) return;
+      this.selectionId = null;
+      this.notice.set(event.reason === 'EXPIRED'
+        ? 'Tu selección ha caducado y los asientos se han liberado.'
+        : 'El vuelo ha sido cancelado y tu selección se ha liberado.');
+    });
+  }
+
+  protected formatDate(value: string): string { return flightDateTime.format(new Date(value)); }
+  protected formatFare(fare: number): string { return cop.format(fare); }
+
+  protected retry(): void { this.watchFlight(this.flightId()); }
+
+  protected async choose(seat: Seat): Promise<void> {
+    if (!this.canInteract() || this.pending() || (seat.status !== 'AVAILABLE' && !seat.mine)) return;
+    if (!this.auth.user()) {
+      const currentUrl = safeReturnUrl(this.router.url);
+      if (await this.loginDialog().open()) {
+        await this.router.navigate(['/login'], { queryParams: { returnUrl: currentUrl } });
+      }
+      return;
+    }
+    const id = this.flightId();
+    await this.mutate(id, seat.id, seat.mine ? this.api.releaseSeat(id, seat.id) : this.api.lock(id, seat.id), seat);
+  }
+
+  protected async releaseAll(): Promise<void> {
+    if (!this.canInteract() || this.pending() || this.auth.user()?.role !== 'CLIENT' || !this.ownSeats().length) return;
+    const id = this.flightId();
+    await this.mutate(id, 'release-all', this.api.releaseAll(id));
+  }
+
+  private watchFlight(id: string): void {
+    this.watchers.unsubscribe();
+    this.watchers = new Subscription();
+    this.mapReady.set(false);
+    this.flightReady.set(false);
+    this.loadError.set(null);
+    const room = { kind: 'flight', flightId: id } as const;
+
+    this.watchers.add(this.realtime.watch({
+      room, event: 'flight.updated', loadSnapshot: () => this.api.detail(id),
+      versions: detail => [[id, detail.seatVersion]],
+    }).subscribe(update => {
+      switch (update.kind) {
+        case 'snapshot':
+          this.flight.set(update.snapshot);
+          this.flightReady.set(true);
+          break;
+        case 'event':
+          this.flight.update(detail => detail && update.event.seatVersion > detail.seatVersion ? {
+            ...detail, status: update.event.status, displayStatus: update.event.displayStatus,
+            soldOut: update.event.soldOut, availableSeats: update.event.availableSeats, seatVersion: update.event.seatVersion,
+          } : detail);
+          break;
+        case 'error':
+          this.loadError.set(mapAuthError(update.error).message);
+          this.flightReady.set(false);
+          break;
+        default:
+          this.flightReady.set(false);
+      }
+      if (this.synchronized()) this.loadError.set(null);
+    }));
+
+    this.watchers.add(this.realtime.watch({
+      room, event: 'seats.changed',
+      loadSnapshot: () => forkJoin({
+        seats: this.api.seats(id),
+        selection: this.auth.currentUser().pipe(switchMap(user => user?.role === 'CLIENT' ? this.api.selection(id) : of(null))),
+      }),
+      versions: ({ seats }) => [[id, seats.seatVersion]],
+    }).subscribe(update => {
+      switch (update.kind) {
+        case 'snapshot':
+          this.seatMap.set(update.snapshot.seats);
+          this.selectionId = update.snapshot.selection?.id ?? null;
+          this.mapReady.set(true);
+          break;
+        case 'event':
+          this.seatMap.update(snapshot => snapshot ? applySeatEvent(snapshot, update.event, this.auth.user()?.id) : null);
+          break;
+        case 'error':
+          this.loadError.set(mapAuthError(update.error).message);
+          this.mapReady.set(false);
+          break;
+        default:
+          this.mapReady.set(false);
+      }
+      if (this.synchronized()) this.loadError.set(null);
+    }));
+
+    if (this.realtime.connection() === 'disconnected' || this.realtime.connection() === 'connecting') {
+      this.watchers.add(forkJoin({ flight: this.api.detail(id), seats: this.api.seats(id) }).subscribe({
+        next: ({ flight, seats }) => {
+          if (!this.flight()) this.flight.set(flight);
+          if (!this.seatMap()) this.seatMap.set(seats);
+        },
+        error: error => {
+          if (!this.synchronized()) this.loadError.set(mapAuthError(error).message);
+        },
+      }));
+    }
+  }
+
+  private async mutate(id: string, key: string, request: Observable<Selection | null>, seat?: Seat): Promise<void> {
+    const token = this.auth.token();
+    this.pending.set(key);
+    this.actionError.set(null);
+    try {
+      const selection = await firstValueFrom(request);
+      if (this.flightId() === id && this.auth.token() === token) this.selectionId = selection?.id ?? null;
+    } catch (error) {
+      if (this.flightId() !== id) return;
+      const mapped = mapAuthError(error);
+      const max = mapped.details['max'];
+      const message = mapped.code === 'SEAT_UNAVAILABLE' && seat
+        ? `El asiento ${seat.seatCode} acaba de ser tomado por otro cliente. Elige otro.`
+        : mapped.code === 'SEAT_LIMIT_EXCEEDED' && typeof max === 'number'
+          ? `Máximo ${max} asientos por reserva.`
+          : mapped.message;
+      this.actionError.set(message);
+      if (['SEAT_UNAVAILABLE', 'SEAT_NOT_IN_SELECTION', 'SELECTION_NOT_FOUND', 'FLIGHT_CANCELLED'].includes(mapped.code)) {
+        this.retry();
+      }
+    } finally {
+      if (this.flightId() === id) this.pending.set(null);
+    }
+  }
+}

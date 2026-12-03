@@ -1,0 +1,45 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { catchError, of, throwError } from 'rxjs';
+import { API_ORIGIN } from '../../core/auth/api-origin';
+import { mapAuthError } from '../../core/auth/auth-error';
+import type { FlightDetail, SeatMap, Selection } from './flight-data';
+
+@Injectable({ providedIn: 'root' })
+export class FlightApiService {
+  private readonly http = inject(HttpClient);
+  private readonly origin = inject(API_ORIGIN);
+
+  detail(flightId: string) {
+    return this.http.get<FlightDetail>(this.url(flightId));
+  }
+
+  seats(flightId: string) {
+    return this.http.get<SeatMap>(this.url(flightId, '/seats'));
+  }
+
+  selection(flightId: string) {
+    return this.http.get<Selection>(this.url(flightId, '/selection')).pipe(
+      catchError(error => {
+        const mapped = mapAuthError(error);
+        return mapped.code === 'SELECTION_NOT_FOUND' ? of(null) : throwError(() => error);
+      }),
+    );
+  }
+
+  lock(flightId: string, seatId: string) {
+    return this.http.post<Selection>(this.url(flightId, '/selection/seats'), { seatIds: [seatId] });
+  }
+
+  releaseSeat(flightId: string, seatId: string) {
+    return this.http.delete<Selection | null>(this.url(flightId, `/selection/seats/${encodeURIComponent(seatId)}`));
+  }
+
+  releaseAll(flightId: string) {
+    return this.http.delete<null>(this.url(flightId, '/selection'));
+  }
+
+  private url(flightId: string, suffix = ''): string {
+    return new URL(`/api/flights/${encodeURIComponent(flightId)}${suffix}`, this.origin).href;
+  }
+}

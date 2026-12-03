@@ -1,0 +1,64 @@
+.seat-mark {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-seat);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+}
+
+.seat-mark[data-state='mine'] {
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.seat-mark[data-state='locked'] {
+  border-style: dashed;
+  background: repeating-linear-gradient(135deg, transparent 0 4px, rgb(74 85 96 / 16%) 4px 5px), var(--color-locked);
+}
+
+.seat-mark[data-state='occupied'] {
+  border-color: var(--color-occupied);
+  background: var(--color-occupied);
+  color: var(--color-on-primary);
+}
+
+.seat-icon { position: relative; inline-size: 0.625rem; block-size: 0.625rem; }
+[data-state='available'] .seat-icon { display: none; }
+[data-state='mine'] .seat-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0 22% 18% 32%;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+[data-state='locked'] .seat-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0 24% 36%;
+  border: 1px solid currentColor;
+  border-radius: 50% 50% 0 0;
+}
+[data-state='locked'] .seat-icon::after {
+  content: '';
+  position: absolute;
+  inset: 41% 9% 0;
+  background: currentColor;
+  border-radius: 1px;
+}
+[data-state='occupied'] .seat-icon::before, [data-state='occupied'] .seat-icon::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+[data-state='occupied'] .seat-icon::after { transform: rotate(-45deg); }

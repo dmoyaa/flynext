@@ -1,0 +1,144 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CLIENT
+  ADMIN
+}
+
+enum FlightStatus {
+  SCHEDULED
+  DELAYED
+  CANCELLED
+}
+
+enum SeatStatus {
+  AVAILABLE
+  LOCKED
+  OCCUPIED
+}
+
+enum SelectionStatus {
+  ACTIVE
+  RELEASED
+  EXPIRED
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String      @id @default(uuid()) @db.Uuid
+  username     String      @unique
+  passwordHash String      @map("password_hash")
+  displayName  String      @map("display_name")
+  role         UserRole
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  selections   Selection[]
+  bookings     Booking[]
+
+  @@map("user")
+}
+
+model AircraftModel {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique
+  name        String
+  rows        Int
+  seatLetters String   @map("seat_letters")
+  flights     Flight[]
+
+  @@map("aircraft_model")
+}
+
+model Flight {
+  id              String        @id @default(uuid()) @db.Uuid
+  flightNumber    String        @unique @map("flight_number")
+  origin          String        @db.Char(3)
+  destination     String        @db.Char(3)
+  departureAt     DateTime      @map("departure_at") @db.Timestamptz(6)
+  arrivalAt       DateTime      @map("arrival_at") @db.Timestamptz(6)
+  fare            Int
+  status          FlightStatus  @default(SCHEDULED)
+  aircraftModelId String        @map("aircraft_model_id") @db.Uuid
+  seatVersion     Int           @default(0) @map("seat_version")
+  updatedAt       DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  aircraftModel   AircraftModel @relation(fields: [aircraftModelId], references: [id])
+  seats           FlightSeat[]
+  selections      Selection[]
+  bookings        Booking[]
+
+  @@index([origin, destination, departureAt])
+  @@map("flight")
+}
+
+model FlightSeat {
+  id             String       @id @default(uuid()) @db.Uuid
+  flightId       String       @map("flight_id") @db.Uuid
+  seatCode       String       @map("seat_code")
+  row            Int
+  letter         String       @db.Char(1)
+  status         SeatStatus   @default(AVAILABLE)
+  selectionId    String?      @map("selection_id") @db.Uuid
+  lockedByUserId String?      @map("locked_by_user_id") @db.Uuid
+  lockExpiresAt  DateTime?    @map("lock_expires_at") @db.Timestamptz(6)
+  flight         Flight       @relation(fields: [flightId], references: [id])
+  selection      Selection?   @relation(fields: [selectionId], references: [id], onDelete: Restrict)
+  bookingSeat    BookingSeat?
+
+  @@unique([flightId, seatCode])
+  @@index([flightId, status])
+  @@index([status, lockExpiresAt])
+  @@map("flight_seat")
+}
+
+model Selection {
+  id        String          @id @default(uuid()) @db.Uuid
+  userId    String          @map("user_id") @db.Uuid
+  flightId  String          @map("flight_id") @db.Uuid
+  status    SelectionStatus @default(ACTIVE)
+  expiresAt DateTime        @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user      User            @relation(fields: [userId], references: [id])
+  flight    Flight          @relation(fields: [flightId], references: [id])
+  seats     FlightSeat[]
+  booking   Booking?
+
+  @@map("selection")
+}
+
+model Booking {
+  id          String        @id @default(uuid()) @db.Uuid
+  code        String        @unique @db.Char(8)
+  selectionId String        @unique @map("selection_id") @db.Uuid
+  userId      String        @map("user_id") @db.Uuid
+  flightId    String        @map("flight_id") @db.Uuid
+  seatCount   Int           @map("seat_count")
+  totalAmount Int           @map("total_amount")
+  cardLast4   String        @map("card_last4") @db.Char(4)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  selection   Selection     @relation(fields: [selectionId], references: [id])
+  user        User          @relation(fields: [userId], references: [id])
+  flight      Flight        @relation(fields: [flightId], references: [id])
+  seats       BookingSeat[]
+
+  @@map("booking")
+}
+
+model BookingSeat {
+  id            String     @id @default(uuid()) @db.Uuid
+  bookingId     String     @map("booking_id") @db.Uuid
+  seatId        String     @unique @map("seat_id") @db.Uuid
+  passengerName String     @map("passenger_name")
+  booking       Booking    @relation(fields: [bookingId], references: [id])
+  seat          FlightSeat @relation(fields: [seatId], references: [id])
+
+  @@map("booking_seat")
+}
