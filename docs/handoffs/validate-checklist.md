@@ -104,15 +104,18 @@ Entorno `flynext` (desarrollo), Chromium sin interfaz, contextos `cliente1`, `cl
 |---|---|---|---|
 | D1 | Visitante: diálogo «Inicia sesión para seleccionar asientos»; dashboard → `/login?returnUrl=…` | AC-008, AC-029 | `D1-*` |
 | D2 | «No hay vuelos de BOG a MDE el dom, 20 de dic.» | AC-021 | `D2-*` |
-| D3 | cliente1 bloquea 2A; cliente2 lo ve bloqueado sin recargar; leyenda con ✓, candado y ✕ | §7 ítems 2–3, SC-004, AC-002, AC-009 | `D3-*` |
+| D3 | cliente1 bloquea 1D; cliente2 lo ve bloqueado sin recargar; leyenda con ✓, candado y ✕; contador «Tiempo para confirmar: 5:00» (D-66) | §7 ítems 2–3, SC-004, AC-002, AC-009 | `D3-*` |
 | D4 | El asiento ajeno aparece deshabilitado para cliente2 | AC-006 | `D4-*` |
 | D5 | 5.º asiento → «Máximo 4 asientos por reserva.» | AC-007 | `D5-*` |
-| D6 | Dashboard 114/0/6 → 113/1/6 → 110/4/6 → 111/3/6 → 111/0/9 (suma 120; coincide con el mapa) | SC-005, AC-027, AC-028 | `D6-*` |
-| D7 | Mensajes por campo; tarjeta de rechazo → 402 con bloqueos intactos; aprobación → 201 y boleto; cliente2 ve el asiento ocupado | AC-011, 012, 015, 016 | `D7-*` |
+| D6 | Dashboard 116/0/4 → 115/1/4 → 112/4/4 → 113/3/4 → 113/0/7 (suma 120; coincide con el mapa) | SC-005, AC-027, AC-028 | `D6-*` |
+| D7 | Mensajes por campo; vencimiento tecleado `1228` → `12/28` (D-68); tarjeta de rechazo → 402 con bloqueos intactos; aprobación → 201 y boleto; cliente2 ve el asiento ocupado | AC-011, 012, 015, 016 | `D7-*` |
 | D8 | Offline → «Sin conexión» a los 45 s (heartbeat de Socket.IO) y acciones deshabilitadas; online → «Reconectado» en 1 s con la selección conservada | AC-031, AC-032 | `D8-*` |
 | D9 | Admin cambia FN201 a Programado y de vuelta a Retrasado; la búsqueda abierta lo refleja sin recargar | SC-006, AC-022 | `D9-*` |
+| D10 | Resumen por estado en Administración: todos los vuelos (83 / 2 / 1 / 0 agotados; total 86) y según la búsqueda BOG → MDE del 4 de diciembre | D-69 | `D10-*` |
 
 Efectos en `flynext`: reserva de demo `ZRGCJB0E` (FN302, 3 asientos); FN201 queda en DELAYED; 0 selecciones activas.
+
+Capturas rehechas con el diseño nuevo (APR-079, vuelo FN0338 BOG → MDE del 4 de diciembre, 06:00): efectos en `flynext`: reserva de demo `BGRTZ5VF` (FN0338, 3 asientos); FN201 queda en DELAYED; 0 selecciones activas. FN0338 ya estaba Retrasado y con 4 asientos ocupados antes de la ejecución. En `D7-rechazo` la cabecera fija aparece a media altura: es un efecto de la captura de página completa tras desplazarse al aviso.
 
 ## Hallazgos abiertos (VAL-5, APR-066)
 - D2 corregido (D-65): `runInTransaction` registra y no propaga un fallo de `publish()` tras el commit. Regresión `test/unit/run-in-transaction.spec.ts` (falló antes de la corrección con «socket caído» y pasa después).
