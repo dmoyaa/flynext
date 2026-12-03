@@ -60,3 +60,10 @@
 | D-56 | Barrido de expiración con `setInterval` + barrido en `onApplicationBootstrap`; sin `@nestjs/schedule` | APROBADA | 2026-12-02 | Propietario |
 | D-57 | Token JWT del frontend en `sessionStorage` (una sesión por pestaña; demo de 2 clientes en el mismo navegador) | APROBADA | 2026-12-02 | Propietario |
 | D-58 | CI de FLYN-10 (T064): opcional, solo si sobra tiempo | APROBADA | 2026-12-02 | Propietario |
+| D-59 | Claude Code es el responsable de Validate (PHASE 5) por decisión del propietario, en excepción a AGENTS.md §7 (que asigna Validate a Codex). Codex no escribe en el repositorio mientras Claude Code sea el agente activo (APR-056, APR-058) | APROBADA | 2026-12-02 | Propietario |
+| D-60 | Dependencias añadidas en Implement: `@nestjs/cli` 12.0.15 (la 12.6.3 no existe), `@prisma/adapter-pg` 7.10.1, *overrides* `ws` 8.23.1 y `effect` 3.22.6, `class-validator` 0.14.2 y `class-transformer` 0.5.1, `ts-jest` 29.4.15, `supertest` 7.3.2 y `@types/supertest` 7.2.1; Jest en modo ESM (APR-039) | APROBADA | 2026-12-02 | Propietario |
+| D-61 | `selection.ended` incluye `seatVersion` y se emite a la sala `user:{id}` (APR-039, T017) | APROBADA | 2026-12-02 | Propietario |
+| D-62 | Vista previa de la cancelación para el administrador: `GET /api/flights/:id/status` (E15) (APR-043, T054) | APROBADA | 2026-12-02 | Propietario |
+| D-63 | Sin lint ni formato en el scaffold manual: desviación aceptada de T007; se mantiene en Validate (APR-039, APR-066) | APROBADA | 2026-12-03 | Propietario |
+| D-64 | El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) (APR-052, FLYN-15) | APROBADA | 2026-12-02 | Propietario |
+| D-65 | Un fallo al publicar eventos después del commit se registra y no se propaga al cliente; los clientes se resincronizan por `seatVersion` (hallazgo D2, APR-066) | APROBADA | 2026-12-03 | Propietario |

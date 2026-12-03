@@ -26,7 +26,7 @@
 | `seats.changed` | `flight:{id}` | `{ flightId, seatVersion, reason: "LOCKED" \| "RELEASED" \| "EXPIRED" \| "FLIGHT_CANCELLED" \| "CONFIRMED", seats: [{ id, seatCode, status, lockedByUserId \| null }] }` | Bloquear, liberar, expirar, cancelar vuelo, confirmar | FR-026, AC-002, AC-004, AC-012 |
 | `occupancy.changed` | `dashboard:{id}` | `{ flightId, seatVersion, counts: { available, locked, occupied, total }, displayStatus }` | Los mismos que `seats.changed` y los cambios de estado | FR-024, FR-025, AC-027 |
 | `flight.updated` | `flights`, `flight:{id}`, `dashboard:{id}` | `{ flightId, seatVersion, status, soldOut, displayStatus, availableSeats }` | Cambio de estado por el admin; paso de y hacia Agotado; cambio de disponibilidad | FR-006, FR-007, AC-022, AC-023 |
-| `selection.ended` | `user:{userId}` | `{ selectionId, flightId, reason: "EXPIRED" \| "FLIGHT_CANCELLED" }` | Expiración o cancelación de la selección del usuario | FR-012, D-27 |
+| `selection.ended` | `user:{userId}` | `{ selectionId, flightId, seatVersion, reason: "EXPIRED" \| "FLIGHT_CANCELLED" }` | Expiración o cancelación de la selección del usuario | FR-012, D-27 |
 
 **Asientos propios (FR-015):** el cliente compara `lockedByUserId` con su propio `user.id`. Es un identificador opaco: no contiene datos personales.
 

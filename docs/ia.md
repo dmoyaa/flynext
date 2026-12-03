@@ -7,8 +7,8 @@
 
 | Herramienta | Versión | Uso |
 |---|---|---|
-| Claude Code (modelo Claude Opus 5.5) | 2.1.334 | Constitution, Specify, Clarify, Plan, Tasks y auditoría independiente |
-| OpenAI Codex CLI | 0.173.0 | Implement. Validate queda pendiente |
+| Claude Code (modelo Claude Opus 5.5) | 2.1.334 | Constitution, Specify, Clarify, Plan, Tasks, auditoría independiente, diagnóstico y corrección del bug de checkout (FLYN-15) y Validate (D-59) |
+| OpenAI Codex CLI | 0.173.0 | Implement (lotes 1 a 5) |
 | GitHub Spec Kit (`specify-cli`) | 1.4.7, fijada | Estructura SDD, plantillas y skills para Claude y Codex |
 | Atlassian MCP (conector de claude.ai) | — | Inspección y creación del backlog Jira (FLYN) |
 
@@ -34,6 +34,8 @@
 | Tasks | Descomposición del diseño aprobado en tareas por historia, con las pruebas primero y trazabilidad FR/AC → Jira | `tasks.md` T001–T065; D-53 a D-58 (APR-033) |
 | Tasks | Verificación de cobertura por script (FR, AC, SC, endpoints, eventos, invariantes) | 2 huecos detectados y corregidos (APR-035) |
 | Implement | Retomar APR-039, verificar en PostgreSQL el índice único parcial y el `CHECK` de T010 y continuar con el seed idempotente de T011 | Ambas restricciones se comprobaron. Dos ejecuciones del seed dejaron registros idénticos en siete tablas de `flynext_test` ([APR-039](governance/audit-log.md#apr-039--lote-1-de-implement--verified)) |
+| Validate (bugfix) | Reproducir desde la interfaz el fallo de checkout reportado antes de atribuir una causa; matriz de variantes; corrección mínima con regresión | Causa en el campo de vencimiento (`maxlength` y formato), `normalizeExpiry`, regresión Playwright y FLYN-15 (APR-049 a APR-056) |
+| Validate | Plan de validación, matriz AC/SC → evidencia y demo con capturas en dos navegadores | 23 suites y 80 pruebas en verde; 30 de 32 AC con evidencia completa (APR-057 a APR-064) |
 
 ## 4. Errores, propuestas subóptimas y correcciones (reales)
 
@@ -57,17 +59,24 @@
 18. **Desvío menor de texto** (APR-033): al escribir `plan.md`, la IA añadió a la línea de dependencias menciones (D-56, class-validator) que no estaban en el texto mostrado. Las declaró en el informe de auditoría.
 19. **Resolución DNS durante el scaffold.** El CLI de NestJS falló con `EAI_AGAIN` al resolver `registry.npmjs.org`. Tras un reintento autorizado con el mismo error, Codex preparó manualmente los scaffolds de NestJS y Angular con aprobación del propietario. [APR-039](governance/audit-log.md#apr-039--lote-1-de-implement--verified)
 20. **Aviso de reconexión durante el login.** La demo de US1 en Chromium detectó que iniciar sesión mostraba «Reconectado». Codex corrigió el manejo del cambio de token y repitió la demo para comprobar que el aviso aparecía tras una desconexión real. [APR-040](governance/audit-log.md)
+21. **Pruebas en verde con un fallo real** (APR-049 a APR-053): la E2E solo escribía el vencimiento como `MM/AA`, mientras el campo truncaba `MM/AAAA` y rechazaba `MMAA`, así que el propietario no podía pagar. Se reprodujo con una matriz de variantes, se corrigió normalizando el valor y se añadió una regresión (FLYN-15).
+22. **Falso positivo del script de la IA** (APR-050): la matriz de variantes contaba los campos de pasajero antes de que se renderizaran y todas las variantes parecían fallar. La IA lo detectó al ver fallar un caso que antes pasaba y corrigió el script antes de concluir.
+23. **E2E contra el entorno equivocado** (APR-053): el *watch* de NestJS de desarrollo relanzó la API al recompilar y Playwright no pudo levantar la suya (`EADDRINUSE`), por lo que la prueba corrió contra la BD de desarrollo. Se detectó en el log y se repitió con los procesos detenidos por el propietario.
+24. **Sitio de Jira equivocado** (APR-054): Codex buscó el proyecto FLYN en otro sitio de Atlassian y no pudo crear el bug. Al retomar, se comprobó el sitio registrado en `docs/jira-mapping.md` antes de escribir.
+25. **Selectores frágiles en la demo** (APR-062): dos escenarios fallaron por el script (un selector ambiguo y una página que exige buscar antes de mostrar la tabla). No se reintentaron dentro de la misma aprobación; se repitieron en APR-063.
 
 ## 5. Impacto (cualitativo, con evidencia)
 
 - Trazabilidad completa PDF → historia → FR/AC → Jira (tabla de Trazabilidad de la especificación y `docs/jira-mapping.md`).
 - Ambigüedades resueltas antes de diseñar: 14 identificadas y decididas por el humano (decision-log).
-- No se miden ahorros de tiempo: no hay una línea base comparable registrada.
+- La IA no mide ahorros de tiempo: no hay una línea base comparable registrada. La única estimación es la del propietario (abajo).
 - Plan: 0 referencias rotas entre spec, decisiones y artefactos de diseño (verificación del gate, APR-030).
 - Accesibilidad: contrastes de la paleta calculados con la fórmula WCAG, no estimados (`ux-ui.md` §2.1).
 - Tasks: cobertura verificada FR 30/30, AC 32/32, SC 7/7, endpoints 14/14, eventos 4/4 e invariantes 9/9 (APR-035).
 - La prueba de concurrencia obtuvo un bloqueo y nueve rechazos en diez peticiones simultáneas. [APR-040](governance/audit-log.md)
 - La prueba Playwright versionada comprobó en dos sesiones que el bloqueo y la ocupación del asiento se propagaban hasta la emisión del boleto. El arranque se reprodujo desde un clon temporal siguiendo el README. En esa instalación, `npm ci` reportó 18 vulnerabilidades moderadas en las dependencias del frontend. [APR-045](governance/audit-log.md#apr-045--lote-5-de-implement-polish--pending_review)
+- Validate: 23 suites y 80 pruebas en verde (unitarias, integración, tiempo real y Playwright) y 30 de 32 criterios de aceptación con evidencia completa, incluida una demo con capturas en dos navegadores (`docs/handoffs/validate-checklist.md`).
+- **Estimación del propietario** (2026-12-03): el uso de IA le ahorró **entre 2 y 3 semanas** de trabajo, con un valor especialmente importante en el **diseño UX** y en el **testeo de la aplicación**. Es una estimación personal, sin una línea base medida.
 
 ## 6. Pendiente por fase
-- Validate: se añadirán solicitudes, errores y correcciones documentados cuando se ejecute la fase.
+- Validate en curso (D-59): quedan VAL-5 (hallazgos D2–D4 y pruebas de AC-024 y AC-025), VAL-6 (informe, gate y Jira) y VAL-7 (sustentación).

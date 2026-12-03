@@ -168,7 +168,7 @@ sequenceDiagram
   - las consultas crudas usan siempre parámetros de `$queryRaw` con *tagged template*, nunca concatenación.
 - **Datos de pago:**
   - el número completo no se persiste ni se registra;
-  - el *logger* redacta `payment.*`;
+  - los datos de pago no se registran: el servicio solo escribe en el log el identificador de la selección y el código de error ante conflictos (`bookings.service.ts`), y la revisión de T062 confirmó que el número completo no aparece en los logs capturados;
   - solo se guarda `cardLast4` (D-47).
 - **Secretos:** `.env` fuera del control de versiones; `.env.example` lleva placeholders (NFR-008).
 - **Red:** CORS limitado a `CORS_ORIGIN`, tanto en REST como en Socket.IO.
@@ -197,6 +197,8 @@ Variables y valores por defecto en `plan.md` §Configuración. Pasos de arranque
 | Seed no idempotente o fechas pasadas | Seed con upsert y fechas relativas al momento del seed (R10) |
 | Versiones incompatibles (TS 7 con Angular 22) | TS fijado en 6.0.x y versiones exactas en los lockfiles (D-44) |
 | Barrido simultáneo con varias instancias | Fuera de alcance: una sola instancia. Aun así es seguro, por los bloqueos y las condiciones |
+| Fallo de `publish()` después del COMMIT (hallazgo D2) | Corregido (D-65): el error se registra y no se propaga; la respuesta refleja la operación guardada y los clientes se resincronizan por `seatVersion` |
+| Detección de desconexión | Socket.IO tarda unos 45 s en detectar una red cortada (heartbeat); al volver, la reconexión y la resincronización tardaron 1 s (VAL-3, D8) |
 
 ## 9. Decisiones técnicas (ADR resumidos)
 | ADR | Decisión | Fuente |
@@ -214,3 +216,15 @@ Variables y valores por defecto en `plan.md` §Configuración. Pasos de arranque
 | ADR-11 | Dirección UX/UI con WCAG 2.2 AA | D-13, D-51 |
 
 Registro completo: `docs/decisions/decision-log.md`.
+
+## 10. Implementación: diferencias con el diseño
+Registradas durante Implement y Validate (`docs/governance/audit-log.md`):
+- `@nestjs/cli` 12.0.15: la 12.6.3 prevista no existe en npm.
+- `@prisma/adapter-pg` 7.10.1 para conectar Prisma 7 con PostgreSQL.
+- *Overrides* de npm: `ws` 8.23.1 (bajo `engine.io-client`) y `effect` 3.22.6 (bajo `@prisma/config`).
+- Jest 30 en modo ESM (`--experimental-vm-modules`) con `ts-jest` 29.4.15.
+- Sin configuración de lint ni formato: el scaffold se redactó a mano por falta de red (desviación aceptada de T007).
+- `GET /api/flights/:id/status` (E15, D-62) y `seatVersion` en `selection.ended` (D-61) se añadieron durante Implement y ya constan en los contratos (APR-066).
+- Los fallos de emisión tras el commit se registran sin propagarse (D-65).
+- Sin lint ni formato: se mantiene en Validate (D-63).
+- El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) antes de validar y enviar (FLYN-15).

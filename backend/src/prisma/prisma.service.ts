@@ -1,10 +1,12 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { ConfigService } from '../config/config.service';
 import { Prisma, PrismaClient } from '../generated/prisma/client';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(PrismaService.name);
+
   constructor(config: ConfigService) {
     super({ adapter: new PrismaPg({ connectionString: config.databaseUrl }) });
   }
@@ -23,7 +25,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   ): Promise<{ result: Result; events: Event[] }> {
     const committed = await this.$transaction(fn, { isolationLevel: 'ReadCommitted' });
     if (committed.events.length > 0) {
-      await publish(committed.events);
+      try {
+        await publish(committed.events);
+      } catch (error) {
+        this.logger.error('No se pudieron publicar los eventos tras el commit; los clientes se resincronizan por seatVersion.',
+          error instanceof Error ? error.stack : String(error));
+      }
     }
     return committed;
   }

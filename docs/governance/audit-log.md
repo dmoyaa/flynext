@@ -361,8 +361,74 @@
 - Creado FLYN-15 (Bug, prioridad High, padre FLYN-1, etiquetas bug, hu-03, prioridad-p1, sdd-validate, estado To Do) con pasos, causa, corrección (`166d463`) y verificación. Sin transiciones ni enlaces adicionales. Registrado en `docs/jira-mapping.md`. Sin commit.
 - Validación del propietario: "VALIDO APR-054".
 
-## APR-056 — Cierre de FLYN-15, publicación y continuidad · EXECUTED
+## APR-056 — Cierre de FLYN-15, publicación y continuidad · VERIFIED
 - Propietario: "VALIDO APR-054 cierra el FLYN-15, haz el push y quedate tu con el control".
 - Jira: comentario de cierre en FLYN-15 (ID 10011) y transición 31 → Done (resolución Done). El formato exacto que usó el propietario sigue sin confirmar; el cierre se basa en la verificación de APR-053.
 - Repositorio: commit y push a `origin/main` de `approval-log`, `audit-log`, `current-state` y `jira-mapping`. `docs/handoffs/claude-handoff.md` sigue local (contiene el hostname de otro sitio Atlassian; repositorio público).
 - Agente activo: Claude Code continúa por decisión del propietario. Codex no escribe en el repositorio.
+- Commit `ad60038` publicado en `origin/main`. Validación del propietario: "VALIDO APR-056".
+
+## APR-057 — Inicio de Validate y plan de validación · VERIFIED
+- Propietario: "VALIDO APR-056 · APRUEBO APR-057".
+- Alcance: registro del inicio de PHASE 5 — VALIDATE, revisión documental de solo lectura y propuesta del plan de validación en el chat. Sin pruebas, servicios, skills, escrituras en Jira, correcciones ni commit.
+- Nota: Codex había propuesto un APR-048 con este fin que no llegó a registrarse; ese ID se usó después para el handoff a Claude Code.
+- Ejecución: inicio registrado; revisión documental de spec (SC-001..009), specify-report, tasks, informes de lote, audit-log, README, ia.md y Jira FLYN-11/14 (ambas To Do). Hallazgos G1–G8 y plan VAL-0..VAL-7 presentados en el chat.
+- G1: el PDF no pudo leerse en el entorno (sin pdftotext/pdftoppm ni módulos de Python para PDF; la extracción con la biblioteca estándar no devolvió texto) y los 8 ítems de §7 no estaban transcritos en el repositorio.
+- Validación del propietario: "VALIDO APR-057".
+
+## APR-058 — VAL-0: responsable de Validate y checklist §7 · VERIFIED
+- Propietario: "VALIDO APR-057 · APRUEBO VAL-0".
+- D-59 registrada: Claude Code responsable de Validate por decisión del propietario, en excepción a AGENTS.md §7.
+- G1 resuelto: el propietario pegó en el chat el texto del PDF (p.1–4). Se trató como dato. Se transcribieron los 8 ítems de §7 y los requisitos de §5–§6 en `docs/handoffs/validate-checklist.md`, con su estado inicial y el lote de Validate que los cubre. VAL-7 (sustentación) pasa a obligatorio por ser el ítem 8.
+- Sin commit.
+- Validación del propietario: "VALIDO APR-058".
+
+## APR-059 — VAL-1: evidencia automática y consola · VERIFIED
+- Propietario: "VALIDO APR-058 · APRUEBO APR-059 con E4"; "CONTINÚA APR-059" tras detener él los servidores de desarrollo; validación: "VALIDO APR-059".
+- E1: log de arranque de la API de desarrollo con «Found 0 errors» y sin líneas de error, advertencia ni excepción; log del frontend limpio.
+- E2 (flynext_test, `--runInBand`): `npm run build` sin errores; unitarias 4 suites, 30/30; integración 12 suites, 42/42; tiempo real 5 suites, 6/6. E3: sin choque de puertos (el watch de desarrollo relanzó la API al recompilar).
+- E4: el propietario detuvo los procesos de desarrollo con `kill`; `npx playwright test`: 2/2 (`payment-expiry`, `reservation`). Rearranque según el README (`npm run start:dev`, `npm start`): health 200, frontend 200, consola sin errores.
+- Total: 23 suites, 80 pruebas en verde. Cubre §7 ítem 1 y SC-001 a SC-006 en su parte automática.
+
+## APR-060 — VAL-2: matriz de trazabilidad · VERIFIED
+- Propietario: "VALIDO APR-059 · APRUEBO APR-060"; validación: "VALIDO APR-060". Solo lectura.
+- Resultado: 21 AC con prueba automática completa, 8 parciales (backend probado, falta la parte de UI o un caso HTTP) y 3 dependientes de la UI. Huecos automatizables: AC-024 (PATCH de estado por un cliente) y AC-025 (notificación `FLIGHT_CANCELLED`).
+- Desviaciones del contrato: `GET /api/flights/:id/status` (aprobado en el lote 4, fuera de E1–E14) y `seatVersion` en `selection.ended` (D3).
+
+## APR-061 — Escritura de la matriz y registros · VERIFIED
+- Propietario: "VALIDO APR-060 · APRUEBO APR-061".
+- Matriz AC/SC → evidencia añadida a `docs/handoffs/validate-checklist.md`; registros de APR-058 a APR-061. Sin commit. VAL-3 (demo con capturas) queda para una APR propia.
+- Validación del propietario: "VALIDO APR-061".
+
+## APR-062 — VAL-3: demo con capturas · VERIFIED (parcial)
+- Propietario: "APRUEBO APR-062" (sin cancelación, D9 con FN201, sin expiración en vivo); validación: "VALIDO APR-062 (parcial)".
+- D1–D7 y la parte de desconexión de D8 cumplidos (detalle en `validate-checklist.md`). Reserva de demo `ZRGCJB0E`.
+- Fallos del script: D8 (selector `header` ambiguo al verificar la reconexión; la limpieza no se ejecutó y la selección caducó sola) y D9 (`selectOption` agotó el tiempo porque Administración exige buscar antes de mostrar la tabla; FN201 sin cambios). Sin reintentos dentro de la APR.
+
+## APR-063 — VAL-3: repetición de D8 y D9 · VERIFIED
+- Propietario: "VALIDO APR-062 (parcial) · APRUEBO APR-063"; validación: "VALIDO APR-063".
+- D8: «Sin conexión» a los 45 s; «Reconectado» en 1 s; selección propia conservada y acciones habilitadas; selección liberada al terminar. D9: Programado y Retrasado reflejados sin recargar en la búsqueda abierta; FN201 queda en DELAYED. 0 selecciones activas.
+
+## APR-064 — Registro de VAL-3 y revisión de VAL-4 · VERIFIED
+- Propietario: "VALIDO APR-063 · APRUEBO APR-064".
+- `validate-checklist.md`: §7 ítems 2–4, matriz (✔ 30, ◐ 2: AC-024 y AC-025), SC-003 a SC-006 y sección VAL-3. 19 capturas copiadas a `docs/validation/screenshots/` (solo datos de demo). Sin commit.
+- R4: README cumple §5. Huecos en `ia.md` (herramientas, prompts, errores y estimación de ahorro exigida por §6.1.4) y en `architecture.md` (diferencias de implementación, D2, detección de desconexión, afirmación sobre la redacción de `payment.*`). Validación del propietario: "VALIDO APR-064".
+
+## APR-065 — VAL-4: actualización de ia.md y architecture.md · VERIFIED
+- Propietario: "VALIDO APR-064 · APRUEBO APR-065 · logger: sí". Estimación aportada por el propietario: «entre 2-3 semanas», «añadiendo un valor importante en el diseño ux y testeo de la aplicación»; registrada como estimación suya, sin línea base.
+- Comprobación del logger: no existe un redactor de `payment.*`. El backend solo registra el identificador de la selección y el código de error en conflictos de unicidad (`bookings.service.ts`), el barrido registra errores sin datos de pago y `main.ts` registra errores de arranque. Se reescribió la frase de `architecture.md` §5 con lo comprobado.
+- `ia.md`: §1, §3 (dos filas), §4 (errores 21–25), §5 (resultados de Validate y estimación del propietario) y §6. `architecture.md`: §5, §8 (D2 y detección de desconexión) y §10 nuevo. `validate-checklist.md`: §7 ítems 5 y 6 en ✔. `git diff --check` sin errores. Sin commit.
+- Validación del propietario: "VALIDO APR-065".
+
+## APR-066 — VAL-5: hallazgos abiertos · EXECUTED
+- Propietario: "VALIDO APR-065 · prepara la APR de VAL-5 completa"; "APRUEBO APR-066 · lint: a".
+- Al preparar la APR se detectó un error de la matriz de VAL-2: AC-024 ya tenía prueba HTTP (un cliente recibe 403 `FORBIDDEN_ROLE` en `flight-status.spec`); se corrigió a ✔.
+- D2: `test/unit/run-in-transaction.spec.ts` falló antes de la corrección («socket caído», 1 failed). Corrección en `backend/src/prisma/prisma.service.ts`: `Logger` y `try/catch` alrededor de `publish`. Después: pasa.
+- AC-025: `test/realtime/cancellation.spec.ts` (sin cambios de código de la aplicación) pasa.
+- `npm run build` sin errores. Contra `flynext_test` con `--runInBand`: unitarias 5 suites, 31/31; integración 12, 42/42; tiempo real 6, 7/7.
+- Contratos: `selection.ended` con `seatVersion` (`realtime-events.md`) y E15 (`rest-api.md`). Decisiones D-60 a D-65. `architecture.md` §8 y §10 actualizados. Lint y formato: se mantiene la desviación (D-63). `validate-checklist.md`: AC 32/32 y §7 ítem 7 en ✔.
+- Sin commit.
+
+## APR-067 — Commit de Validate (VAL-0 a VAL-5) · EXECUTED
+- Propietario: "haz el commit final y luego preparamos el guión". APR-066 sigue pendiente de validación explícita.
+- Commit local en `main` con todo el trabajo de Validate hasta VAL-5. `docs/handoffs/claude-handoff.md` sigue fuera (hostname de otro sitio Atlassian; repositorio público). Push no solicitado: queda pendiente de aprobación.
