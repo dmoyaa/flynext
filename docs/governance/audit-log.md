@@ -350,6 +350,19 @@
 - K4: `npx playwright test` contra flynext_test: 2/2 en verde (`payment-expiry.spec.ts`, `reservation.spec.ts`).
 - K5: `backend/.env` creado desde `.env.example` (ignorado por git, valores de ejemplo); `npm run start:dev` y `npm start` en segundo plano; health `{"status":"ok"}`, FN102 200 desde la BD flynext, frontend 200.
 
-## APR-055 — Publicación de la corrección del checkout · EXECUTED
+## APR-055 — Publicación de la corrección del checkout · VERIFIED
 - Propietario: "APRUEBO APR-055". APR-054 (Jira) no se aprobó ni ejecutó.
 - Commit con los cinco archivos de la corrección y la regresión, los registros (incluida la constancia local de APR-047 de Codex) y `current-state`; push a `origin/main`. `docs/handoffs/claude-handoff.md` queda local sin commit porque contiene el hostname del sitio Atlassian y el repositorio es público.
+- Commit `166d463` publicado en `origin/main` (`1cd00cf..166d463`). Validación del propietario: "VALIDO APR-055".
+
+## APR-054 — Bug del checkout en Jira · VERIFIED
+- Propietario: "APRUEBO APR-054" (excepción a D-54: incidencia nueva de tipo Bug).
+- Lectura: un único sitio accesible, el de `docs/jira-mapping.md` (cloudId `bc478790-…`), con el proyecto FLYN y el tipo Bug. La búsqueda de duplicados (vencimiento, tarjeta, tipo Bug) solo devolvió FLYN-5. El error de Codex («FLYN no existe») se produjo en otro sitio.
+- Creado FLYN-15 (Bug, prioridad High, padre FLYN-1, etiquetas bug, hu-03, prioridad-p1, sdd-validate, estado To Do) con pasos, causa, corrección (`166d463`) y verificación. Sin transiciones ni enlaces adicionales. Registrado en `docs/jira-mapping.md`. Sin commit.
+- Validación del propietario: "VALIDO APR-054".
+
+## APR-056 — Cierre de FLYN-15, publicación y continuidad · EXECUTED
+- Propietario: "VALIDO APR-054 cierra el FLYN-15, haz el push y quedate tu con el control".
+- Jira: comentario de cierre en FLYN-15 (ID 10011) y transición 31 → Done (resolución Done). El formato exacto que usó el propietario sigue sin confirmar; el cierre se basa en la verificación de APR-053.
+- Repositorio: commit y push a `origin/main` de `approval-log`, `audit-log`, `current-state` y `jira-mapping`. `docs/handoffs/claude-handoff.md` sigue local (contiene el hostname de otro sitio Atlassian; repositorio público).
+- Agente activo: Claude Code continúa por decisión del propietario. Codex no escribe en el repositorio.

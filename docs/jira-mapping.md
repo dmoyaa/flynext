@@ -20,6 +20,7 @@
 | TEC-06 | Task | FLYN-12 | FLYN-2 | tec, sdd-specify | https://davidmoya789.atlassian.net/browse/FLYN-12 |
 | TEC-07 | Task | FLYN-13 | FLYN-2 | tec, sdd-implement | https://davidmoya789.atlassian.net/browse/FLYN-13 |
 | TEC-08 | Task | FLYN-14 | FLYN-2 | tec, sdd-validate | https://davidmoya789.atlassian.net/browse/FLYN-14 |
+| BUG-01 | Bug | FLYN-15 | FLYN-1 | bug, hu-03, prioridad-p1, sdd-validate | https://davidmoya789.atlassian.net/browse/FLYN-15 (Done, APR-056) |
 
 ## Enlaces
 
