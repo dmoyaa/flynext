@@ -14,7 +14,7 @@ import { FlightApiService } from '../flight/flight-api.service';
 import { cop, flightDateTime } from '../flight/flight-data';
 import type { FlightDetail, Seat, SeatMap, Selection } from '../flight/flight-data';
 import { BookingApiService } from './booking-api.service';
-import { invalidPaymentFields, isPaymentField, paymentFields } from './payment-validation';
+import { invalidPaymentFields, isPaymentField, normalizeExpiry, paymentFields } from './payment-validation';
 import type { PaymentField, PaymentInput } from './payment-validation';
 
 interface Checkout {
@@ -125,7 +125,7 @@ export class CheckoutComponent {
     const read = (key: string) => String(fields.get(key) ?? '');
     const passengers = checkout.seats.map(seat => ({ seatId: seat.id, name: read(this.passengerId(seat)).trim() }));
     const payment: PaymentInput = {
-      cardNumber: read('cardNumber'), expiry: read('expiry'), cvv: read('cvv'), holderName: read('holderName'),
+      cardNumber: read('cardNumber'), expiry: normalizeExpiry(read('expiry')), cvv: read('cvv'), holderName: read('holderName'),
     };
     const missingPassengers = checkout.seats.flatMap((seat, index) => passengers[index].name ? [] : [{
       id: this.passengerId(seat), label: `Asiento ${seat.seatCode}`, message: 'Ingresa el nombre del pasajero.',

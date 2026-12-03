@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-046)
+- **Actualizado:** 2026-12-02 (APR-055)
 - **Fase SDD activa:** PHASE 4 — IMPLEMENT cerrada. Lote 5 (T059–T065) cerrado (VERIFIED, APR-045). PHASE 5 — VALIDATE pendiente de aprobación. Lote 4 (T048–T058) cerrado (VERIFIED, APR-043). Lote 3 (T038–T047) cerrado (VERIFIED, APR-041) y checkpoint del MVP P1 validado. Lote 2 (T025–T037) cerrado (VERIFIED, APR-040). Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
-- **Agente activo:** Codex (transferido en APR-038). Claude Code: solo auditoría, con APR emitida para él.
-- **Último APR:** APR-046 (VERIFIED; publicación parcial del lote 5 confirmada en `origin/main`, commit `2a3f3b1`). APR-045 está VERIFIED. T059–T063 y T065 están validadas y T064 se difirió. APR-042 y APR-044 conservan `PENDING_REVIEW`.
+- **Agente activo:** Claude Code (transferido en APR-048 para diagnosticar y corregir el bug de checkout). Codex no escribe en el repositorio.
+- **Último APR:** APR-055 (EXECUTED; publicación de la corrección del checkout). APR-048 a APR-053 VERIFIED; APR-054 (Jira) sin aprobar. APR-047 VERIFIED (cierre de Implement, commit `1cd00cf`). APR-045 y APR-046 VERIFIED. APR-042 y APR-044 conservan `PENDING_REVIEW`.
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -84,6 +84,7 @@
 - T065: hechos de Implement incorporados a `docs/ia.md`. Actualización validada por el propietario.
 
 ## Pendientes
+- Bug de checkout reportado por el propietario: ninguna tarjeta de prueba permite finalizar la reserva en el entorno `flynext`. Causa encontrada (APR-050/051): el campo Vencimiento trunca `MM/AAAA` y no acepta `MMAA`. Corrección verificada (APR-053: navegador y Playwright 2/2) y publicada (APR-055); Jira pendiente (FLYN no reconocido en la conexión usada por Codex).
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.
 
 ## Acciones prohibidas en esta fase

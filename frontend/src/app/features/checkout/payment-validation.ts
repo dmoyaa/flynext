@@ -38,6 +38,11 @@ function validExpiry(expiry: string, now: Date): boolean {
   return (2000 + Number(match[2])) * 12 + Number(match[1]) >= year * 12 + month;
 }
 
+export function normalizeExpiry(raw: string): string {
+  const match = /^(\d{2})\s*\/?\s*(?:20)?(\d{2})$/.exec(raw.trim());
+  return match ? `${match[1]}/${match[2]}` : raw.trim();
+}
+
 export function invalidPaymentFields(payment: PaymentInput, now = new Date()): PaymentField[] {
   const fields: PaymentField[] = [];
   if (!validLuhn(payment.cardNumber.replace(/[ -]/g, ''))) fields.push('cardNumber');

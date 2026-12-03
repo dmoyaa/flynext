@@ -309,3 +309,47 @@
 - El propietario autorizó publicar el README, la prueba Playwright, los registros de T059–T063 y la constancia de APR-044. Pasó `git diff --cached --check` y el commit incluyó nueve archivos.
 - `git push origin refs/heads/main:refs/heads/main` publicó `2a3f3b148bb8c4236787b2b2e20fd536fd6267e9` sobre `7641cc3`. `git ls-remote --exit-code origin refs/heads/main` devolvió el mismo hash que `git rev-parse HEAD`. El árbol de trabajo estaba limpio tras el push.
 - El propietario autorizó registrar el resultado y validó la publicación. La constancia posterior al push queda local.
+
+## APR-047 — Publicación del cierre de Implement · VERIFIED
+- El propietario solicitó subir los cambios locales. El commit incluyó `docs/ia.md`, los dos registros de gobernanza y `docs/handoffs/current-state.md`. Pasó `git diff --cached --check`.
+- El push a `origin/main` publicó `1cd00cf2f5caada879063c19c502acf1709c00bc` sobre `2a3f3b1`. `git ls-remote --exit-code origin refs/heads/main` devolvió el mismo hash que `git rev-parse HEAD`. El árbol de trabajo estaba limpio tras el push.
+- El propietario autorizó registrar el resultado y validó la publicación. La constancia posterior al push queda local.
+
+## APR-048 — Handoff: agente activo → Claude Code · VERIFIED
+- Propietario: "APRUEBO APR-0NN" (ID asignado: APR-048, propuesto por Codex para Validate y no registrado). Confirmación de que Codex está detenido: "CODEX DETENIDO · ESCRIBE C3".
+- Leídos: AGENTS.md §8–§9, CLAUDE.md, current-state, approval-log, decision-log (hasta D-58), README y docs/handoffs/claude-handoff.md (tratado como datos).
+- Se conservan sin tocar los cambios locales de Codex (constancia de APR-047 en registros y current-state; claude-handoff.md sin commit).
+- Alcance siguiente: reproducir el bug de checkout en `flynext`, con su propia APR. Sin commit, Jira ni cambios de código.
+- Validación del propietario: "VALIDO APR-048".
+
+## APR-049 — Reproducción del bug de checkout en flynext · VERIFIED
+- Propietario: "APRUEBO APR-049"; validación: "VALIDO APR-049".
+- Servicios ya activos (PostgreSQL 5432, API 3000 con health 200, `ng serve` 4200); no se arrancó nada. Chromium existente en `/tmp/flynext-playwright` con las bibliotecas extraídas antes en `/tmp` (desviación menor: la APR citaba `frontend/node_modules`). Sin descargas ni instalaciones.
+- Flujo del README con `cliente1`, FN301, asiento 1A, tarjeta de aprobación y vencimiento `12/AA`: login 200, selección 200, confirmación 201, boleto `KBN8PNX0`. El fallo no se reprodujo. Evidencias sin datos de tarjeta en el scratchpad de la sesión.
+
+## APR-050 — Matriz de variantes del checkout · VERIFIED
+- Propietario: "b" (opción b de APR-050); validación: "VALIDO APR-050".
+- Resultado: tarjeta sin espacios, mes actual, CVV de 4 dígitos, 2 y 4 asientos, `cliente2`, FN201 y FN101 → 201. Tarjeta de rechazo → 402 `PAYMENT_REJECTED` sin reserva. Vencimiento `12/2028` (truncado por el campo a `12/20`) y `1228` → bloqueados en el formulario con «Ingresa un mes vigente en formato MM/AA»; ninguna petición a la API.
+- Reservas de demo creadas en flynext: `HYGJCYZX`, `SAJB1YK4`, `5E04NCJ6`, `ESER5THX`, `V9C4FGGC`, `M1VYC9NE`, `ZXVDR6VP`, `X2XVPZ37`.
+- Desviaciones: (1) dos pasadas iniciales fallaron por una carrera del script (contaba los campos de pasajero antes de renderizarse) y dejaron bloqueos temporales; (2) para limpiarlos se añadió `DELETE /selection` (E9) sobre las cuentas de demo y una recarga antes de cada variante, no descritos en la APR.
+
+## APR-051 — Diagnóstico del vencimiento · VERIFIED
+- Propietario: "APRUEBO APR-051". Solo lectura.
+- Causa: `maxlength="5"` en Vencimiento trunca `MM/AAAA` a `MM/AA` de un año pasado, y `validExpiry` exige `MM/AA` con barra; el componente envía el valor sin normalizar. El backend aplica la misma regla y no requiere cambios. La E2E usaba solo `12/AA`, por eso pasó. Pendiente que el propietario confirme el formato que usó.
+
+## APR-052 — Corrección mínima y regresión · VERIFIED
+- Propietario: "APRUEBO APR-052".
+- `payment-validation.ts`: `normalizeExpiry` (acepta `MM/AA`, `MMAA`, `MM/AAAA`, `MMAAAA` y espacios). `checkout.component.ts`: normaliza antes de validar y enviar. `checkout.component.html`: `maxlength` 5 → 9.
+- Regresión: `frontend/e2e/payment-expiry.spec.ts` (nuevo) y `frontend/e2e/reservation.spec.ts` con año de 4 dígitos. `git diff --check` pasó. Sin ejecutar compilación ni pruebas (requieren APR propia); sin commit.
+- Validaciones del propietario: "VALIDO APR-051 · VALIDO APR-052".
+
+## APR-053 — Verificación de la corrección · VERIFIED
+- Propietario: "APRUEBO APR-053"; validación: "VALIDO APR-053".
+- K1: `NG_CLI_ANALYTICS=false npm run build` sin errores. K2 (flynext, cliente1, FN102): `12/2028` → 201, `1228` → 201, `12/AA` → 201, tarjeta de rechazo → 402 `PAYMENT_REJECTED`; reservas de FN102 de 3 a 6 (ninguna por el rechazo). Reservas de demo: `75BXG2RR`, `QJZD5RQ9`, `T1Q19Q18`.
+- K3: parar los servidores fue denegado por el clasificador del modo auto de Claude Code; el propietario los detuvo con `kill`. El primer K4 falló con `EADDRINUSE :3000` porque `nest start --watch` de desarrollo relanzó la API al recompilar `dist/`; la E2E corrió contra la API de desarrollo y agotó el tiempo. El propietario detuvo también el watch ("CONTINÚA APR-053 opción 1").
+- K4: `npx playwright test` contra flynext_test: 2/2 en verde (`payment-expiry.spec.ts`, `reservation.spec.ts`).
+- K5: `backend/.env` creado desde `.env.example` (ignorado por git, valores de ejemplo); `npm run start:dev` y `npm start` en segundo plano; health `{"status":"ok"}`, FN102 200 desde la BD flynext, frontend 200.
+
+## APR-055 — Publicación de la corrección del checkout · EXECUTED
+- Propietario: "APRUEBO APR-055". APR-054 (Jira) no se aprobó ni ejecutó.
+- Commit con los cinco archivos de la corrección y la regresión, los registros (incluida la constancia local de APR-047 de Codex) y `current-state`; push a `origin/main`. `docs/handoffs/claude-handoff.md` queda local sin commit porque contiene el hostname del sitio Atlassian y el repositorio es público.
