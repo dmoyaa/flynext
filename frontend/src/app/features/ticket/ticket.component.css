@@ -1,0 +1,61 @@
+:host { display: grid; gap: var(--space-4); max-inline-size: 62rem; margin-inline: auto; }
+h1, h2, p { margin: 0; }
+.ticket {
+  display: grid;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+.details, .ticket-stub { min-inline-size: 0; padding: clamp(var(--space-4), 4vw, var(--space-8)); }
+.details h1 { display: flex; align-items: center; gap: var(--space-3); }
+.confirmed-mark {
+  flex: 0 0 .75rem;
+  block-size: 1.25rem;
+  border: solid var(--color-ok);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  margin-inline: var(--space-1);
+}
+.route { margin-block-start: var(--space-4); font-size: var(--text-h3); font-weight: 650; }
+.schedule, .payment { margin-block-start: var(--space-2); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.payment { margin-block-start: var(--space-4); }
+table { border-collapse: collapse; inline-size: 100%; margin-block-start: var(--space-4); }
+th, td { text-align: start; padding: var(--space-2) var(--space-2) var(--space-2) 0; }
+thead th { color: var(--color-muted); font-size: var(--text-caption); }
+tbody tr { border-block-start: var(--border-width) solid var(--color-locked); }
+tbody td { overflow-wrap: anywhere; }
+.ticket-stub {
+  border-block-start: 1px dashed var(--color-border);
+  background: var(--color-bg);
+  border-end-start-radius: var(--radius-card);
+  border-end-end-radius: var(--radius-card);
+}
+.ticket-stub h2 { font-size: var(--text-body); }
+.booking-code { margin-block: var(--space-2); font-size: var(--text-h1); font-weight: 700; overflow-wrap: anywhere; }
+.booking-code code { user-select: all; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.ticket-actions a, .ticket-actions button { display: inline-flex; align-items: center; min-block-size: 44px; }
+.ticket-actions button {
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+@media (min-width: 40rem), print {
+  .ticket { grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem); }
+  .ticket-stub {
+    border-block-start: 0;
+    border-inline-start: 1px dashed var(--color-border);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: 0;
+  }
+}
+
+@media print {
+  .ticket-actions { display: none; }
+  .ticket { break-inside: avoid; color: #000; }
+  .ticket-stub { background: transparent; }
+}

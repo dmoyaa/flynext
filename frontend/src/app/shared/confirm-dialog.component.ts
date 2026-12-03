@@ -11,7 +11,7 @@ let nextDescriptionId = 0;
       <h2>{{ heading() }}</h2>
       <p [id]="descriptionId">{{ message() }}</p>
       <div class="actions">
-        <button type="button" autofocus (click)="close(false)">Cancelar</button>
+        <button type="button" autofocus (click)="close(false)">{{ cancelLabel() }}</button>
         <button class="confirm" type="button" (click)="close(true)">{{ confirmLabel() }}</button>
       </div>
     </dialog>
@@ -45,6 +45,7 @@ export class ConfirmDialogComponent {
   readonly heading = input.required<string>();
   readonly message = input.required<string>();
   readonly confirmLabel = input('Confirmar');
+  readonly cancelLabel = input('Cancelar');
   protected readonly descriptionId = `flynext-dialog-description-${++nextDescriptionId}`;
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly document = inject(DOCUMENT);

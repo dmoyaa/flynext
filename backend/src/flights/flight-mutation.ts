@@ -2,6 +2,7 @@ import { DomainError } from '../common/domain-error';
 import { Prisma } from '../generated/prisma/client';
 import type { FlightStatus } from '../generated/prisma/client';
 import type { RealtimeEvent } from '../realtime/realtime-events';
+import { readSeatCounts } from '../seats/seat-counts';
 import { getFlightAvailability } from './display-status';
 
 export interface LockedFlight {
@@ -25,25 +26,17 @@ export async function lockFlight(tx: Prisma.TransactionClient, flightId: string,
 }
 
 export async function flightInventoryEvents(
-  tx: Prisma.TransactionClient, flight: LockedFlight, previouslyAvailable: number,
+  tx: Prisma.TransactionClient, flight: LockedFlight, previouslyAvailable: number, statusChanged = false,
 ): Promise<RealtimeEvent[]> {
-  const rows = await tx.flightSeat.groupBy({
-    by: ['status'], where: { flightId: flight.id }, _count: { _all: true },
-  });
-  const totals = { AVAILABLE: 0, LOCKED: 0, OCCUPIED: 0 };
-  for (const row of rows) totals[row.status] = row._count._all;
-  const { AVAILABLE: available, LOCKED: locked, OCCUPIED: occupied } = totals;
+  const counts = await readSeatCounts(tx, flight.id);
+  const { available } = counts;
   const version = { flightId: flight.id, seatVersion: flight.seatVersion };
   const availability = getFlightAvailability(flight.status, available);
   const events: RealtimeEvent[] = [{
     name: 'occupancy.changed',
-    payload: {
-      ...version,
-      counts: { available, locked, occupied, total: available + locked + occupied },
-      displayStatus: availability.displayStatus,
-    },
+    payload: { ...version, counts, displayStatus: availability.displayStatus },
   }];
-  if (available !== previouslyAvailable) {
+  if (statusChanged || available !== previouslyAvailable) {
     events.push({
       name: 'flight.updated',
       payload: { ...version, ...availability, status: flight.status, availableSeats: available },

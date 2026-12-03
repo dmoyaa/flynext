@@ -3,12 +3,30 @@ import { Injectable, inject } from '@angular/core';
 import { catchError, of, throwError } from 'rxjs';
 import { API_ORIGIN } from '../../core/auth/api-origin';
 import { mapAuthError } from '../../core/auth/auth-error';
-import type { FlightDetail, SeatMap, Selection } from './flight-data';
+import type { FlightDetail, FlightQuery, FlightSummary, Occupancy, SeatMap, Selection } from './flight-data';
 
 @Injectable({ providedIn: 'root' })
 export class FlightApiService {
   private readonly http = inject(HttpClient);
   private readonly origin = inject(API_ORIGIN);
+
+  search(query: FlightQuery) {
+    return this.http.get<FlightSummary[]>(new URL('/api/flights', this.origin).href, {
+      params: { origin: query.origin, destination: query.destination, date: query.date },
+    });
+  }
+
+  occupancy(flightId: string) {
+    return this.http.get<Occupancy>(this.url(flightId, '/occupancy'));
+  }
+
+  cancellationPreview(flightId: string) {
+    return this.http.get<{ activeSelections: number }>(this.url(flightId, '/status'));
+  }
+
+  changeStatus(flightId: string, status: FlightSummary['status']) {
+    return this.http.patch<FlightSummary>(this.url(flightId, '/status'), { status });
+  }
 
   detail(flightId: string) {
     return this.http.get<FlightDetail>(this.url(flightId));

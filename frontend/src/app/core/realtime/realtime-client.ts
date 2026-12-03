@@ -47,6 +47,7 @@ export interface RealtimeView<Snapshot, Event extends ViewEvent> {
   event: Event;
   loadSnapshot: () => Observable<Snapshot>;
   versions: (snapshot: Snapshot) => Iterable<readonly [flightId: string, seatVersion: number]>;
+  ignoreUnlistedFlights?: boolean;
 }
 
 interface RoomSubscription {
@@ -129,7 +130,8 @@ export class RealtimeClient {
 
       const apply = (event: RealtimeEvents[Event]): boolean => {
         const version = versions.get(event.flightId);
-        if (version === undefined || event.seatVersion > version + 1) return false;
+        if (version === undefined) return view.ignoreUnlistedFlights === true;
+        if (event.seatVersion > version + 1) return false;
         if (event.seatVersion > version) {
           versions.set(event.flightId, event.seatVersion);
           observer.next({ kind: 'event', event });

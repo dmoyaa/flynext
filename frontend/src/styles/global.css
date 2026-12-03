@@ -38,6 +38,7 @@
   --radius-seat: 6px 6px 2px 2px;
   --border-width: 1px;
   --seat-transition-duration: 150ms;
+  --seat-lock-pattern: repeating-linear-gradient(135deg, transparent 0 4px, rgb(74 85 96 / 16%) 4px 5px);
 
   color-scheme: light;
 }
@@ -95,5 +96,19 @@ code, kbd, samp, pre, .text-mono {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body:has(app-booking-ticket .ticket) {
+    background: white;
+  }
+
+  body:has(app-booking-ticket .ticket) app-header {
+    display: none;
+  }
+
+  body:has(app-booking-ticket .ticket) #main-content {
+    padding: 0;
   }
 }

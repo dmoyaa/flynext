@@ -21,7 +21,7 @@
 
 .seat-mark[data-state='locked'] {
   border-style: dashed;
-  background: repeating-linear-gradient(135deg, transparent 0 4px, rgb(74 85 96 / 16%) 4px 5px), var(--color-locked);
+  background: var(--seat-lock-pattern), var(--color-locked);
 }
 
 .seat-mark[data-state='occupied'] {

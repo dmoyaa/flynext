@@ -1,0 +1,45 @@
+<h1 tabindex="-1">Buscar vuelos</h1>
+<app-flight-search-form #filters (search)="list.search($event)" />
+
+<div class="sr-only" aria-live="polite" aria-atomic="true">{{ list.announcement() }}</div>
+@if (list.error(); as message) {
+  <app-error-summary [message]="message" [retryable]="true" (retry)="list.retry()" />
+}
+@if (list.flights(); as flights) {
+  @if (flights.length) {
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">{{ flights.length }} {{ flights.length === 1 ? 'vuelo' : 'vuelos' }} · {{ list.query().origin }} → {{ list.query().destination }} · {{ date(list.query().date) }}</h2>
+      @if (!list.ready() && !list.error()) {
+        <p class="stale" role="status">Los resultados pueden estar desactualizados.</p>
+      }
+      <ul class="results">
+        @for (flight of flights; track flight.id) {
+          <li class="result">
+            <code class="number">{{ flight.flightNumber }}</code>
+            <div class="schedule">
+              <strong>{{ time(flight.departureAt) }} → {{ time(flight.arrivalAt) }}</strong>
+              <span>{{ duration(flight) }}</span>
+            </div>
+            <strong class="fare">{{ money(flight.fare) }}</strong>
+            <div class="availability">
+              <app-flight-status-badge [status]="flight.status" [soldOut]="flight.soldOut" />
+              @if (flight.status !== 'CANCELLED') {
+                <small>{{ flight.availableSeats }} {{ flight.availableSeats === 1 ? 'asiento disponible' : 'asientos disponibles' }}</small>
+              }
+            </div>
+            @if (flight.status !== 'CANCELLED' && !flight.soldOut) {
+              <a [routerLink]="['/flights', flight.id]">Ver asientos <span class="sr-only">del vuelo {{ flight.flightNumber }}</span></a>
+            } @else {
+              <span class="unavailable">{{ flight.status === 'CANCELLED' ? 'Vuelo cancelado' : 'Sin asientos' }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <app-empty-state [message]="'No hay vuelos de ' + list.query().origin + ' a ' + list.query().destination + ' el ' + date(list.query().date) + '.'"
+      actionLabel="Probar otra fecha" (action)="chooseDate()" />
+  }
+} @else if (!list.error()) {
+  <app-skeleton label="Cargando vuelos" />
+}

@@ -1,0 +1,61 @@
+<h1 tabindex="-1">Administración de vuelos</h1>
+<app-flight-search-form (search)="search($event)" />
+<div class="sr-only" aria-live="polite" aria-atomic="true">{{ list.announcement() }}</div>
+
+@if (actionError(); as message) {
+  <app-error-summary [message]="message" />
+}
+@if (list.error(); as message) {
+  <app-error-summary [message]="message" [retryable]="true" (retry)="list.retry()" />
+}
+@if (list.flights(); as flights) {
+  @if (flights.length) {
+    @if (!list.ready() && !list.error()) {
+      <p role="status">Esperando la lista actualizada para cambiar estados.</p>
+    }
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de vuelos">
+      <table>
+        <caption>Vuelos de {{ list.query().origin }} a {{ list.query().destination }}</caption>
+        <thead>
+          <tr><th scope="col">Vuelo</th><th scope="col">Ruta</th><th scope="col">Salida</th><th scope="col">Estado</th><th scope="col">Disponibles</th><th scope="col">Cambiar estado</th></tr>
+        </thead>
+        <tbody>
+          @for (flight of flights; track flight.id) {
+            <tr>
+              <th scope="row"><a [routerLink]="['/flights', flight.id]"><code>{{ flight.flightNumber }}</code></a></th>
+              <td>{{ flight.origin }} → {{ flight.destination }}</td>
+              <td>{{ date(flight.departureAt) }}</td>
+              <td><app-flight-status-badge [status]="flight.status" [soldOut]="flight.soldOut" /></td>
+              <td>{{ flight.availableSeats }}</td>
+              <td>
+                <div class="row-actions">
+                  @if (flight.status === 'CANCELLED') {
+                    <select [attr.aria-label]="'Estado de ' + flight.flightNumber" disabled><option>Cancelado (final)</option></select>
+                  } @else {
+                    <select [attr.aria-label]="'Estado de ' + flight.flightNumber"
+                      [value]="selected(flight)" [disabled]="!list.ready() || pending() !== null" (change)="select(flight, $event)">
+                      <option value="SCHEDULED">Programado</option>
+                      <option value="DELAYED">Retrasado</option>
+                      <option value="CANCELLED">Cancelado</option>
+                    </select>
+                    <button type="button" [attr.aria-label]="'Aplicar estado a ' + flight.flightNumber"
+                      [disabled]="!list.ready() || selected(flight) === flight.status"
+                      [attr.aria-disabled]="pending() !== null ? 'true' : null"
+                      (click)="apply(flight)">{{ pending() === flight.id ? 'Aplicando…' : 'Aplicar' }}</button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <app-empty-state message="No hay vuelos para la ruta y fecha seleccionadas." />
+  }
+} @else if (!list.error()) {
+  <app-skeleton label="Cargando vuelos" />
+}
+
+<app-confirm-dialog #confirmDialog [heading]="'Cancelar ' + dialogFlight()" [message]="cancelMessage()"
+  confirmLabel="Cancelar vuelo" cancelLabel="Volver" />

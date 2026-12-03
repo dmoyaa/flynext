@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { randomUUID } from 'node:crypto';
-import type { INestApplication } from '@nestjs/common';
+import type { INestApplication, LoggerService } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -48,13 +48,13 @@ export async function createUs1Fixture(roles: UserRole[] = ['CLIENT', 'CLIENT'])
   let app: INestApplication | undefined;
   let url: string;
 
-  async function start(options: { ttl?: number; sweep?: number } = {}) {
+  async function start(options: { ttl?: number; sweep?: number; logger?: LoggerService } = {}) {
     const previousTtl = process.env.LOCK_TTL_SECONDS;
     const previousSweep = process.env.SWEEP_INTERVAL_MS;
     process.env.LOCK_TTL_SECONDS = String(options.ttl ?? 30);
     process.env.SWEEP_INTERVAL_MS = String(options.sweep ?? 60_000);
     try {
-      app = await NestFactory.create(AppModule, { abortOnError: false, logger: false });
+      app = await NestFactory.create(AppModule, { abortOnError: false, logger: options.logger ?? false });
       configureApp(app);
       await app.listen(0, '127.0.0.1');
       url = await app.getUrl();
@@ -93,6 +93,8 @@ export async function createUs1Fixture(roles: UserRole[] = ['CLIENT', 'CLIENT'])
     } finally {
       try {
         await prisma.$transaction([
+          prisma.bookingSeat.deleteMany({ where: { booking: { flightId: flight.id } } }),
+          prisma.booking.deleteMany({ where: { flightId: flight.id } }),
           prisma.flightSeat.deleteMany({ where: { flightId: flight.id } }),
           prisma.selection.deleteMany({ where: { flightId: flight.id } }),
           prisma.flight.delete({ where: { id: flight.id } }),

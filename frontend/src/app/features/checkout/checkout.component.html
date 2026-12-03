@@ -1,0 +1,107 @@
+<header class="checkout-heading">
+  <h1 tabindex="-1">Confirmar reserva</h1>
+  @if (checkout(); as current) {
+    <p><code>{{ current.flight.flightNumber }}</code> · {{ current.flight.origin }} → {{ current.flight.destination }} · {{ date(current.flight.departureAt) }}</p>
+  }
+</header>
+
+@if (error() || fieldIssues().length) {
+  <div #errorSummary tabindex="-1">
+    <app-error-summary [message]="error() ?? 'Revisa los campos indicados antes de confirmar.'"
+      [retryable]="loadFailure()" (retry)="retry()">
+      @if (fieldIssues().length) {
+        <ul class="issue-list">
+          @for (issue of fieldIssues(); track issue.id) {
+            <li><a [href]="'#' + issue.id" (click)="focusField($event, issue.id)">{{ issue.label }}: {{ issue.message }}</a></li>
+          }
+        </ul>
+      }
+      @if (terminal()) {
+        <a class="text-action" [routerLink]="['/flights', flightId()]">Volver a elegir asientos</a>
+      }
+    </app-error-summary>
+  </div>
+}
+
+@if (waitingForSync() && !loadFailure()) {
+  <p class="sync-notice" role="status">Esperando la selección actualizada para confirmar.</p>
+}
+
+@if (loading()) {
+  <app-skeleton label="Cargando checkout" />
+}
+
+@if (checkout(); as current) {
+  @if (!terminal()) {
+    <form class="checkout-layout" novalidate (submit)="submit($event)">
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Resumen</h2>
+        <p>{{ current.seats.length }} {{ current.seats.length === 1 ? 'asiento' : 'asientos' }} × {{ money(current.flight.fare) }}</p>
+        <p class="total">Total <strong>{{ total() }}</strong></p>
+        <p class="payment-note">Se libera si no confirmas a tiempo.</p>
+      </aside>
+      <div class="checkout-fields">
+        <fieldset [disabled]="submitting()">
+          <legend>Pasajeros</legend>
+          @for (seat of current.seats; track seat.id) {
+            <div class="field passenger">
+              <label [for]="passengerId(seat)">Pasajero · <span>{{ seat.seatCode }}</span></label>
+              <input [id]="passengerId(seat)" [name]="passengerId(seat)" autocomplete="off" required
+                [attr.aria-invalid]="issue(passengerId(seat)) ? 'true' : null"
+                [attr.aria-describedby]="issue(passengerId(seat)) ? passengerId(seat) + '-error' : null"
+                (input)="clearIssue(passengerId(seat))" />
+              @if (issue(passengerId(seat)); as message) {
+                <p class="field-error" [id]="passengerId(seat) + '-error'">{{ message }}</p>
+              }
+            </div>
+          }
+        </fieldset>
+
+        <fieldset [disabled]="submitting()">
+          <legend>Pago simulado — no se cobra</legend>
+          <p class="payment-note" id="payment-note">Usa datos ficticios. La tarjeta de prueba <code>4000 0000 0000 0002</code> simula un rechazo.</p>
+          <div class="payment-grid">
+            <div class="field full">
+              <label for="cardNumber">Número de tarjeta</label>
+              <input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" required
+                [attr.aria-invalid]="issue('cardNumber') ? 'true' : null"
+                [attr.aria-describedby]="issue('cardNumber') ? 'payment-note cardNumber-error' : 'payment-note'"
+                (input)="clearIssue('cardNumber')" />
+              @if (issue('cardNumber'); as message) { <p class="field-error" id="cardNumber-error">{{ message }}</p> }
+            </div>
+            <div class="field">
+              <label for="expiry">Vencimiento</label>
+              <input id="expiry" name="expiry" type="text" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" required
+                [attr.aria-invalid]="issue('expiry') ? 'true' : null"
+                [attr.aria-describedby]="issue('expiry') ? 'expiry-error' : null" (input)="clearIssue('expiry')" />
+              @if (issue('expiry'); as message) { <p class="field-error" id="expiry-error">{{ message }}</p> }
+            </div>
+            <div class="field">
+              <label for="cvv">CVV</label>
+              <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required
+                [attr.aria-invalid]="issue('cvv') ? 'true' : null"
+                [attr.aria-describedby]="issue('cvv') ? 'cvv-error' : null" (input)="clearIssue('cvv')" />
+              @if (issue('cvv'); as message) { <p class="field-error" id="cvv-error">{{ message }}</p> }
+            </div>
+            <div class="field full">
+              <label for="holderName">Titular</label>
+              <input id="holderName" name="holderName" autocomplete="cc-name" required
+                [attr.aria-invalid]="issue('holderName') ? 'true' : null"
+                [attr.aria-describedby]="issue('holderName') ? 'holderName-error' : null" (input)="clearIssue('holderName')" />
+              @if (issue('holderName'); as message) { <p class="field-error" id="holderName-error">{{ message }}</p> }
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="checkout-actions">
+        <button class="confirm" type="submit" [disabled]="!canSubmit()">
+          {{ submitting() ? 'Confirmando…' : 'Confirmar y pagar ' + total() }}
+        </button>
+        <a class="text-action" [routerLink]="['/flights', flightId()]">Volver al mapa</a>
+      </div>
+    </form>
+  }
+} @else if (!loading() && !terminal()) {
+  <a class="text-action" [routerLink]="['/flights', flightId()]">Volver al mapa</a>
+}

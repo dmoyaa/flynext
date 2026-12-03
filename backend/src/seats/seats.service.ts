@@ -1,10 +1,28 @@
 import { Injectable } from '@nestjs/common';
 import { DomainError } from '../common/domain-error';
+import { getFlightAvailability } from '../flights/display-status';
 import { PrismaService } from '../prisma/prisma.service';
+import { readSeatCounts } from './seat-counts';
 
 @Injectable()
 export class SeatsService {
   constructor(private readonly prisma: PrismaService) {}
+
+  occupancy(flightId: string) {
+    return this.prisma.$transaction(async tx => {
+      const flight = await tx.flight.findUnique({
+        where: { id: flightId }, select: { seatVersion: true, status: true },
+      });
+      if (!flight) throw new DomainError('FLIGHT_NOT_FOUND', 'No encontramos el vuelo solicitado.');
+      const counts = await readSeatCounts(tx, flightId);
+      return {
+        flightId,
+        seatVersion: flight.seatVersion,
+        counts,
+        displayStatus: getFlightAvailability(flight.status, counts.available).displayStatus,
+      };
+    }, { isolationLevel: 'RepeatableRead' });
+  }
 
   async map(flightId: string, userId?: string) {
     const flight = await this.prisma.$transaction(tx => tx.flight.findUnique({

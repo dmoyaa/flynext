@@ -2,7 +2,7 @@ import type { RealtimeEvents } from '../../core/realtime/realtime-client';
 
 type FlightUpdate = RealtimeEvents['flight.updated'];
 
-export interface FlightDetail extends Pick<FlightUpdate, 'status' | 'displayStatus' | 'soldOut' | 'availableSeats' | 'seatVersion'> {
+export interface FlightSummary extends Pick<FlightUpdate, 'status' | 'displayStatus' | 'soldOut' | 'availableSeats' | 'seatVersion'> {
   id: string;
   flightNumber: string;
   origin: string;
@@ -11,8 +11,19 @@ export interface FlightDetail extends Pick<FlightUpdate, 'status' | 'displayStat
   arrivalAt: string;
   fare: number;
   currency: 'COP';
+}
+
+export interface FlightDetail extends FlightSummary {
   aircraft: { code: string; rows: number; seatLetters: string };
 }
+
+export interface FlightQuery {
+  origin: string;
+  destination: string;
+  date: string;
+}
+
+export type Occupancy = RealtimeEvents['occupancy.changed'];
 
 export interface Seat {
   id: string;
@@ -86,4 +97,8 @@ export const cop = new Intl.NumberFormat('es-CO', {
 export const flightDateTime = new Intl.DateTimeFormat('es-CO', {
   weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
   hourCycle: 'h23', timeZone: 'America/Bogota',
+});
+
+export const flightTime = new Intl.DateTimeFormat('es-CO', {
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Bogota',
 });

@@ -5,6 +5,7 @@ import { Component, input, output } from '@angular/core';
   template: `
     <div class="summary">
       <p role="alert">{{ message() }}</p>
+      <ng-content />
       @if (retryable()) {
         <button type="button" (click)="retry.emit()">Reintentar</button>
       }

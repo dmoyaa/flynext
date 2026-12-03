@@ -1,0 +1,41 @@
+@if (ticket(); as booking) {
+  <article class="ticket" aria-labelledby="ticket-title">
+    <section class="details">
+      <h1 #ticketTitle id="ticket-title" tabindex="-1">
+        <span class="confirmed-mark" aria-hidden="true"></span>Reserva confirmada
+      </h1>
+      <p class="route"><code>{{ booking.flight.flightNumber }}</code> · {{ booking.flight.origin }} → {{ booking.flight.destination }}</p>
+      <p class="schedule">Salida {{ departure(booking.flight.departureAt) }} · Llegada {{ arrival(booking.flight.arrivalAt) }}</p>
+
+      <table>
+        <thead><tr><th scope="col">Asiento</th><th scope="col">Pasajero</th></tr></thead>
+        <tbody>
+          @for (seat of booking.seats; track seat.seatCode) {
+            <tr><th scope="row"><code>{{ seat.seatCode }}</code></th><td>{{ seat.passengerName }}</td></tr>
+          }
+        </tbody>
+      </table>
+      <p class="payment">Pagado (simulado): <strong>{{ amount(booking.totalAmount) }}</strong> · Tarjeta terminada en <code>{{ booking.cardLast4 }}</code></p>
+    </section>
+
+    <section class="ticket-stub" aria-labelledby="code-title">
+      <h2 id="code-title">Código de reserva</h2>
+      <p class="booking-code"><code>{{ booking.code }}</code></p>
+      <p>{{ booking.seatCount }} {{ booking.seatCount === 1 ? 'asiento' : 'asientos' }}</p>
+    </section>
+  </article>
+
+  <nav class="ticket-actions" aria-label="Acciones del boleto">
+    <a routerLink="/">Buscar otro vuelo</a>
+    <a [routerLink]="['/flights', booking.flight.id, 'dashboard']">Ver ocupación del vuelo</a>
+    <button type="button" (click)="print()">Imprimir boleto</button>
+  </nav>
+} @else {
+  <h1 tabindex="-1">Boleto</h1>
+  @if (error(); as message) {
+    <app-error-summary [message]="message" [retryable]="true" (retry)="retry()" />
+    <a routerLink="/">Volver a la búsqueda</a>
+  } @else {
+    <app-skeleton label="Cargando boleto" />
+  }
+}
