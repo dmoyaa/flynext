@@ -29,12 +29,12 @@
 | D-25 | Duración del bloqueo configurable, 5 min por defecto (PDF: ej. 5-10 min) | APROBADA | 2026-12-02 | Propietario |
 | D-26 | Ante una desconexión, el bloqueo se mantiene hasta expirar | APROBADA | 2026-12-02 | Propietario |
 | D-27 | Vuelo cancelado: se liberan los bloqueos y se impiden nuevos; las reservas confirmadas se mantienen | APROBADA | 2026-12-02 | Propietario |
-| D-28 | FR-021 (liberar la selección) incluida; FR-022 (cuenta regresiva) excluida | APROBADA | 2026-12-02 | Propietario |
+| D-28 | FR-021 (liberar la selección) incluida; FR-022 (cuenta regresiva) excluida | APROBADA; parte reemplazada por D-66 (cuenta regresiva) | 2026-12-02 | Propietario |
 | D-29 | Filtros de HU-1: solo origen, destino y fecha | APROBADA | 2026-12-02 | Propietario |
 | D-30 | Pasajero por asiento + tarjeta ficticia validada en formato, sin almacenar; un número de prueba simula el rechazo | APROBADA | 2026-12-02 | Propietario |
 | D-31 | Boleto en pantalla (código, vuelo, asientos, pasajeros, importe) | APROBADA | 2026-12-02 | Propietario |
 | D-32 | Tarifa por vuelo; total = tarifa × número de asientos | APROBADA | 2026-12-02 | Propietario |
-| D-33 | FR-022a: distinguir los asientos bloqueados por mí de los bloqueados por otros, sin cuenta regresiva | APROBADA | 2026-12-02 | Propietario |
+| D-33 | FR-022a: distinguir los asientos bloqueados por mí de los bloqueados por otros, sin cuenta regresiva | APROBADA; parte reemplazada por D-66 (cuenta regresiva) | 2026-12-02 | Propietario |
 | D-34 | AMB-14: "tiempo real" = el cambio se ve sin recargar una vez confirmado por el servidor; sin métricas numéricas | APROBADA | 2026-12-02 | Propietario |
 | D-35 | AMB-13: datos semilla → 6 vuelos (BOG↔MDE, BOG↔CTG, MDE↔CLO; fechas relativas al seed), aeronaves S 10×4 y M 20×6, 1 retrasado y 1 casi lleno, usuarios cliente1/cliente2/admin (ver `research.md` R10) | APROBADA | 2026-12-02 | Propietario |
 | D-36 | Jira: reutilizar el proyecto team-managed existente `FLYN` "Flynext" (la clave FRS no existe) | APROBADA | 2026-12-02 | Propietario |
@@ -52,7 +52,7 @@
 | D-48 | Estado visible del vuelo derivado con precedencia Cancelado > Agotado > Retrasado > Programado; la API expone además `status` y `soldOut` (data-model.md) | APROBADA | 2026-12-02 | Propietario |
 | D-49 | Una sola selección activa por cliente y vuelo; añadir asientos la amplía sin reiniciar el temporizador (índice único parcial; data-model.md) | APROBADA | 2026-12-02 | Propietario |
 | D-50 | Contratos (PL-5b): mapa de asientos público con marca de propios solo con token; conteos del dashboard en room protegida `dashboard:{id}`; `PAYMENT_REJECTED` con HTTP 402; `lockedByUserId` opaco en eventos; evento `selection.ended` al dueño (ver `contracts/`) | APROBADA | 2026-12-02 | Propietario |
-| D-51 | Dirección UX/UI (`docs/design/ux-ui.md`): paleta con contraste calculado, identidad de tablero de salidas / tarjeta de embarque, fuentes del sistema, mapa con roving tabindex, sin deshabilitar asientos por límite, debounce 2 s en anuncios del dashboard, confirmación al cancelar vuelo; se mantiene sin cuenta regresiva (D-33) | APROBADA | 2026-12-02 | Propietario |
+| D-51 | Dirección UX/UI (`docs/design/ux-ui.md`): paleta con contraste calculado, identidad de tablero de salidas / tarjeta de embarque, fuentes del sistema, mapa con roving tabindex, sin deshabilitar asientos por límite, debounce 2 s en anuncios del dashboard, confirmación al cancelar vuelo; se mantiene sin cuenta regresiva (D-33) | APROBADA; parte reemplazada por D-66 (cuenta regresiva) | 2026-12-02 | Propietario |
 | D-52 | Arquitectura (PL-7): serialización de mutaciones por vuelo (lock de fila vía `seat_version`, orden vuelo → selección → asientos); comparaciones de expiración con `clock_timestamp()`; reintento de la confirmación ante colisión de código (máx. 3); emisión tras commit sin outbox (ADR-08); DTOs con class-validator (versión a fijar en Tasks) | APROBADA | 2026-12-02 | Propietario |
 | D-53 | Tasks: `tasks.md` se redacta directamente siguiendo `.specify/templates/tasks-template.md`, sin invocar `/speckit-tasks` | APROBADA | 2026-12-02 | Propietario |
 | D-54 | Jira en Tasks: sin incidencias nuevas; cada T-NNN se mapea a una incidencia FLYN existente (FLYN-3..FLYN-14) y cada incidencia recibe un comentario con su lista de tareas | APROBADA | 2026-12-02 | Propietario |
@@ -67,3 +67,4 @@
 | D-63 | Sin lint ni formato en el scaffold manual: desviación aceptada de T007; se mantiene en Validate (APR-039, APR-066) | APROBADA | 2026-12-03 | Propietario |
 | D-64 | El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) (APR-052, FLYN-15) | APROBADA | 2026-12-02 | Propietario |
 | D-65 | Un fallo al publicar eventos después del commit se registra y no se propaga al cliente; los clientes se resincronizan por `seatVersion` (hallazgo D2, APR-066) | APROBADA | 2026-12-03 | Propietario |
+| D-66 | El panel de selección y el checkout muestran el tiempo restante de la selección, calculado con `expiresAt` y `serverTime` (reloj de la BD) que devuelve la API; el servidor sigue siendo la única autoridad sobre la expiración. Avisos para lector de pantalla a 1:00 y 0:30; el último minuto se marca con texto, icono y color. Reemplaza la exclusión de la cuenta regresiva de D-28, D-33 y D-51 (APR-069, APR-070) | APROBADA | 2026-12-03 | Propietario |

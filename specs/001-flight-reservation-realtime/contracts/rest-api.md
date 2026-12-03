@@ -42,6 +42,6 @@
 
 - **FlightSummary:** `{ id, flightNumber, origin, destination, departureAt, arrivalAt, fare, currency: "COP", status, soldOut, displayStatus, availableSeats, seatVersion }`. Fechas en ISO-8601 UTC; `displayStatus` según D-48.
 - **SeatMap:** `{ flightId, seatVersion, seats: [{ id, seatCode, row, letter, status, mine }], counts: { available, locked, occupied, total } }`. `mine` es `true` solo para los asientos bloqueados por el usuario del token (FR-015). **No incluye la hora de expiración**: no hay cuenta regresiva (D-28).
-- **Selection:** `{ id, flightId, status, seatIds }`.
+- **Selection:** `{ id, flightId, status, seatIds, expiresAt, serverTime }`. `serverTime` es `clock_timestamp()` de la BD al responder; el cliente lo usa para corregir el desfase de su reloj en el contador (D-66).
 - **Occupancy:** `{ flightId, seatVersion, counts: { available, locked, occupied, total }, displayStatus }`. Invariante I1.
 - **Ticket:** `{ code, flight: FlightSummary, seats: [{ seatCode, passengerName }], seatCount, totalAmount, currency: "COP", cardLast4, createdAt }`.

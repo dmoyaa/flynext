@@ -420,7 +420,7 @@
 - `ia.md`: §1, §3 (dos filas), §4 (errores 21–25), §5 (resultados de Validate y estimación del propietario) y §6. `architecture.md`: §5, §8 (D2 y detección de desconexión) y §10 nuevo. `validate-checklist.md`: §7 ítems 5 y 6 en ✔. `git diff --check` sin errores. Sin commit.
 - Validación del propietario: "VALIDO APR-065".
 
-## APR-066 — VAL-5: hallazgos abiertos · EXECUTED
+## APR-066 — VAL-5: hallazgos abiertos · VERIFIED
 - Propietario: "VALIDO APR-065 · prepara la APR de VAL-5 completa"; "APRUEBO APR-066 · lint: a".
 - Al preparar la APR se detectó un error de la matriz de VAL-2: AC-024 ya tenía prueba HTTP (un cliente recibe 403 `FORBIDDEN_ROLE` en `flight-status.spec`); se corrigió a ✔.
 - D2: `test/unit/run-in-transaction.spec.ts` falló antes de la corrección («socket caído», 1 failed). Corrección en `backend/src/prisma/prisma.service.ts`: `Logger` y `try/catch` alrededor de `publish`. Después: pasa.
@@ -429,6 +429,30 @@
 - Contratos: `selection.ended` con `seatVersion` (`realtime-events.md`) y E15 (`rest-api.md`). Decisiones D-60 a D-65. `architecture.md` §8 y §10 actualizados. Lint y formato: se mantiene la desviación (D-63). `validate-checklist.md`: AC 32/32 y §7 ítem 7 en ✔.
 - Sin commit.
 
-## APR-067 — Commit de Validate (VAL-0 a VAL-5) · EXECUTED
+## APR-067 — Commit de Validate (VAL-0 a VAL-5) · VERIFIED
 - Propietario: "haz el commit final y luego preparamos el guión". APR-066 sigue pendiente de validación explícita.
 - Commit local en `main` con todo el trabajo de Validate hasta VAL-5. `docs/handoffs/claude-handoff.md` sigue fuera (hostname de otro sitio Atlassian; repositorio público). Push no solicitado: queda pendiente de aprobación.
+- Incidencia: `git diff --cached --check` avisó de una línea en blanco final en `validate-checklist.md`; el script encadenaba el check con `&& … || echo` y el commit siguió. Verificado después sobre el commit: sin archivos ni datos sensibles. La línea se corrige en APR-070.
+- Push: propietario "haz el push". `ad60038..8da05b5 main -> main`; `ls-remote` confirma `8da05b5`. Validación: "VALIDO APR-067".
+
+## APR-068 — VAL-7: borrador del guion de sustentación · EXECUTED
+- Propietario: "VALIDO APR-066 · VALIDO APR-067 · APRUEBO APR-068". Lectura de `architecture.md` §2–§3 y borrador completo presentado en el chat. No se escribió `docs/sustentacion.md`: queda pendiente de aprobación y de incluir el contador (D-66).
+
+## Pull de `1d59390` (sin APR de agente)
+- Propietario: "haz un git pull". Fast-forward `8da05b5..1d59390` "feature: visual modifications", commit del propietario (35 archivos: rediseño del frontend, fuentes OFL, imágenes y `docs/design/FlyNext - Operacion Verde.fig`). No tenía APR registrada; se deja constancia. Validado por la E2E de APR-070. Las capturas D1–D9 muestran el diseño anterior.
+
+## APR-069 — Contador de expiración: lectura y propuesta · EXECUTED
+- Propietario: "D-33: reemplazar · ubicación: panel y checkout · avisos: 1:00 y 0:30 [+ color] · APRUEBO APR-069".
+- Hallazgos: `Selection` no expone `expiresAt` (API, contrato y frontend); la cabecera `Date` no es legible por CORS, así que se propone `serverTime` en la respuesta.
+
+## APR-070 — Contador de expiración (D-66) · VERIFIED
+- Propietario: "APRUEBO APR-070"; pausa para parar los servidores de desarrollo (el propietario ejecutó `kill`); "CONTINÚA APR-070".
+- Pruebas primero: `backend/test/integration/selection-timing.spec.ts` falló (`Received: NaN`) y pasa tras el cambio de `selections.service.ts`. `frontend/e2e/countdown.spec.ts` falló (`Cannot find module '…/selection-countdown'`) y pasa tras C3.
+- Frontend: `selection-countdown.ts`, `selection-countdown.component.ts`, `Selection` ampliado, panel, `flight-detail` y checkout. `reservation.spec` comprueba que el `timer` disminuye y aparece en el checkout.
+- Verificación: build del backend y del frontend sin errores. Contra `flynext_test`: unitarias 5 suites, 31/31; integración 13, 43/43; tiempo real 6, 7/7. Playwright 3 suites, 4/4 (incluye el rediseño de `1d59390`). Total: 27 suites y 85 pruebas.
+- Documentos: D-66 (D-28, D-33 y D-51 marcadas como parcialmente reemplazadas), `spec.md` FR-015, `ux-ui.md`, `contracts/rest-api.md` (`Selection`), `architecture.md` (§8 desfase de reloj y §10). No se modificaron `tasks.md` ni `ia.md` (registros históricos).
+- Sin commit.
+- Validación del propietario: "VALIDO APR-070".
+
+## APR-071 — Commit y push del contador (D-66) · EXECUTED
+- Propietario: "VALIDO APR-070 · haz el commit y el push". Commit en `main` sobre `1d59390` con el trabajo de APR-068 a APR-070; `docs/handoffs/claude-handoff.md` fuera. Comprobaciones (`diff --check` y archivos sensibles) como pasos separados que detienen el script si fallan.

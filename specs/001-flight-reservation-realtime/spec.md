@@ -159,7 +159,7 @@ Como administrador o usuario espectador, quiero ver métricas en tiempo real de 
 - **FR-012**: Cada selección MUST tener un único tiempo límite, configurable y de 5 minutos por defecto, que empieza con el primer asiento bloqueado. Al vencer, todos sus asientos se liberan juntos. *(EXP límite + DEC [D-23, D-25])*
 - **FR-013**: Un cliente MUST poder liberar asientos de su selección, o toda la selección, antes de que expire. *(PRO [D-28])*
 - **FR-014**: El sistema MUST rechazar la selección de asientos bloqueados por otro cliente u ocupados. *(DER)*
-- **FR-015**: El mapa MUST distinguir los asientos bloqueados por el propio cliente de los bloqueados por otros, sin cuenta regresiva. *(DEC [D-33])*
+- **FR-015**: El mapa MUST distinguir los asientos bloqueados por el propio cliente de los bloqueados por otros. El panel de selección y el checkout muestran el tiempo restante de la selección, calculado con la hora del servidor; el servidor sigue siendo la única autoridad sobre la expiración. *(DEC [D-33]; [D-66], que reemplaza la exclusión de la cuenta regresiva)*
 - **FR-016**: Los bloqueos MUST pertenecer al usuario autenticado y mantenerse ante desconexiones hasta su expiración. *(DEC [D-15, D-26])*
 
 **Confirmación (HU-03)**

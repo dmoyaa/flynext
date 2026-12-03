@@ -43,7 +43,13 @@ test('busca, bloquea y confirma un asiento que el segundo cliente ve en vivo', a
       await buyer.getByRole('button', { name: 'Asiento 1A, disponible', exact: true }).click();
       await expect(buyer.getByRole('button', { name: /Asiento 1A, en tu selección/ })).toBeVisible();
       await expect(observer.getByRole('button', { name: 'Asiento 1A, bloqueado por otro cliente', exact: true })).toBeDisabled();
+      const timer = buyer.getByRole('timer');
+      await expect(timer).toHaveText(/^\d+:\d{2}$/);
+      const toSeconds = (text: string) => { const [m, s] = text.split(':').map(Number); return m * 60 + s; };
+      const first = toSeconds(await timer.innerText());
+      await expect.poll(async () => toSeconds(await timer.innerText()), { timeout: 5000 }).toBeLessThan(first);
       await buyer.getByRole('link', { name: 'Continuar al pago' }).click();
+      await expect(buyer.getByRole('timer')).toHaveText(/^\d+:\d{2}$/);
       await buyer.getByLabel('Pasajero · 1A').fill('Pasajero de prueba');
       await buyer.getByLabel('Número de tarjeta').fill('4111 1111 1111 1111');
       await buyer.getByLabel('Vencimiento').fill(`12/${new Date().getUTCFullYear() + 2}`);

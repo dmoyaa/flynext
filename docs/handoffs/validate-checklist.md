@@ -122,3 +122,7 @@ Efectos en `flynext`: reserva de demo `ZRGCJB0E` (FN302, 3 asientos); FN201 qued
 - Lint y formato: se mantiene la desviación (D-63).
 - Pruebas tras VAL-5 contra `flynext_test`: unitarias 5 suites, 31/31; integración 12, 42/42; tiempo real 6, 7/7 (backend: 23 suites, 80 pruebas) + Playwright 2 suites, 2/2 (APR-059): 25 suites y 82 pruebas.
 
+## Contador de expiración (APR-070, D-66)
+- `Selection` expone `expiresAt` y `serverTime`; el panel y el checkout muestran el tiempo restante con avisos a 1:00 y 0:30. Pruebas: `integration/selection-timing`, `e2e/countdown` y el paso añadido a `e2e/reservation`.
+- Pruebas tras APR-070 contra `flynext_test`: unitarias 5 suites, 31/31; integración 13, 43/43; tiempo real 6, 7/7; Playwright 3 suites, 4/4. Total: 27 suites y 85 pruebas. La E2E cubre el rediseño del propietario (`1d59390`) y renueva la evidencia de §7 ítems 2 y 3.
+- Pendiente: rehacer las capturas D1–D9 con el diseño nuevo (APR aparte).

@@ -17,6 +17,7 @@ import type { FlightDetail, Seat, SeatMap, Selection } from './flight-data';
 import { SeatLegendComponent } from './seat-legend.component';
 import { SeatMapComponent } from './seat-map.component';
 import { SelectionPanelComponent } from './selection-panel.component';
+import type { SelectionTiming } from './selection-countdown.component';
 
 @Component({
   selector: 'app-flight-detail',
@@ -75,7 +76,7 @@ import { SelectionPanelComponent } from './selection-panel.component';
       <div class="selection">
         @if (flight() && seatMap() && auth.user()?.role !== 'ADMIN') {
           <app-selection-panel [flightId]="flightId()" [fare]="flight()!.fare"
-            [seats]="ownSeats()" [disabled]="!canInteract() || pending() !== null"
+            [seats]="ownSeats()" [disabled]="!canInteract() || pending() !== null" [timing]="timing()"
             (remove)="choose($event)" (releaseAll)="releaseAll()" />
         }
         <a class="dashboard-link" [routerLink]="['/flights', flightId(), 'dashboard']">Ver ocupación del vuelo</a>
@@ -213,6 +214,7 @@ export class FlightDetailComponent {
   protected readonly actionError = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
   protected readonly pending = signal<string | null>(null);
+  protected readonly timing = signal<SelectionTiming | null>(null);
   protected readonly letters = computed(() => this.flight()?.aircraft.seatLetters.split('') ?? []);
   protected readonly ownSeats = computed(() => this.seatMap()?.seats.filter(seat => seat.mine) ?? []);
   protected readonly synchronized = computed(() => {
@@ -235,14 +237,14 @@ export class FlightDetailComponent {
       this.flight.set(null);
       this.seatMap.set(null);
       this.pending.set(null);
-      this.selectionId = null;
+      this.setSelection(null);
       this.actionError.set(null);
       this.notice.set(null);
       this.watchFlight(id);
     });
     this.realtime.selectionEnded.pipe(takeUntilDestroyed()).subscribe(event => {
       if (event.flightId !== this.flightId() || (this.selectionId && event.selectionId !== this.selectionId)) return;
-      this.selectionId = null;
+      this.setSelection(null);
       this.notice.set(event.reason === 'EXPIRED'
         ? 'Tu selección ha caducado y los asientos se han liberado.'
         : 'El vuelo ha sido cancelado y tu selección se ha liberado.');
@@ -318,7 +320,7 @@ export class FlightDetailComponent {
       switch (update.kind) {
         case 'snapshot':
           this.seatMap.set(update.snapshot.seats);
-          this.selectionId = update.snapshot.selection?.id ?? null;
+          this.setSelection(update.snapshot.selection);
           this.mapReady.set(true);
           break;
         case 'event':
@@ -347,13 +349,18 @@ export class FlightDetailComponent {
     }
   }
 
+  private setSelection(selection: Selection | null): void {
+    this.selectionId = selection?.id ?? null;
+    this.timing.set(selection?.seatIds.length ? { expiresAt: selection.expiresAt, serverTime: selection.serverTime } : null);
+  }
+
   private async mutate(id: string, key: string, request: Observable<Selection | null>, seat?: Seat): Promise<void> {
     const token = this.auth.token();
     this.pending.set(key);
     this.actionError.set(null);
     try {
       const selection = await firstValueFrom(request);
-      if (this.flightId() === id && this.auth.token() === token) this.selectionId = selection?.id ?? null;
+      if (this.flightId() === id && this.auth.token() === token) this.setSelection(selection);
     } catch (error) {
       if (this.flightId() !== id) return;
       const mapped = mapAuthError(error);

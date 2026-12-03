@@ -14,6 +14,8 @@ interface SelectionView {
   flightId: string;
   status: 'ACTIVE' | 'RELEASED';
   seatIds: string[];
+  expiresAt: string;
+  serverTime: string;
 }
 
 @Injectable()
@@ -137,6 +139,12 @@ export class SelectionsService {
       orderBy: [{ row: 'asc' }, { letter: 'asc' }],
       select: { id: true },
     });
-    return { id: selectionId, flightId, status: 'ACTIVE', seatIds: seats.map(seat => seat.id) };
+    const [timing] = await tx.$queryRaw<{ expiresAt: Date; serverTime: Date }[]>`
+      SELECT expires_at AS "expiresAt", clock_timestamp() AS "serverTime" FROM selection WHERE id = ${selectionId}::uuid
+    `;
+    return {
+      id: selectionId, flightId, status: 'ACTIVE', seatIds: seats.map(seat => seat.id),
+      expiresAt: timing.expiresAt.toISOString(), serverTime: timing.serverTime.toISOString(),
+    };
   }
 }

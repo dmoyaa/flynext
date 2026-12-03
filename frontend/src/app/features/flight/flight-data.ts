@@ -46,6 +46,8 @@ export interface Selection {
   flightId: string;
   status: 'ACTIVE';
   seatIds: string[];
+  expiresAt: string;
+  serverTime: string;
 }
 
 export function applySeatEvent(map: SeatMap, event: RealtimeEvents['seats.changed'], userId?: string): SeatMap {

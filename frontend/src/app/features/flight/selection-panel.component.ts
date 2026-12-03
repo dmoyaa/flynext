@@ -2,10 +2,12 @@ import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { cop } from './flight-data';
 import type { Seat } from './flight-data';
+import { SelectionCountdownComponent } from './selection-countdown.component';
+import type { SelectionTiming } from './selection-countdown.component';
 
 @Component({
   selector: 'app-selection-panel',
-  imports: [RouterLink],
+  imports: [RouterLink, SelectionCountdownComponent],
   template: `
     <aside aria-labelledby="selection-title">
       <h2 id="selection-title">Tu selección</h2>
@@ -20,7 +22,11 @@ import type { Seat } from './flight-data';
           }
         </ul>
         <p class="total">Total <strong>{{ total() }}</strong></p>
-        <p class="note">Se libera si no confirmas a tiempo.</p>
+        @if (timing(); as current) {
+          <app-selection-countdown [timing]="current" />
+        } @else {
+          <p class="note">Se libera si no confirmas a tiempo.</p>
+        }
         <div class="actions">
           @if (!disabled()) {
             <a class="action-primary" [routerLink]="['/flights', flightId(), 'checkout']">Continuar al pago</a>
@@ -68,6 +74,7 @@ export class SelectionPanelComponent {
   readonly fare = input.required<number>();
   readonly seats = input.required<Seat[]>();
   readonly disabled = input(false);
+  readonly timing = input<SelectionTiming | null>(null);
   readonly remove = output<Seat>();
   readonly releaseAll = output<void>();
   protected readonly total = computed(() => cop.format(this.fare() * this.seats().length));

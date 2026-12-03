@@ -13,6 +13,7 @@ import { SkeletonComponent } from '../../shared/skeleton.component';
 import { FlightApiService } from '../flight/flight-api.service';
 import { cop, flightDateTime } from '../flight/flight-data';
 import type { FlightDetail, Seat, SeatMap, Selection } from '../flight/flight-data';
+import { SelectionCountdownComponent } from '../flight/selection-countdown.component';
 import { BookingApiService } from './booking-api.service';
 import { invalidPaymentFields, isPaymentField, normalizeExpiry, paymentFields } from './payment-validation';
 import type { PaymentField, PaymentInput } from './payment-validation';
@@ -34,7 +35,7 @@ const cancelledMessage = 'El vuelo fue cancelado. No se ha hecho ninguna reserva
 
 @Component({
   selector: 'app-checkout',
-  imports: [RouterLink, ErrorSummaryComponent, SkeletonComponent],
+  imports: [RouterLink, ErrorSummaryComponent, SkeletonComponent, SelectionCountdownComponent],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.css',
 })

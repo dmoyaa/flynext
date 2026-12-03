@@ -38,7 +38,7 @@
         <h2 id="summary-title">Resumen de reserva</h2>
         <p>{{ current.seats.length }} {{ current.seats.length === 1 ? 'asiento' : 'asientos' }} × {{ money(current.flight.fare) }}</p>
         <p class="total">Total <strong>{{ total() }}</strong></p>
-        <p class="payment-note">Se libera si no confirmas a tiempo.</p>
+        <app-selection-countdown [timing]="current.selection" />
       </aside>
       <div class="checkout-fields">
         <fieldset [disabled]="submitting()">

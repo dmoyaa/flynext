@@ -193,7 +193,7 @@ Variables y valores por defecto en `plan.md` §Configuración. Pasos de arranque
 |---|---|
 | Caída del proceso entre el COMMIT y la emisión | El estado en la BD es correcto. Los clientes se corrigen al detectar un hueco de `seatVersion` o al reconectar (snapshot) |
 | Contención por serializar en el vuelo | Las transacciones son cortas y el volumen de la demo es bajo (D-34). Alternativa documentada si hiciera falta: bloquear solo las filas de asiento ordenadas por id |
-| Desfase de reloj entre cliente y servidor | La UI no muestra cuenta regresiva (D-33) y la expiración usa solo el reloj de la BD |
+| Desfase de reloj entre cliente y servidor | La expiración usa solo el reloj de la BD. El contador de la UI (D-66) se calcula con `serverTime` de la respuesta, solo informa y no libera nada |
 | Seed no idempotente o fechas pasadas | Seed con upsert y fechas relativas al momento del seed (R10) |
 | Versiones incompatibles (TS 7 con Angular 22) | TS fijado en 6.0.x y versiones exactas en los lockfiles (D-44) |
 | Barrido simultáneo con varias instancias | Fuera de alcance: una sola instancia. Aun así es seguro, por los bloqueos y las condiciones |
@@ -226,5 +226,6 @@ Registradas durante Implement y Validate (`docs/governance/audit-log.md`):
 - Sin configuración de lint ni formato: el scaffold se redactó a mano por falta de red (desviación aceptada de T007).
 - `GET /api/flights/:id/status` (E15, D-62) y `seatVersion` en `selection.ended` (D-61) se añadieron durante Implement y ya constan en los contratos (APR-066).
 - Los fallos de emisión tras el commit se registran sin propagarse (D-65).
+- Contador del tiempo restante (D-66): `Selection` incluye `expiresAt` y `serverTime`; reemplaza la exclusión de la cuenta regresiva de D-33.
 - Sin lint ni formato: se mantiene en Validate (D-63).
 - El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) antes de validar y enviar (FLYN-15).
