@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-045)
-- **Fase SDD activa:** PHASE 4 — IMPLEMENT, lote 5 (T059–T065) en ejecución bajo APR-045. Lote 4 (T048–T058) cerrado (VERIFIED, APR-043). Lote 3 (T038–T047) cerrado (VERIFIED, APR-041) y checkpoint del MVP P1 validado. Lote 2 (T025–T037) cerrado (VERIFIED, APR-040). Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Actualizado:** 2026-12-02 (APR-046)
+- **Fase SDD activa:** PHASE 4 — IMPLEMENT cerrada. Lote 5 (T059–T065) cerrado (VERIFIED, APR-045). PHASE 5 — VALIDATE pendiente de aprobación. Lote 4 (T048–T058) cerrado (VERIFIED, APR-043). Lote 3 (T038–T047) cerrado (VERIFIED, APR-041) y checkpoint del MVP P1 validado. Lote 2 (T025–T037) cerrado (VERIFIED, APR-040). Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Codex (transferido en APR-038). Claude Code: solo auditoría, con APR emitida para él.
-- **Último APR:** APR-045 (PENDING_REVIEW; T059–T063 validadas; T064–T065 pendientes). APR-042 y APR-044 conservan `PENDING_REVIEW` tras publicar los cuatro primeros lotes en `origin/main`.
+- **Último APR:** APR-046 (VERIFIED; publicación parcial del lote 5 confirmada en `origin/main`, commit `2a3f3b1`). APR-045 está VERIFIED. T059–T063 y T065 están validadas y T064 se difirió. APR-042 y APR-044 conservan `PENDING_REVIEW`.
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -79,7 +79,9 @@
 ## Estado del lote 5 (APR-045)
 - T059–T060: README y prueba Playwright de dos contextos validados por el propietario. La prueba pasó contra `flynext_test`.
 - T061–T062: revisiones de accesibilidad y seguridad validadas por el propietario. Evidencias en `docs/governance/audit-log.md`.
-- T063: arranque reproducido desde un clon temporal. Evidencias validadas por el propietario. T064–T065: pendientes.
+- T063: arranque reproducido desde un clon temporal. Evidencias validadas por el propietario.
+- T064: CI opcional diferida por decisión del propietario según D-58.
+- T065: hechos de Implement incorporados a `docs/ia.md`. Actualización validada por el propietario.
 
 ## Pendientes
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.

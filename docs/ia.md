@@ -8,7 +8,7 @@
 | Herramienta | Versión | Uso |
 |---|---|---|
 | Claude Code (modelo Claude Opus 5.5) | 2.1.334 | Constitution, Specify, Clarify, Plan, Tasks y auditoría independiente |
-| OpenAI Codex CLI | 0.173.0 | Implement y Validate (fases futuras) |
+| OpenAI Codex CLI | 0.173.0 | Implement. Validate queda pendiente |
 | GitHub Spec Kit (`specify-cli`) | 1.4.7, fijada | Estructura SDD, plantillas y skills para Claude y Codex |
 | Atlassian MCP (conector de claude.ai) | — | Inspección y creación del backlog Jira (FLYN) |
 
@@ -33,6 +33,7 @@
 | Plan | Redacción directa de plan, modelo, contratos, UX/UI y arquitectura, con borrador completo antes de cada escritura | APR-025 a APR-028; D-47 a D-52 |
 | Tasks | Descomposición del diseño aprobado en tareas por historia, con las pruebas primero y trazabilidad FR/AC → Jira | `tasks.md` T001–T065; D-53 a D-58 (APR-033) |
 | Tasks | Verificación de cobertura por script (FR, AC, SC, endpoints, eventos, invariantes) | 2 huecos detectados y corregidos (APR-035) |
+| Implement | Retomar APR-039, verificar en PostgreSQL el índice único parcial y el `CHECK` de T010 y continuar con el seed idempotente de T011 | Ambas restricciones se comprobaron. Dos ejecuciones del seed dejaron registros idénticos en siete tablas de `flynext_test` ([APR-039](governance/audit-log.md#apr-039--lote-1-de-implement--verified)) |
 
 ## 4. Errores, propuestas subóptimas y correcciones (reales)
 
@@ -54,6 +55,8 @@
 16. **Información de Jira ausente en el repositorio** (APR-033): las descripciones de las incidencias técnicas solo estaban en Jira. La IA se detuvo en lugar de mapear las tareas por suposición, y el propietario autorizó una consulta de solo lectura. Así se detectó que FLYN-10 (CI) dependía de una decisión de Plan no tomada (D-58).
 17. **Huecos de cobertura** (APR-035): el borrador de `tasks.md` no citaba FR-028 y no tenía una prueba explícita de I8 (un asiento ocupado no cambia). Los detectó la verificación por script y se corrigieron antes del gate.
 18. **Desvío menor de texto** (APR-033): al escribir `plan.md`, la IA añadió a la línea de dependencias menciones (D-56, class-validator) que no estaban en el texto mostrado. Las declaró en el informe de auditoría.
+19. **Resolución DNS durante el scaffold.** El CLI de NestJS falló con `EAI_AGAIN` al resolver `registry.npmjs.org`. Tras un reintento autorizado con el mismo error, Codex preparó manualmente los scaffolds de NestJS y Angular con aprobación del propietario. [APR-039](governance/audit-log.md#apr-039--lote-1-de-implement--verified)
+20. **Aviso de reconexión durante el login.** La demo de US1 en Chromium detectó que iniciar sesión mostraba «Reconectado». Codex corrigió el manejo del cambio de token y repitió la demo para comprobar que el aviso aparecía tras una desconexión real. [APR-040](governance/audit-log.md)
 
 ## 5. Impacto (cualitativo, con evidencia)
 
@@ -63,6 +66,8 @@
 - Plan: 0 referencias rotas entre spec, decisiones y artefactos de diseño (verificación del gate, APR-030).
 - Accesibilidad: contrastes de la paleta calculados con la fórmula WCAG, no estimados (`ux-ui.md` §2.1).
 - Tasks: cobertura verificada FR 30/30, AC 32/32, SC 7/7, endpoints 14/14, eventos 4/4 e invariantes 9/9 (APR-035).
+- La prueba de concurrencia obtuvo un bloqueo y nueve rechazos en diez peticiones simultáneas. [APR-040](governance/audit-log.md)
+- La prueba Playwright versionada comprobó en dos sesiones que el bloqueo y la ocupación del asiento se propagaban hasta la emisión del boleto. El arranque se reprodujo desde un clon temporal siguiendo el README. En esa instalación, `npm ci` reportó 18 vulnerabilidades moderadas en las dependencias del frontend. [APR-045](governance/audit-log.md#apr-045--lote-5-de-implement-polish--pending_review)
 
 ## 6. Pendiente por fase
-- Implement y Validate: se añadirán prompts, errores y correcciones reales de cada fase (Codex los aporta en T065).
+- Validate: se añadirán solicitudes, errores y correcciones documentados cuando se ejecute la fase.
