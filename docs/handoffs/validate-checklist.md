@@ -13,7 +13,7 @@
 | 5 | El archivo README.md incluye los pasos detallados de instalación y ejecución. | SC-007 | ✔ Cumplido (T059, T063; VAL-4: instalación, arquitectura y enlaces a `docs/`) | VAL-4 |
 | 6 | Los archivos obligatorios docs/ia.md y docs/architecture.md están completados detallando la interacción con IA y la arquitectura del sistema. | §6.1, §6.2 | ✔ Cumplido (APR-065: `ia.md` con herramientas, prompts, errores 1–25 y la estimación del propietario; `architecture.md` con riesgos nuevos y §10 de diferencias con el diseño) | VAL-4, VAL-6 |
 | 7 | El código está limpio, con un buen manejo de errores y separación de responsabilidades. | NFR-004 | ✔ Cumplido (VAL-5): TypeScript `strict`, módulos NestJS por dominio, errores de dominio con códigos, D2 corregido (D-65), 82 pruebas en verde. Sin lint ni formato: desviación aceptada (D-63) | VAL-2, VAL-5 |
-| 8 | Preparación para la sustentación oral de 30 minutos (defensa de arquitectura y decisiones tomadas). | — | Sin iniciar | VAL-7 |
+| 8 | Preparación para la sustentación oral de 30 minutos (defensa de arquitectura y decisiones tomadas). | — | ◐ Guion preparado (`docs/sustentacion.md`, APR-077); se cumple al sustentar | VAL-7 |
 
 ## §5 README.md (requisitos)
 1. Instrucciones claras para ejecutar el proyecto de forma local.
@@ -90,7 +90,7 @@ Resumen tras VAL-5: ✔ 32 de 32. (Corrección: AC-024 ya tenía prueba HTTP del
 | SC-005 | `occupancy`, `realtime/dashboard`; VAL-3 D6 | ✔ |
 | SC-006 | `realtime/flights`; VAL-3 D9 | ✔ |
 | SC-007 | T063 (clon limpio, APR-045) | ◐ repetir con el commit actual o aceptar T063 |
-| SC-008 | Checklist §7 | En curso |
+| SC-008 | Checklist §7 | ◐ Ítems 1–7 ✔; ítem 8 con guion preparado, se cumple al sustentar |
 | SC-009 | Esta matriz | Pendiente de VAL-3 |
 
 ## Desviaciones del contrato

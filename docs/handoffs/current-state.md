@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-03 (APR-076)
+- **Actualizado:** 2026-12-03 (APR-077)
 - **Fase SDD activa:** PHASE 4 — IMPLEMENT cerrada. Lote 5 (T059–T065) cerrado (VERIFIED, APR-045). PHASE 5 — VALIDATE en curso: plan VAL-0..VAL-7 (APR-057), VAL-0 (APR-058), VAL-1 (APR-059: 23 suites, 80 pruebas en verde) VAL-2 (APR-060: matriz en `validate-checklist.md`) VAL-3 (APR-062/063: demo con capturas; AC ✔ 30, ◐ 2) VAL-4 (APR-064/065: README, ia.md y architecture.md) y VAL-5 (APR-066: D2 corregido, AC 32/32, contratos y D-60 a D-65) completados. Pendientes: VAL-6 (informe, gate, Jira y commit) y VAL-7 (sustentación). Lote 4 (T048–T058) cerrado (VERIFIED, APR-043). Lote 3 (T038–T047) cerrado (VERIFIED, APR-041) y checkpoint del MVP P1 validado. Lote 2 (T025–T037) cerrado (VERIFIED, APR-040). Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Claude Code (transferido en APR-048; continúa por decisión del propietario en APR-056). Codex no escribe en el repositorio.
-- **Último APR:** APR-076 (EXECUTED; vencimiento con barra D-68, commit y push). APR-075 EXECUTED (push `2b8b84c`). APR-068, APR-069 y APR-072 EXECUTED. APR-048 a APR-067 y APR-070 a APR-074 VERIFIED. `origin/main` en `1d59390` (rediseño del propietario). APR-047 VERIFIED (cierre de Implement, commit `1cd00cf`). APR-045 y APR-046 VERIFIED. APR-042 y APR-044 conservan `PENDING_REVIEW`.
+- **Último APR:** APR-077 (EXECUTED; guion de sustentación `docs/sustentacion.md`). APR-076 VERIFIED; APR-075 EXECUTED (push `2b8b84c`). Pendientes: capturas con el diseño nuevo y VAL-6. APR-068, APR-069 y APR-072 EXECUTED. APR-048 a APR-067 y APR-070 a APR-074 VERIFIED. `origin/main` en `1d59390` (rediseño del propietario). APR-047 VERIFIED (cierre de Implement, commit `1cd00cf`). APR-045 y APR-046 VERIFIED. APR-042 y APR-044 conservan `PENDING_REVIEW`.
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.

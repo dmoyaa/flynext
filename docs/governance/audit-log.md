@@ -435,7 +435,7 @@
 - Incidencia: `git diff --cached --check` avisó de una línea en blanco final en `validate-checklist.md`; el script encadenaba el check con `&& … || echo` y el commit siguió. Verificado después sobre el commit: sin archivos ni datos sensibles. La línea se corrige en APR-070.
 - Push: propietario "haz el push". `ad60038..8da05b5 main -> main`; `ls-remote` confirma `8da05b5`. Validación: "VALIDO APR-067".
 
-## APR-068 — VAL-7: borrador del guion de sustentación · EXECUTED
+## APR-068 — VAL-7: borrador del guion de sustentación · VERIFIED
 - Propietario: "VALIDO APR-066 · VALIDO APR-067 · APRUEBO APR-068". Lectura de `architecture.md` §2–§3 y borrador completo presentado en el chat. No se escribió `docs/sustentacion.md`: queda pendiente de aprobación y de incluir el contador (D-66).
 
 ## Pull de `1d59390` (sin APR de agente)
@@ -474,9 +474,14 @@
 ## APR-075 — Commit y push del seed ampliado (D-67) · EXECUTED
 - Propietario: "VALIDO APR-074 · haz commit y push". Commit en `main` sobre `fd9a3e2`; `docs/handoffs/claude-handoff.md` fuera.- Resultado: commit `2b8b84c`; push `fd9a3e2..2b8b84c`.
 
-## APR-076 — Vencimiento con barra por defecto (D-68) · EXECUTED
+## APR-076 — Vencimiento con barra por defecto (D-68) · VERIFIED
 - Propietario: "quiero cambiar el formato de fecha de vencimiento para que por defecto esté incluido el slash, modifica lo que tengas que modificar sin preguntarme por aprobaciones, haz los test y si todo finaliza bien haz el push correspondiente". Aprobación explícita con alcance: cambio, pruebas, commit y push condicionados a que todo pase.
 - Pruebas primero: `frontend/e2e/payment-expiry.spec.ts` (nueva prueba de `formatExpiryInput`) falló con `formatExpiryInput is not a function`. `reservation.spec` teclea `12AA` y espera `12/AA`.
 - Cambio: `formatExpiryInput` en `payment-validation.ts`; `onExpiryInput` en el checkout; input con `inputmode="numeric"` y `maxlength="7"`.
 - Para Playwright, Claude Code paró los servidores de desarrollo que había arrancado (puertos 3000 y 4200) y los vuelve a arrancar al final.
-- Verificación: build del frontend sin errores; Playwright 3 suites, 5/5; backend 31/31, 43/43 y 7/7. D-68 y `architecture.md` §10.
+- Verificación: build del frontend sin errores; Playwright 3 suites, 5/5; backend 31/31, 43/43 y 7/7. D-68 y `architecture.md` §10.- Resultado: commit `8e309c8`; push `2b8b84c..8e309c8`; servidores de desarrollo arrancados de nuevo (health 200). Validación: "VALIDO APR-076".
+
+## APR-077 — VAL-7: escribir el guion de sustentación · EXECUTED
+- Propietario: "VALIDO APR-076 · empieza con el guion"; diff sobre el borrador de APR-068 presentado; "PRUEBO APR-077 · y haz commit y push" (se interpreta como APRUEBO por su contexto).
+- `docs/sustentacion.md` escrito: borrador de APR-068 con los cambios presentados (D-66, D-67, D-68, 86 pruebas, 68 decisiones, 2 preguntas nuevas). Se corrigió el conteo del borrador (31 unitarias y 7 de tiempo real) y la respuesta sobre escalado se marca como «propuesta no implementada», como se anunció.
+- `validate-checklist.md`: §7 ítem 8 y SC-008 en ◐ (se cumplen al sustentar).
