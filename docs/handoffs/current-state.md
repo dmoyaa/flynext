@@ -1,9 +1,9 @@
 # Estado actual del proyecto
 
-- **Actualizado:** 2026-12-02 (APR-044)
-- **Fase SDD activa:** PHASE 4 — IMPLEMENT. Lote 4 (T048–T058, US3 y US4) cerrado (VERIFIED, APR-043). Lote 3 (T038–T047, US2) cerrado (VERIFIED, APR-041) y checkpoint del MVP P1 validado. Lote 2 (T025–T037) cerrado (VERIFIED, APR-040). Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). Lote 5 (T059–T065) pendiente de aprobación. PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
+- **Actualizado:** 2026-12-02 (APR-045)
+- **Fase SDD activa:** PHASE 4 — IMPLEMENT, lote 5 (T059–T065) en ejecución bajo APR-045. Lote 4 (T048–T058) cerrado (VERIFIED, APR-043). Lote 3 (T038–T047) cerrado (VERIFIED, APR-041) y checkpoint del MVP P1 validado. Lote 2 (T025–T037) cerrado (VERIFIED, APR-040). Lote 1 (T001–T024) cerrado (VERIFIED, APR-039). PHASE 3 — TASKS cerrada (VERIFIED, gate 16/16, APR-037). PHASE 2 — PLAN cerrada (VERIFIED, gate 18/18, APR-031). PHASE 1 — SPECIFY cerrada (VERIFIED).
 - **Agente activo:** Codex (transferido en APR-038). Claude Code: solo auditoría, con APR emitida para él.
-- **Último APR:** APR-044 (APPROVED; publicación de los lotes 3 y 4 autorizada). APR-042 sigue en `PENDING_REVIEW` tras publicar los lotes 1 y 2 en `origin/main`.
+- **Último APR:** APR-045 (PENDING_REVIEW; T059–T063 validadas; T064–T065 pendientes). APR-042 y APR-044 conservan `PENDING_REVIEW` tras publicar los cuatro primeros lotes en `origin/main`.
 
 ## Completado
 - Entorno inspeccionado; PDF analizado (4 páginas); herramientas verificadas.
@@ -67,14 +67,19 @@
 
 ## Estado del lote 3 (APR-041)
 - T038–T042: línea base validada. Las unitarias se detuvieron al importar las utilidades pendientes y las pruebas HTTP devolvieron 404 antes de implementar E10. Tras la implementación pasaron 18 unitarias, 13 de integración y 1 de tiempo real contra `flynext_test`.
-- T043–T045: pago simulado, confirmación transaccional y consulta del boleto validados por el propietario junto con T038–T042. Pasaron la compilación, la migración del resumen del boleto y la prueba adicional de reintento por colisión. Los cambios de US2 siguen locales después de la publicación de los lotes 1 y 2.
+- T043–T045: pago simulado, confirmación transaccional y consulta del boleto validados por el propietario junto con T038–T042. Pasaron la compilación, la migración del resumen del boleto y la prueba adicional de reintento por colisión. Los cambios de US2 se publicaron en APR-044.
 - T046–T047: checkout y boleto validados por el propietario. Pasaron la compilación de Angular y la demo en dos sesiones de Chromium contra `flynext_test`. Se comprobó pago rechazado, confirmación única, acceso al boleto del dueño, ocupación en tiempo real, expiración, foco, impresión y disposición a 320 px.
-- Checkpoint US2 e [informe de cierre](implement-lote-3-report.md) validados por el propietario. APR-041 cerrada como `VERIFIED`. Los cambios de US2 siguen locales.
+- Checkpoint US2 e [informe de cierre](implement-lote-3-report.md) validados por el propietario. APR-041 cerrada como `VERIFIED`.
 
 ## Estado del lote 4 (APR-043)
 - T048–T052 y T055–T057: backend validado por el propietario. La línea base de siete fallos y tres éxitos pasó a diez casos en verde contra `flynext_test`. E3 busca por día en Bogotá, E13 cancela sin tocar las reservas y E12 usa los mismos conteos del mapa.
 - T053, T054 y T058: pantallas de búsqueda, administración y dashboard validadas por el propietario tras compilar y completar la demo en Chromium contra `flynext_test`. Se comprobaron la búsqueda en vivo, la cancelación con vista previa, la ocupación autenticada y la disposición a 320 px.
-- Checkpoints de US3 y US4 e [informe de cierre del lote 4](implement-lote-4-report.md) validados por el propietario. APR-043 cerrada como `VERIFIED`. La publicación de los lotes 3 y 4 fue autorizada en APR-044.
+- Checkpoints de US3 y US4 e [informe de cierre del lote 4](implement-lote-4-report.md) validados por el propietario. APR-043 cerrada como `VERIFIED`. Los lotes 3 y 4 quedaron publicados en el commit `7641cc3` bajo APR-044.
+
+## Estado del lote 5 (APR-045)
+- T059–T060: README y prueba Playwright de dos contextos validados por el propietario. La prueba pasó contra `flynext_test`.
+- T061–T062: revisiones de accesibilidad y seguridad validadas por el propietario. Evidencias en `docs/governance/audit-log.md`.
+- T063: arranque reproducido desde un clon temporal. Evidencias validadas por el propietario. T064–T065: pendientes.
 
 ## Pendientes
 - Riesgo para Tasks: fijar Prisma 7.10.1 (la skill `prisma-orm-setup` usa Prisma 8 por defecto); ver `plan-report.md` §G.
