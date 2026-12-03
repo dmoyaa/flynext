@@ -17,6 +17,13 @@ export interface FlightDetail extends FlightSummary {
   aircraft: { code: string; rows: number; seatLetters: string };
 }
 
+/** Resumen por estado de `GET /api/flights/summary` (D-69). */
+export interface FlightStatusSummary {
+  total: number;
+  soldOut: number;
+  byStatus: Record<FlightSummary['status'], number>;
+}
+
 export interface FlightQuery {
   origin: string;
   destination: string;

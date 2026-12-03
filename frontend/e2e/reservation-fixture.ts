@@ -5,7 +5,7 @@ import { testDatabaseUrl } from './test-database';
 
 const backendRequire = createRequire(resolve(__dirname, '../../backend/package.json'));
 
-export async function createReservationFixture() {
+export async function createReservationFixture(roles: ('CLIENT' | 'ADMIN')[] = ['CLIENT', 'CLIENT']) {
   const { PrismaPg }: typeof import('@prisma/adapter-pg') = backendRequire('@prisma/adapter-pg');
   const { PrismaClient }: typeof import('../../backend/src/generated/prisma/client.js') =
     backendRequire('./dist/generated/prisma/client.js');
@@ -24,9 +24,10 @@ export async function createReservationFixture() {
     const passwordHash = await hash(password);
     const { flight, users } = await prisma.$transaction(async tx => {
       const users = await tx.user.createManyAndReturn({
-        data: ['A', 'B'].map(displayName => ({
-          username: `e2e-${displayName}-${marker}`, displayName, role: 'CLIENT', passwordHash,
-        })),
+        data: roles.map((role, index) => {
+          const displayName = 'ABCD'[index];
+          return { username: `e2e-${displayName}-${marker}`, displayName, role, passwordHash };
+        }),
         select: { id: true, username: true },
       });
       const flight = await tx.flight.create({

@@ -484,4 +484,13 @@
 ## APR-077 — VAL-7: escribir el guion de sustentación · EXECUTED
 - Propietario: "VALIDO APR-076 · empieza con el guion"; diff sobre el borrador de APR-068 presentado; "PRUEBO APR-077 · y haz commit y push" (se interpreta como APRUEBO por su contexto).
 - `docs/sustentacion.md` escrito: borrador de APR-068 con los cambios presentados (D-66, D-67, D-68, 86 pruebas, 68 decisiones, 2 preguntas nuevas). Se corrigió el conteo del borrador (31 unitarias y 7 de tiempo real) y la respuesta sobre escalado se marca como «propuesta no implementada», como se anunció.
-- `validate-checklist.md`: §7 ítem 8 y SC-008 en ◐ (se cumplen al sustentar).
+- `validate-checklist.md`: §7 ítem 8 y SC-008 en ◐ (se cumplen al sustentar).- Resultado: commit `a378671`; push `8e309c8..a378671`.
+
+## APR-078 — Resumen de vuelos por estado en Administración (D-69) · EXECUTED
+- Propietario: "APRUEBO APR-078 · 1: incluyendo los pasados · 2: sí · 3: con filtro · 4: sí, ejecuta el desarrollo sin pedir más autorizaciones, corrige los test y documentos que sean necesarios, al terminar haz push". Aprobación con alcance para todo el desarrollo, sin APR intermedias.
+- Diseño: «con filtro» se implementó como alcance seleccionable: «Todos los vuelos» (por defecto, para el resumen general) o «Según la búsqueda» (origen, destino y fecha del panel).
+- Pruebas primero: `backend/test/integration/flight-summary.spec.ts` falló (401 esperado, 400 recibido: `summary` se leía como `:id`). `frontend/e2e/status-summary.spec.ts` falló (`Cannot find module …/status-summary`). `frontend/e2e/admin-summary.spec.ts` falló (región no encontrada) con las funciones puras ya escritas. `reservation-fixture.ts` acepta roles para crear un administrador.
+- Cambio: `GET /api/flights/summary` (antes de `:id`, ADMIN, filtros opcionales validados, agrupación en SQL); `FlightStatusSummaryComponent` (insignias reutilizadas, recarga con `flight.updated`, anuncio `aria-live`); `statusSummary` en el cliente HTTP; tipo `FlightStatusSummary`.
+- Claude Code paró y vuelve a arrancar los servidores de desarrollo que había arrancado, para Playwright.
+- Verificación: builds sin errores; backend 31/31, 44/44 y 7/7; Playwright 5 suites, 8/8. Total: 30 suites y 90 pruebas.
+- Documentos: D-69, E16 en `rest-api.md`, `ux-ui.md` §4.7, `architecture.md` §10, `sustentacion.md` (demo, conteos y decisiones) y `validate-checklist.md`.

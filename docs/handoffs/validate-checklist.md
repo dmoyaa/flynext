@@ -126,3 +126,6 @@ Efectos en `flynext`: reserva de demo `ZRGCJB0E` (FN302, 3 asientos); FN201 qued
 - `Selection` expone `expiresAt` y `serverTime`; el panel y el checkout muestran el tiempo restante con avisos a 1:00 y 0:30. Pruebas: `integration/selection-timing`, `e2e/countdown` y el paso añadido a `e2e/reservation`.
 - Pruebas tras APR-070 contra `flynext_test`: unitarias 5 suites, 31/31; integración 13, 43/43; tiempo real 6, 7/7; Playwright 3 suites, 4/4. Total: 27 suites y 85 pruebas. La E2E cubre el rediseño del propietario (`1d59390`) y renueva la evidencia de §7 ítems 2 y 3.
 - Pendiente: rehacer las capturas D1–D9 con el diseño nuevo (APR aparte).
+## Resumen por estado del administrador (APR-078, D-69)
+- `GET /api/flights/summary` (E16) y tarjetas en Administración con alcance «Todos los vuelos» o «Según la búsqueda». Pruebas: `integration/flight-summary` (401, 403, 400, conteos y agotado), `e2e/status-summary` (funciones puras) y `e2e/admin-summary` (cambio en vivo).
+- Pruebas tras APR-078 contra `flynext_test`: unitarias 5 suites, 31/31; integración 14, 44/44; tiempo real 6, 7/7; Playwright 5 suites, 8/8. Total: 30 suites y 90 pruebas.

@@ -226,6 +226,7 @@ Registradas durante Implement y Validate (`docs/governance/audit-log.md`):
 - Sin configuración de lint ni formato: el scaffold se redactó a mano por falta de red (desviación aceptada de T007).
 - `GET /api/flights/:id/status` (E15, D-62) y `seatVersion` en `selection.ended` (D-61) se añadieron durante Implement y ya constan en los contratos (APR-066).
 - Los fallos de emisión tras el commit se registran sin propagarse (D-65).
+- Resumen por estado del administrador (D-69): `GET /api/flights/summary` (E16) agrupa en SQL; el cliente lo recarga con cada `flight.updated` sin eventos nuevos.
 - Contador del tiempo restante (D-66): `Selection` incluye `expiresAt` y `serverTime`; reemplaza la exclusión de la cuenta regresiva de D-33.
 - Sin lint ni formato: se mantiene en Validate (D-63).
 - El checkout normaliza el vencimiento a `MM/AA` (acepta `MMAA` y `MM/AAAA`) antes de validar y enviar (FLYN-15), y el campo inserta la barra mientras se escribe (D-68).

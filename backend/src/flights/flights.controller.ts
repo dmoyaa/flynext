@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Query, UseGuards } from '@nestjs/common';
-import { IsEnum, Matches } from 'class-validator';
+import { IsEnum, IsOptional, Matches } from 'class-validator';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles } from '../auth/roles.decorator';
 import { RolesGuard } from '../auth/roles.guard';
@@ -17,6 +17,20 @@ class SearchFlightsDto {
   date!: string;
 }
 
+class FlightStatusSummaryDto {
+  @IsOptional()
+  @Matches(/^[A-Z]{3}$/)
+  origin?: string;
+
+  @IsOptional()
+  @Matches(/^[A-Z]{3}$/)
+  destination?: string;
+
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  date?: string;
+}
+
 class FlightStatusDto {
   @IsEnum(FlightStatus)
   status!: FlightStatus;
@@ -29,6 +43,14 @@ export class FlightsController {
   @Get()
   search(@Query() query: SearchFlightsDto) {
     return this.flights.search(query.origin, query.destination, query.date);
+  }
+
+  /** Resumen por estado para el administrador (D-69). Va antes de `:id` para que `summary` no se lea como un id. */
+  @Get('summary')
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  statusSummary(@Query() query: FlightStatusSummaryDto) {
+    return this.flights.statusSummary(query);
   }
 
   @Get(':id')

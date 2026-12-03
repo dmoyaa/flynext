@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { catchError, of, throwError } from 'rxjs';
 import { API_ORIGIN } from '../../core/auth/api-origin';
 import { mapAuthError } from '../../core/auth/auth-error';
-import type { FlightDetail, FlightQuery, FlightSummary, Occupancy, SeatMap, Selection } from './flight-data';
+import type { FlightDetail, FlightQuery, FlightStatusSummary, FlightSummary, Occupancy, SeatMap, Selection } from './flight-data';
 
 @Injectable({ providedIn: 'root' })
 export class FlightApiService {
@@ -14,6 +14,12 @@ export class FlightApiService {
     return this.http.get<FlightSummary[]>(new URL('/api/flights', this.origin).href, {
       params: { origin: query.origin, destination: query.destination, date: query.date },
     });
+  }
+
+  statusSummary(filter: Partial<FlightQuery> = {}) {
+    const params: Record<string, string> = {};
+    for (const [key, value] of Object.entries(filter)) if (value) params[key] = value;
+    return this.http.get<FlightStatusSummary>(new URL('/api/flights/summary', this.origin).href, { params });
   }
 
   occupancy(flightId: string) {

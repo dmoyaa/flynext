@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DomainError } from '../common/domain-error';
+import { Prisma } from '../generated/prisma/client';
 import type { FlightStatus } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { RealtimePublisher } from '../realtime/realtime.publisher';
@@ -20,6 +21,33 @@ export class FlightsService {
       select: flightSummarySelect,
     }), { isolationLevel: 'RepeatableRead' });
     return flights.map(toFlightSummary);
+  }
+
+  /** Cuenta todos los vuelos (incluidos los ya salidos) por estado; agotado = sin asientos disponibles y no cancelado (D-69). */
+  async statusSummary(filter: { origin?: string; destination?: string; date?: string }) {
+    const conditions = [Prisma.sql`TRUE`];
+    if (filter.origin) conditions.push(Prisma.sql`f.origin = ${filter.origin}`);
+    if (filter.destination) conditions.push(Prisma.sql`f.destination = ${filter.destination}`);
+    if (filter.date) {
+      const { gte, lt } = bogotaDepartureRange(filter.date);
+      conditions.push(Prisma.sql`f.departure_at >= ${gte}::timestamptz AND f.departure_at < ${lt}::timestamptz`);
+    }
+    const rows = await this.prisma.$queryRaw<{ status: FlightStatus; flights: number; soldOut: number }[]>`
+      SELECT f.status::text AS status, count(*)::int AS flights,
+        count(*) FILTER (WHERE f.status <> 'CANCELLED' AND NOT EXISTS (
+          SELECT 1 FROM flight_seat s WHERE s.flight_id = f.id AND s.status = 'AVAILABLE'
+        ))::int AS "soldOut"
+      FROM flight f
+      WHERE ${Prisma.join(conditions, ' AND ')}
+      GROUP BY f.status
+    `;
+    const byStatus: Record<FlightStatus, number> = { SCHEDULED: 0, DELAYED: 0, CANCELLED: 0 };
+    let soldOut = 0;
+    for (const row of rows) {
+      byStatus[row.status] = row.flights;
+      soldOut += row.soldOut;
+    }
+    return { total: byStatus.SCHEDULED + byStatus.DELAYED + byStatus.CANCELLED, byStatus, soldOut };
   }
 
   async changeStatus(flightId: string, status: FlightStatus) {

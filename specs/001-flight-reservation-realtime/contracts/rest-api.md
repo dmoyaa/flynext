@@ -35,6 +35,7 @@
 | E13 | `PATCH /api/flights/:id/status` | ADMIN | `{ status: "SCHEDULED" \| "DELAYED" \| "CANCELLED" }` | 200 `FlightSummary` | 400, 401, 403, 404, 409 `INVALID_FLIGHT_TRANSITION` (desde CANCELLED) | FR-008, AC-024, AC-025, D-27 |
 | E14 | `GET /api/health` | Público | — | 200 `{ status: "ok" }` | — | NFR-005 |
 | E15 | `GET /api/flights/:id/status` | ADMIN | — | 200 `{ activeSelections }` (vista previa de la cancelación) | 401, 403, 404 | AC-025, T054, D-62 |
+| E16 | `GET /api/flights/summary?origin&destination&date` (filtros opcionales) | ADMIN | — | 200 `{ total, byStatus: { SCHEDULED, DELAYED, CANCELLED }, soldOut }` (incluye vuelos ya salidos) | 400, 401, 403 | D-69 |
 
 **Logout (FR-001):** el JWT no tiene estado en el servidor. El cliente descarta el token y cierra el socket.
 

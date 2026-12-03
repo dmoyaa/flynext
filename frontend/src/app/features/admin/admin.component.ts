@@ -13,6 +13,7 @@ import { flightDateTime } from '../flight/flight-data';
 import type { FlightQuery, FlightSummary } from '../flight/flight-data';
 import { FlightList } from '../flight/flight-list.service';
 import { FlightSearchFormComponent } from '../flight/flight-search-form.component';
+import { FlightStatusSummaryComponent } from './flight-status-summary.component';
 
 type FlightStatus = FlightSummary['status'];
 
@@ -21,7 +22,7 @@ type FlightStatus = FlightSummary['status'];
   providers: [FlightList],
   imports: [
     RouterLink, ConfirmDialogComponent, EmptyStateComponent, ErrorSummaryComponent,
-    FlightStatusBadgeComponent, SkeletonComponent, FlightSearchFormComponent,
+    FlightStatusBadgeComponent, SkeletonComponent, FlightSearchFormComponent, FlightStatusSummaryComponent,
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',

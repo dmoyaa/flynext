@@ -190,6 +190,7 @@ Formulario con usuario y contraseña, etiquetas visibles y botón "Entrar". Si f
 - Un visitante que llega aquí va a `/login?returnUrl=…` (AC-029).
 
 ### 4.7 Admin (FR-003, FR-008, AC-024, AC-025)
+- **Resumen por estado** (D-69), encima del buscador: "Resumen de vuelos por estado" con una tarjeta por estado (Programado, Retrasado, Cancelado y Agotado), cada una con la misma insignia de icono y texto que la tabla y el número en cifras tabulares, más el total. Dos opciones de radio: "Todos los vuelos" (por defecto) y "Según la búsqueda". Una nota indica el alcance e incluye los vuelos ya salidos. Al recargarse tras un cambio, una región `aria-live="polite"` anuncia el resumen.
 - Tabla de vuelos (número, ruta, salida, estado, disponibles) con un `select` de estado y el botón "Aplicar" por fila.
 - **Cancelar requiere confirmación** en un diálogo: "Cancelar FN101 liberará N selecciones activas. Las reservas confirmadas se mantienen. Esta acción no se puede deshacer." con los botones "Cancelar vuelo" y "Volver".
 - Si el vuelo está Cancelado, el select queda deshabilitado con el texto "Cancelado (final)".
